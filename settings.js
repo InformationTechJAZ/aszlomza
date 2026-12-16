@@ -556,6 +556,9 @@
       "Wszystkie (Półrocze)": "All (Semester)",
       "Zapamiętaj login i hasło na tym telefonie": "Remember login and password on this phone",
       "Automatyczne logowanie przy starcie aplikacji": "Auto-login on app startup",
+      "Automatyczne logowanie do Szybkiego Librusa": "Quick Librus Auto-Login",
+      "Strona ZSA": "ZSA Website",
+      "Otwórz Librus →": "Open Librus →",
       "Brak wpisanej": "Not specified",
       "Grafika i Szkoła": "Graphics & School",
       "Egzaminy": "Exams",
@@ -768,6 +771,9 @@
       "Wszystkie (Półrocze)": "Усі (Півріччя)",
       "Zapamiętaj login i hasło na tym telefonie": "Запам’ятати логін і пароль на цьому телефоні",
       "Automatyczne logowanie przy starcie aplikacji": "Автоматичний вхід при запуску",
+      "Automatyczne logowanie do Szybkiego Librusa": "Автовхід до Швидкого Librus",
+      "Strona ZSA": "Сайт ZSA",
+      "Otwórz Librus →": "Відкрити Librus →",
       "Brak wpisanej": "Не вказано",
       "Grafika i Szkoła": "Графіка і Школа",
       "Egzaminy": "Іспити",
@@ -1733,6 +1739,10 @@
   function updateSetting(key, value) {
     currentSettings[key] = value;
     saveSettings();
+    window.addEventListener("zsa-librus-autologin-changed", () => {
+      if (activeCategory === "system") renderSettingsPanel();
+    });
+
     applySettingsToSystem();
     renderSettingsPanel();
   }
@@ -2081,6 +2091,41 @@
             Boolean(currentSettings.simplifiedMode)
           )}
 
+          ${(() => {
+            const canRem = typeof window.ZSA_LIBRUS_STORE?.canRememberOnDevice === "function"
+              ? window.ZSA_LIBRUS_STORE.canRememberOnDevice()
+              : (isMobileTouchDevice() || Boolean(window.Capacitor?.isNativePlatform?.()));
+            if (!canRem) return "";
+            const st = typeof window.ZSA_LIBRUS_STORE?.getAutoLoginState === "function"
+              ? window.ZSA_LIBRUS_STORE.getAutoLoginState()
+              : {
+                  remember: localStorage.getItem("zsa_librus_remember_enabled") === "1",
+                  autoLogin: localStorage.getItem("zsa_librus_autologin_enabled") === "1",
+                  login: localStorage.getItem("zsa_librus_last_login") || "",
+                  password: localStorage.getItem("zsa_librus_saved_pass") || ""
+                };
+            const hasCreds = Boolean(st.login && st.password);
+            const autoOn = Boolean(st.autoLogin);
+            const desc = hasCreds
+              ? `Zapisany login: <strong>${st.login.replace(/</g, "&lt;")}</strong>. Po włączeniu aplikacja łączy się z Librusem automatycznie przy starcie (tylko na tym urządzeniu).`
+              : `Automatycznie łączy się z Szybkim Librusem przy starcie aplikacji. Aby zapisać dane, zaloguj się raz w Szybkim Librusie z zaznaczoną opcją „Zapamiętaj login i hasło”.`;
+            return `
+              <div class="set-row" id="set-librus-autologin-row">
+                <div class="set-row-info">
+                  <strong>Automatyczne logowanie do Szybkiego Librusa</strong>
+                  <span>${desc}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                  ${!hasCreds ? `<button type="button" class="tt-back-step-btn lib-compact-btn" id="set-goto-librus-login-btn">Otwórz Librus →</button>` : ""}
+                  <label class="set-switch" aria-label="Automatyczne logowanie do Szybkiego Librusa">
+                    <input type="checkbox" id="set-librus-autologin-toggle" ${autoOn ? "checked" : ""} />
+                    <span class="set-slider"></span>
+                  </label>
+                </div>
+              </div>
+            `;
+          })()}
+
           ${renderToggleRow(
             "introEnabled",
             "Ekran startowy (ZSA Łomża Intro)",
@@ -2190,7 +2235,30 @@
         }
       });
 
-      $("set-replay-intro-btn")?.addEventListener("click", () => {
+      $("set-librus-autologin-toggle")?.addEventListener("change", (e) => {
+        const checked = Boolean(e.target.checked);
+        sfx("select");
+        if (window.ZSA_LIBRUS_STORE && typeof window.ZSA_LIBRUS_STORE.setAutoLoginEnabled === "function") {
+          window.ZSA_LIBRUS_STORE.setAutoLoginEnabled(checked);
+        } else {
+          try {
+            if (checked) {
+              localStorage.setItem("zsa_librus_remember_enabled", "1");
+              localStorage.setItem("zsa_librus_autologin_enabled", "1");
+            } else {
+              localStorage.removeItem("zsa_librus_autologin_enabled");
+            }
+          } catch (_) {}
+        }
+        renderSettingsPanel();
+      });
+
+      $("set-goto-librus-login-btn")?.addEventListener("click", () => {
+        sfx("select");
+        if (typeof window.openZsaAppById === "function") window.openZsaAppById("librus-app");
+      });
+
+            $("set-replay-intro-btn")?.addEventListener("click", () => {
         sfx("select");
         if (window.ZSA_INTRO && typeof window.ZSA_INTRO.replayIntro === "function") {
           window.ZSA_INTRO.replayIntro();

@@ -3593,3 +3593,222 @@ body.is-phone .wib-bar .dwm-btn {
   opacity: 0.46;
   cursor: not-allowed;
 }
+
+
+/* ================= 33. NAPRAWA PRZYCISKÓW I WIDOKÓW SZYBKIEGO LIBRUSA NA MOBILE / TABLET ================= */
+body.is-phone #zsa-librus-view .lib-slim-bar,
+body.is-tablet #zsa-librus-view .lib-slim-bar {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body.is-phone #zsa-librus-view .lib-slim-bar > .lib-detail-controls,
+body.is-tablet #zsa-librus-view .lib-slim-bar > .lib-detail-controls {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+body.is-phone #zsa-librus-view .lib-slim-bar .lib-select,
+body.is-tablet #zsa-librus-view .lib-slim-bar .lib-select {
+  flex: 1 1 calc(50% - 6px) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: auto !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  padding: 7px 26px 7px 9px;
+}
+
+body.is-phone #zsa-librus-view .lib-slim-bar button,
+body.is-phone #zsa-librus-view .lib-slim-bar a.tt-back-step-btn,
+body.is-tablet #zsa-librus-view .lib-slim-bar button,
+body.is-tablet #zsa-librus-view .lib-slim-bar a.tt-back-step-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+body.is-phone #zsa-librus-view .lib-slim-bar .set-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  flex: 1 1 100%;
+}
+
+body.is-phone #zsa-librus-view .lib-slim-bar .lib-inline-search {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: 1 1 100%;
+}
+
+body.is-phone #zsa-librus-view .lib-feed-sync-mini {
+  width: 100%;
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+/* KRYTYCZNE 1: W Wykazie % tabela przedmiotów (.lib-detail-pane) MUSI być zawsze widoczna na telefonie! */
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-stats {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-stats .lib-detail-pane {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  min-height: 160px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-stats .lib-pane-scroll {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* KRYTYCZNE 2: W Frekwencji i Tematach ukryty podwidok nie może wyświetlać się naraz z aktywnym! */
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-attendance .lib-split-layout.is-att-hidden,
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-attendance .lib-split-layout[style*="display: none"],
+body.is-phone:not(.has-gamepad) #zsa-librus-view #lib-panel-attendance .lib-split-layout[style*="display:none"] {
+  display: none !important;
+}
+
+/* Zadania Domowe — wiersz zakresu dat na telefonie */
+body.is-phone #lib-hw-dates-row .lib-detail-controls {
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+}
+
+/* ================= 34. CO NOWEGO — FILTR ŹRÓDEŁ I POSTY Z FACEBOOKA (ZSALOMZA) ================= */
+.zsa-news-toolbar {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.zsa-news-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zsa-news-source-switch .set-mode-btn {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+
+.zsa-news-card.is-fb-post {
+  border-left-color: #1877f2 !important;
+}
+
+.zsa-news-src-pill.is-fb {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: rgba(24, 119, 242, 0.24);
+  border: 1px solid rgba(96, 165, 250, 0.65);
+  color: #bfdbfe;
+  vertical-align: middle;
+}
+
+.zsa-fb-embed-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(var(--zsa-surface-rgb, 24, 41, 71), 0.78);
+  border: 1px solid rgba(59, 130, 246, 0.38);
+  border-left: 4px solid #1877f2;
+  flex-shrink: 0;
+}
+
+.zsa-fb-embed-wrap.is-full-tab {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.zsa-fb-embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zsa-fb-embed-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.zsa-fb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.zsa-fb-iframe-holder {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(10, 18, 34, 0.65);
+}
+
+.zsa-fb-embed-note {
+  font-size: 0.76rem;
+  color: var(--ui-text-muted, #9fb2cc);
+  line-height: 1.4;
+}
+
+body.is-phone .zsa-news-view {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-phone .zsa-news-toolbar-actions {
+  width: 100%;
+  justify-content: space-between;
+}
+
+body.is-phone .zsa-news-source-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+}
+
+body.is-phone .zsa-news-list {
+  flex: 0 0 auto;
+  overflow: visible !important;
+}

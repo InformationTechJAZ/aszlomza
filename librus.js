@@ -1899,8 +1899,14 @@
     if (withSound) sfx("move");
     $("lib-att-mode-entries")?.classList.toggle("active", attSubMode === "entries");
     $("lib-att-mode-topics")?.classList.toggle("active", attSubMode === "topics");
-    if ($("lib-att-entries-view")) $("lib-att-entries-view").style.display = attSubMode === "entries" ? "grid" : "none";
-    if ($("lib-att-topics-view")) $("lib-att-topics-view").style.display = attSubMode === "topics" ? "grid" : "none";
+    if ($("lib-att-entries-view")) {
+      $("lib-att-entries-view").style.display = attSubMode === "entries" ? "grid" : "none";
+      $("lib-att-entries-view").classList.toggle("is-att-hidden", attSubMode !== "entries");
+    }
+    if ($("lib-att-topics-view")) {
+      $("lib-att-topics-view").style.display = attSubMode === "topics" ? "grid" : "none";
+      $("lib-att-topics-view").classList.toggle("is-att-hidden", attSubMode !== "topics");
+    }
     if (attSubMode === "topics") renderTopicsView();
     else renderAttendanceView();
   }
@@ -2203,6 +2209,7 @@
         localStorage.removeItem(LIB_KEY_PASS);
       }
     } catch (_) {}
+    window.dispatchEvent(new CustomEvent("zsa-librus-autologin-changed"));
   }
 
   function readSavedMobileCreds() {
@@ -2469,6 +2476,49 @@
     getStudentNumber: () => librusData?.accountInfo?.student?.registerNumber ?? null,
     getRawData: () => librusData,
     prewarmServer,
+    canRememberOnDevice: () => isMobileOrApkForRemember(),
+    getAutoLoginState: () => readSavedMobileCreds(),
+    setAutoLoginEnabled: (enabled) => {
+      if (!isMobileOrApkForRemember()) return false;
+      const on = Boolean(enabled);
+      const saved = readSavedMobileCreds();
+      const login = saved.login || sessionCreds?.login || ($("lib-login-input")?.value || "").trim();
+      const password = saved.password || sessionCreds?.password || ($("lib-pass-input")?.value || "");
+
+      if (on && (!login || !password)) {
+        try {
+          localStorage.setItem(LIB_KEY_REMEMBER, "1");
+          localStorage.setItem(LIB_KEY_AUTOLOGIN, "1");
+        } catch (_) {}
+        restoreSavedLogin(false);
+        window.dispatchEvent(new CustomEvent("zsa-librus-autologin-changed"));
+        return { ok: true, needsLogin: true };
+      }
+
+      if (on) {
+        saveMobileRememberedCreds(login, password, true, true);
+        restoreSavedLogin(true);
+        if (librusData) {
+          updateSessionCountdownUI();
+        } else if (!isLibrusLoginInFlight) {
+          requestLibrusData(login, password, false, { silentAutoLogin: true });
+        }
+        return { ok: true, needsLogin: false };
+      } else {
+        try {
+          localStorage.removeItem(LIB_KEY_AUTOLOGIN);
+        } catch (_) {}
+        const chkAuto = $("lib-autologin-checkbox");
+        if (chkAuto) chkAuto.checked = false;
+        syncRememberCheckboxesUi();
+        if (librusData) {
+          sessionExpiresAt = Date.now() + SESSION_TIMEOUT_MS;
+          updateSessionCountdownUI();
+        }
+        window.dispatchEvent(new CustomEvent("zsa-librus-autologin-changed"));
+        return { ok: true, needsLogin: false };
+      }
+    },
   };
 
   /* ==================== ZDARZENIA UI ==================== */

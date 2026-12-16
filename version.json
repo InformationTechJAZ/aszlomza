@@ -1,7 +1,7 @@
 {
   "version": "1.21.2",
   "releaseDate": "2026-11-25",
-  "notes": "Naprawiono zły napis drugiego przystanku w aplikacji (Kiedy autobus)",
+  "notes": "Przełącznik automatycznego logowania Librusa w Ustawieniach, naprawione przyciski i widoki na mobile (Wykaz %, Frekwencja i Tematy, Zadania, Nowości) oraz posty z Facebooka ZSALOMZA w Co nowego.",
   "baseUrl": "https://zsalomza.github.io/",
   "files": [
     "index.html",

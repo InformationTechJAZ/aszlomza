@@ -429,9 +429,17 @@
               <span class="online-dot"></span>
               <span id="zsa-news-status-text">Kafelki aktualności ZSA — nawiguj strzałkami / padem i otwórz wpis</span>
             </div>
-            <button type="button" class="zsa-refresh-btn" id="zsa-refresh-btn">Odśwież wieści</button>
+            <div class="zsa-news-toolbar-actions">
+              <div class="set-mode-switch zsa-news-source-switch" id="zsa-news-source-switch" role="group" aria-label="Źródło aktualności">
+                <button type="button" class="set-mode-btn active" data-news-src="all">Wszystkie</button>
+                <button type="button" class="set-mode-btn" data-news-src="zsa">Strona ZSA</button>
+                <button type="button" class="set-mode-btn" data-news-src="facebook">Facebook</button>
+              </div>
+              <button type="button" class="zsa-refresh-btn" id="zsa-refresh-btn">Odśwież wieści</button>
+            </div>
           </div>
           <div class="zsa-news-list" id="zsa-news-list"></div>
+          <div class="zsa-fb-embed-wrap" id="zsa-fb-embed-wrap" style="display:none;"></div>
         </div>
 
         <!-- WIDOK C: Interaktywny Plan Lekcji ZSA + Zegar + Wykaz Przerw + Legenda -->
@@ -1607,7 +1615,7 @@
                 </div>
 
                 <!-- Podwidok 2: Tematy lekcji pogrupowane wg przedmiotów -->
-                <div class="lib-split-layout lib-topics-split" id="lib-att-topics-view" style="display:none;">
+                <div class="lib-split-layout lib-topics-split is-att-hidden" id="lib-att-topics-view" style="display:none;">
                   <aside class="lib-master-pane">
                     <div class="lib-pane-head">
                       <span>Przedmioty</span>
@@ -2052,7 +2060,7 @@
             <!-- Baner tytułowy -->
             <div class="dir-detail-hero authors-hero">
               <span class="dir-detail-badge">INFORMACJE O PROJEKCIE • SPOŁECZNOŚĆ ZSA W ŁOMŻY</span>
-              <h2 class="dir-detail-title">ZSA MANS Łomża — Stworzone przez uczniów klasy 4D AT (Zalewski oraz Nemogai)</h2>
+              <h2 class="dir-detail-title">ZSA MANS Łomża — Stworzone przez uczniów klasy 4D AT (KINEX oraz GigaZupa)</h2>
               <p class="dir-detail-lead">
                 Niekomercyjny projekt uczniowski powstały z myślą o społeczności <strong>Zespołu Szkół Akademickich w Łomży</strong>, aby ułatwić codzienną organizację nauki oraz połączyć praktyczne narzędzia szkolne z pasją do programowania.
               </p>
@@ -2097,7 +2105,7 @@
                 <span class="dir-detail-badge" style="margin:0;">INFORMACJA DLA DYREKCJI, NAUCZYCIELI I PRACOWNIKÓW ZSA MANS</span>
               </div>
               <p class="authors-contact-text">
-                Szanowna Pani Dyrektor, Szanowni Nauczyciele oraz Pracownicy Zespołu Szkół Akademickich w Łomży — cały serwis został stworzony wyłącznie w dobrej wierze, dla wygody i wsparcia uczniów naszej szkoły. Jeżeli jakikolwiek element strony budzi Państwa wątpliwości, wymaga poprawki, aktualizacji lub usunięcia, <strong>serdecznie prosimy o kontakt z uczniami klasy 4D AT: Dawidem Zalewskim lub Kyryło Nemogai</strong>. Chętnie wysłuchamy wszelkich uwag i niezwłocznie wprowadzimy wskazane zmiany.
+                Szanowna Pani Dyrektor, Szanowni Nauczyciele oraz Pracownicy Zespołu Szkół Akademickich w Łomży — cały serwis został stworzony wyłącznie w dobrej wierze, dla wygody i wsparcia uczniów naszej szkoły. Jeżeli jakikolwiek element strony budzi Państwa wątpliwości, wymaga poprawki, aktualizacji lub usunięcia, <strong>serdecznie prosimy o kontakt z uczniami klasy 4D AT: KINEX lub GigaZupa</strong>. Chętnie wysłuchamy wszelkich uwag i niezwłocznie wprowadzimy wskazane zmiany.
               </p>
             </div>
 
@@ -2112,8 +2120,8 @@
                   <span><strong>PlayStation®4 / Orbis OS:</strong> Układ wizualny menu jest niekomercyjnym hołdem fanowskim. <em>All rights to the PlayStation 4 system menu design, visual identity, and trademarks belong to Sony Interactive Entertainment Inc.</em></span>
                 </li>
                 <li>
-                  <span class="school-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji oraz narzędzi szkolnych przygotowali uczniowie <strong>klasy 4D AT | Zalewski oraz Nemogai (ZSA w Łomży)</strong> w celach edukacyjnych i organizacyjnych (projekt w 100% niekomercyjny / non-profit).</span>
-                  <span class="games-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji, narzędzi szkolnych i autorskich gier przygotowali uczniowie <strong>klasy 4D AT | Zalewski oraz Nemogai (ZSA w Łomży)</strong> w celach edukacyjnych i hobbystycznych (projekt w 100% niekomercyjny / non-profit).</span>
+                  <span class="school-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji oraz narzędzi szkolnych przygotowali uczniowie <strong>klasy 4D AT | KINEX oraz GigaZupa (ZSA w Łomży)</strong> w celach edukacyjnych i organizacyjnych (projekt w 100% niekomercyjny / non-profit).</span>
+                  <span class="games-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji, narzędzi szkolnych i autorskich gier przygotowali uczniowie <strong>klasy 4D AT | KINEX oraz GigaZupa (ZSA w Łomży)</strong> w celach edukacyjnych i hobbystycznych (projekt w 100% niekomercyjny / non-profit).</span>
                 </li>
                 <li>
                   <span><strong>Materiały ZSA:</strong> Plany lekcji, regulaminy, statuty i aktualności pochodzą z publicznych źródeł <strong>ZSA MANS w Łomży</strong> (zsa.mans.edu.pl) i służą wyłącznie ułatwieniu dostępu uczniom.</span>
@@ -2151,8 +2159,8 @@
               <span class="bus-stop-btn-meta">6 linii • 28806:52491</span>
             </button>
             <button type="button" class="tt-back-step-btn bus-stop-btn" data-bus-stop="28803:52488">
-              <span class="bus-stop-btn-name" id="bus-stop2-label">Poznańska BAWEŁNA 02</span>
-              <span class="bus-stop-btn-meta">4 linie • 28803:52488</span>
+              <span class="bus-stop-btn-name" id="bus-stop2-label">Przystanek #2</span>
+              <span class="bus-stop-btn-meta">4 linie (1, 2, 4, 13) • 28803:52488</span>
             </button>
           </div>
 

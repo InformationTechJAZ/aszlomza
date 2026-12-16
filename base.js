@@ -2263,6 +2263,10 @@
        ============================================================================ */
     const ZSA_2026_URL = "https://zsa.mans.edu.pl/2026/";
     const ZSA_WP_API_URL = "https://zsa.mans.edu.pl/wp-json/wp/v2/posts?_embed&per_page=8";
+    const ZSA_FB_PAGE_URL = "https://www.facebook.com/ZSALOMZA";
+    const ZSA_FB_API_URL = "https://zsagames-librusapi.zalewski7979.workers.dev/api/facebook/zsa";
+    let zsaFbArticles = [];
+    let newsActiveSourceFilter = "all"; // "all" | "zsa" | "facebook"
 
     /* Domyślny zestaw artykułów (bez wymuszania logo szkoły — prawdziwe miniatury są pobierane z API/HTML) */
     let zsaNewsArticles = [
@@ -2296,7 +2300,7 @@
       }
     ];
 
-    const ZSA_NEWS_CACHE_KEY = "zsa_news_cache_v3";
+    const ZSA_NEWS_CACHE_KEY = "zsa_news_cache_v4";
     const ZSA_NEWS_CACHE_TTL_MS = 15 * 60 * 1000;
 
     let whatsNewFocusIndex = 0;
@@ -2311,6 +2315,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
           zsaNewsArticles = parsed.items;
+          zsaFbArticles = Array.isArray(parsed.fbItems) ? parsed.fbItems : [];
           return (Date.now() - (Number(parsed.savedAt) || 0)) < ZSA_NEWS_CACHE_TTL_MS;
         }
       } catch (_) {}
@@ -2321,9 +2326,86 @@
       try {
         localStorage.setItem(ZSA_NEWS_CACHE_KEY, JSON.stringify({
           savedAt: Date.now(),
-          items: zsaNewsArticles
+          items: zsaNewsArticles,
+          fbItems: zsaFbArticles
         }));
       } catch (_) {}
+    }
+
+    function getVisibleNewsArticles() {
+      const zsaItems = (zsaNewsArticles || []).map((a) => ({ ...a, source: a.source || "zsa" }));
+      const fbItems = (zsaFbArticles || []).map((a) => ({ ...a, source: "facebook" }));
+      if (newsActiveSourceFilter === "zsa") return zsaItems;
+      if (newsActiveSourceFilter === "facebook") return fbItems;
+      const combined = [...zsaItems, ...fbItems];
+      const hasTs = combined.some((a) => Number(a.timestamp) > 0);
+      if (hasTs && fbItems.length > 0) {
+        combined.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+      }
+      return combined;
+    }
+
+    function renderFacebookEmbedPanel(showFull) {
+      const wrapEl = document.getElementById("zsa-fb-embed-wrap");
+      if (!wrapEl) return;
+
+      const shouldShow =
+        newsActiveSourceFilter === "facebook" ||
+        (newsActiveSourceFilter === "all" && zsaFbArticles.length === 0);
+
+      if (!shouldShow) {
+        wrapEl.style.display = "none";
+        return;
+      }
+
+      wrapEl.style.display = "flex";
+      wrapEl.classList.toggle("is-full-tab", Boolean(showFull));
+
+      const frameW = Math.min(500, Math.max(280, Math.floor((wrapEl.clientWidth || window.innerWidth || 420) - 24)));
+      const frameH = showFull ? 600 : 460;
+      const pluginUrl =
+        `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(ZSA_FB_PAGE_URL)}` +
+        `&tabs=timeline&width=${frameW}&height=${frameH}&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`;
+
+      if (wrapEl.dataset.fbMode === (showFull ? "full" : "compact") && wrapEl.querySelector("iframe")) {
+        return;
+      }
+      wrapEl.dataset.fbMode = showFull ? "full" : "compact";
+
+      wrapEl.innerHTML = `
+        <div class="zsa-fb-embed-head">
+          <div class="zsa-fb-embed-brand">
+            <span class="zsa-fb-badge">FACEBOOK</span>
+            <strong>Posty na żywo — ZSA Łomża (@ZSALOMZA)</strong>
+          </div>
+          <button type="button" class="dir-open-original-btn lib-compact-btn" id="zsa-fb-open-ext-btn">
+            Otwórz Facebook ↗
+          </button>
+        </div>
+        <div class="zsa-fb-iframe-holder">
+          <iframe
+            class="zsa-fb-iframe"
+            src="${pluginUrl}"
+            width="${frameW}"
+            height="${frameH}"
+            style="border:none;overflow:hidden;width:100%;max-width:500px;height:${frameH}px;"
+            scrolling="no"
+            frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            title="Posty Facebook ZSA Łomża"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <div class="zsa-fb-embed-note">
+          Jeśli przeglądarka blokuje wbudowany podgląd Facebooka (np. ochrona śledzenia / AdBlock), kliknij <strong>Otwórz Facebook ↗</strong>.
+        </div>
+      `;
+
+      document.getElementById("zsa-fb-open-ext-btn")?.addEventListener("click", () => {
+        playCustomWav("select");
+        launchUrlWithSleepDelay(ZSA_FB_PAGE_URL, "Facebook — ZSA Łomża", { bypassWebIframe: true });
+      });
     }
 
     function isSchoolLogoUrl(url) {
@@ -2537,21 +2619,31 @@
       if (!listEl) return;
       ensureNewsGridObserver();
 
-      listEl.innerHTML = zsaNewsArticles.map((art, idx) => {
+      document.querySelectorAll("#zsa-news-source-switch [data-news-src]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-news-src") === newsActiveSourceFilter);
+      });
+
+      const visibleArticles = getVisibleNewsArticles();
+      const showFbFull = newsActiveSourceFilter === "facebook" && visibleArticles.length === 0;
+      listEl.style.display = showFbFull ? "none" : "";
+
+      listEl.innerHTML = visibleArticles.map((art, idx) => {
         const validImg = (art.image && !isSchoolLogoUrl(art.image)) ? art.image : "";
         const tileCls = getMetroTileClassForArticle(art);
         const safeTitle = String(art.title || "").replace(/"/g, "&quot;");
+        const isFb = art.source === "facebook";
+        const srcBadge = isFb ? `<span class="zsa-news-src-pill is-fb">FACEBOOK</span>` : "";
 
         if (validImg) {
           const safeFallback = String(art.fallbackImage || "").replace(/"/g, "&quot;");
           return `
-            <div class="zsa-news-card ${tileCls}" data-idx="${idx}" data-has-image="1">
+            <div class="zsa-news-card ${tileCls} ${isFb ? "is-fb-post" : ""}" data-idx="${idx}" data-has-image="1">
               <div class="zsa-tile-media">
                 <img class="zsa-news-img" src="${validImg}" ${safeFallback ? `data-fallback-src="${safeFallback}"` : ""} alt="${safeTitle}" loading="lazy" decoding="async" />
               </div>
               <div class="zsa-tile-caption">
                 <div class="zsa-news-date">
-                  <span>${art.date}</span>
+                  <span>${srcBadge}${art.date}</span>
                   <span class="zsa-news-dwell-hint">✕ Otwórz</span>
                 </div>
                 <div class="zsa-news-title">${art.title}</div>
@@ -2561,10 +2653,10 @@
         }
 
         return `
-          <div class="zsa-news-card ${tileCls}" data-idx="${idx}" data-has-image="0">
+          <div class="zsa-news-card ${tileCls} ${isFb ? "is-fb-post" : ""}" data-idx="${idx}" data-has-image="0">
             <div class="zsa-tile-text-body">
               <div class="zsa-news-date">
-                <span>${art.date}</span>
+                <span>${srcBadge}${art.date}</span>
                 <span class="zsa-news-dwell-hint">✕ Otwórz</span>
               </div>
               <div class="zsa-news-title">${art.title}</div>
@@ -2575,7 +2667,7 @@
       }).join("");
 
       Array.from(listEl.querySelectorAll(".zsa-news-card")).forEach((card, idx) => {
-        const art = zsaNewsArticles[idx];
+        const art = visibleArticles[idx];
         const imgEl = card.querySelector(".zsa-news-img");
 
         if (imgEl) {
@@ -2631,11 +2723,12 @@
         });
       });
 
-      if (whatsNewFocusIndex >= zsaNewsArticles.length) {
+      if (whatsNewFocusIndex >= visibleArticles.length) {
         whatsNewFocusIndex = 0;
       }
       updateWhatsNewFocusUI();
       scheduleMetroNewsGridLayout();
+      renderFacebookEmbedPanel(showFbFull);
     }
 
     function extractBestArticleImageFromElement(rootEl) {
@@ -2750,9 +2843,11 @@
         const excerpt = (excerptDoc.body.textContent || "").trim();
 
         let dateStr = "2026";
+        let ts = 0;
         if (post.date) {
           const d = new Date(post.date);
           if (!Number.isNaN(d.getTime())) {
+            ts = d.getTime();
             dateStr = `${d.getDate()} ${monthsPl[d.getMonth()]} ${d.getFullYear()}`;
           }
         }
@@ -2803,6 +2898,8 @@
         return {
           title,
           date: dateStr,
+          timestamp: ts,
+          source: "zsa",
           excerpt,
           url: post.link || ZSA_2026_URL,
           image: cleanExtractedUrl(image),
@@ -2870,6 +2967,29 @@
       }
     }
 
+    async function fetchFacebookZsaPosts() {
+      try {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 8500) : null;
+        const res = await fetch(ZSA_FB_API_URL, { cache: "no-store", signal: ctrl?.signal });
+        if (tid) clearTimeout(tid);
+        if (!res.ok) return [];
+        const data = await res.json();
+        if (data && Array.isArray(data.posts)) {
+          return data.posts.map((p) => ({
+            title: String(p.title || "Post na Facebooku ZSA Łomża"),
+            date: String(p.date || "Facebook • ZSALOMZA"),
+            timestamp: Number(p.timestamp) || 0,
+            excerpt: String(p.excerpt || ""),
+            url: String(p.url || ZSA_FB_PAGE_URL),
+            image: String(p.image || ""),
+            source: "facebook",
+          }));
+        }
+      } catch (_) {}
+      return [];
+    }
+
     async function fetchLatestZsaNews2026(forceRefresh = false) {
       const statusEl = document.getElementById("zsa-news-status-text");
 
@@ -2880,10 +3000,16 @@
       }
 
       if (statusEl) {
-        statusEl.textContent = "Sprawdzanie najnowszych wpisów i zdjęć z zsa.mans.edu.pl ...";
+        statusEl.textContent = "Sprawdzanie najnowszych wpisów z zsa.mans.edu.pl i Facebooka...";
       }
 
-      const apiText = await fetchTextWithFallback(ZSA_WP_API_URL);
+      const [apiText, fbPosts] = await Promise.all([
+        fetchTextWithFallback(ZSA_WP_API_URL),
+        fetchFacebookZsaPosts(),
+      ]);
+      if (Array.isArray(fbPosts) && fbPosts.length > 0) {
+        zsaFbArticles = fbPosts;
+      }
       if (apiText) {
         try {
           const json = JSON.parse(apiText);
@@ -2920,6 +3046,18 @@
     document.getElementById("zsa-refresh-btn").addEventListener("click", () => {
       playCustomWav("select");
       fetchLatestZsaNews2026(true);
+    });
+
+    document.getElementById("zsa-news-source-switch")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-news-src]");
+      if (!btn) return;
+      const src = btn.getAttribute("data-news-src") || "all";
+      if (src === newsActiveSourceFilter) return;
+      newsActiveSourceFilter = src;
+      whatsNewFocusIndex = 0;
+      playCustomWav("move");
+      renderZsaNewsList();
+      if (typeof syncInputPromptsUI === "function") syncInputPromptsUI();
     });
 
     /* ============================================================================
@@ -8975,7 +9113,7 @@ const TEACHERS_PDF_DB = [
           fetchLatestZsaNews2026();
           return;
         } else if (whatsNewFocusIndex >= 0) {
-          const art = zsaNewsArticles[whatsNewFocusIndex];
+          const art = getVisibleNewsArticles()[whatsNewFocusIndex];
           if (art && art.url) {
             launchUrlWithSleepDelay(art.url, art.title);
           }
