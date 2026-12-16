@@ -23,6 +23,7 @@
     "style.css",
     "tv-kiosk.css",
     "design-craft.css",
+    "motion-craft.css",
     "simplified-mode.css",
     "access-gate.js",
     "base.js",
@@ -37,6 +38,7 @@
     "tv-kiosk.js",
     "capacitor-bridge.js",
     "updater.js",
+    "motion-craft.js",
     "manifest.json"
   ];
 

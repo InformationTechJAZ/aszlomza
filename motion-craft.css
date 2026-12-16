@@ -1,0 +1,511 @@
+/* ============================================================================
+   ZSA Łomża — Unified Apple / GTA VI Motion System
+   - Single motion language across Mobile, PC, Tablet, TV
+   - GPU-only (transform + opacity)
+   - Matches existing ZSA MANS matte dark theme (zero neon/AI blur kitsch)
+   - Auto-disables in reduced-motion, low-end, simplified, and WCAG modes
+   ============================================================================ */
+
+:root {
+  --ease-gta: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-apple-spring: cubic-bezier(0.22, 1.16, 0.36, 1);
+  --ease-apple-press: cubic-bezier(0.2, 0, 0, 1);
+  --orbis-ease-ps4: cubic-bezier(0.16, 1, 0.3, 1);
+  --orbis-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==================== 1. KEYFRAMES ==================== */
+
+@keyframes zsaViewCrossRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zsaSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zsaCoverSheenSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes zsaLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 201, 144, 0.52);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(76, 201, 144, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 201, 144, 0);
+  }
+}
+
+@keyframes zsaAccentDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(108, 166, 245, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(108, 166, 245, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(108, 166, 245, 0);
+  }
+}
+
+@keyframes zsaNavIconPop {
+  0% {
+    transform: scale(0.86) translateY(1px);
+  }
+  58% {
+    transform: scale(1.16) translateY(-2px);
+  }
+  100% {
+    transform: scale(1.1) translateY(-1px);
+  }
+}
+
+@keyframes zsaGateCardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.zsa-gate-card {
+  animation: zsaGateCardIn 460ms var(--ease-gta) both;
+}
+
+/* ==================== 2. STAGGER & SCROLL-DRIVEN REVEALS (ALL DEVICES) ==================== */
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-m-init {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.978);
+  will-change: transform, opacity;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-m-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 420ms var(--ease-gta) var(--m-delay, 0ms),
+    transform 520ms var(--ease-gta) var(--m-delay, 0ms) !important;
+  will-change: auto;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-view-enter {
+  animation: zsaViewCrossRise 360ms var(--ease-gta) both;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-slide-in {
+  animation: zsaSlideInRight 340ms var(--ease-gta) both;
+}
+
+/* ==================== 3. TACTILE APPLE PRESS PHYSICS (ALL DEVICES) ==================== */
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-back-step-btn,
+  .zsa-refresh-btn,
+  .dir-open-original-btn,
+  .set-mode-btn,
+  .phone-hero-pill,
+  .phone-hdr-back,
+  .phone-hdr-action,
+  .gh-quick-btn,
+  .gh-mini-btn,
+  .bus-stop-btn,
+  .bus-all-chip,
+  .zsa-gate-submit,
+  .zsa-gate-toggle
+) {
+  transition:
+    transform 240ms var(--ease-apple-spring),
+    background-color 200ms var(--ease-gta),
+    border-color 200ms var(--ease-gta),
+    box-shadow 220ms var(--ease-gta) !important;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-back-step-btn,
+  .zsa-refresh-btn,
+  .dir-open-original-btn,
+  .set-mode-btn,
+  .phone-hero-pill,
+  .phone-hdr-back,
+  .phone-hdr-action,
+  .bus-stop-btn,
+  .bus-all-chip,
+  .zsa-gate-submit,
+  .zsa-gate-toggle
+):active:not(:disabled) {
+  transform: scale(0.955) !important;
+  transition-duration: 90ms !important;
+  transition-timing-function: var(--ease-apple-press) !important;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-school-card,
+  .tt-class-card,
+  .tch-card,
+  .dir-link-card,
+  .cal-day-cell:not(.empty),
+  .lib-svg-tile,
+  .lib-master-item,
+  .lib-att-row,
+  .calc-hub-card,
+  .bus-dep-row,
+  .bus-overview-card,
+  .it-tool-card,
+  .set-theme-card,
+  .zsa-news-card,
+  .exit-option-card
+):active {
+  transform: scale(0.972) !important;
+  transition-duration: 95ms !important;
+  transition-timing-function: var(--ease-apple-press) !important;
+}
+
+/* ==================== 4. MOBILE (iPHONE / ANDROID): APPLE APP LAUNCH & GTA VI DEPTH ==================== */
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .main-ribbon-layer {
+  transition:
+    transform 460ms var(--ease-gta),
+    opacity 320ms var(--ease-gta) !important;
+  transform-origin: center 34%;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .main-ribbon-layer {
+  transform: translate3d(0, -14px, 0) scale(0.935) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-game-submenu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 26px, 0) scale(0.972);
+  transform-origin: center 24%;
+  transition:
+    transform 460ms var(--ease-gta),
+    opacity 320ms var(--ease-gta),
+    visibility 0s linear 460ms !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .ps4-game-submenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 480ms var(--ease-gta),
+    opacity 320ms var(--ease-gta),
+    visibility 0s linear 0s !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .phone-app-header {
+  transform: translate3d(0, -10px, 0);
+  opacity: 0;
+  transition:
+    transform 420ms var(--ease-gta) 40ms,
+    opacity 280ms var(--ease-gta) 40ms !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .phone-app-header {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Mobile tile touch spring & subtle light sweep */
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-tile {
+  position: relative;
+  overflow: hidden !important;
+  transition:
+    transform 300ms var(--ease-apple-spring),
+    border-color 220ms var(--ease-gta),
+    box-shadow 260ms var(--ease-gta),
+    opacity 380ms var(--ease-gta) !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-tile:active {
+  transform: scale(0.955) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  transition-duration: 90ms !important;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-tile .tile-system-art svg {
+  transition: transform 320ms var(--ease-apple-spring);
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-tile:active .tile-system-art svg {
+  transform: scale(0.92);
+}
+
+/* Scroll-linked hero micro-parallax & top-bar elevation on mobile */
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .phone-home-hero {
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(0, calc(var(--zsa-hero-p, 0) * -6px), 0) scale(calc(1 - var(--zsa-hero-p, 0) * 0.022));
+  transform-origin: center top;
+  transition: box-shadow 260ms var(--ease-gta);
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .phone-home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
+  transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .phone-home-hero.zsa-sheen-once::after {
+  animation: zsaCoverSheenSweep 900ms var(--ease-gta) 120ms both;
+}
+
+body.is-phone:not(.has-gamepad) .ps4-top-bar {
+  transition:
+    transform 320ms var(--ease-gta),
+    opacity 260ms var(--ease-gta),
+    border-color 240ms var(--ease-gta),
+    box-shadow 240ms var(--ease-gta);
+}
+
+body.is-phone:not(.has-gamepad) .ps4-top-bar.is-scrolled {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==================== 5. SLIDING APPLE PILL IN MOBILE BOTTOM DOCK ==================== */
+
+body.is-phone:not(.has-gamepad) .phone-bottom-nav {
+  isolation: isolate;
+}
+
+body.is-phone:not(.has-gamepad) .phone-bottom-nav .zsa-nav-pill {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.16);
+  border: 1px solid rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.42);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 380ms var(--ease-apple-spring),
+    width 320ms var(--ease-gta),
+    opacity 200ms ease;
+  will-change: transform, width;
+}
+
+body.is-phone:not(.has-gamepad) .phone-bottom-nav .zsa-nav-pill.is-ready {
+  opacity: 1;
+}
+
+body.is-phone:not(.has-gamepad) .phone-bottom-nav .phone-nav-btn {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 220ms var(--ease-gta),
+    transform 200ms var(--ease-apple-spring);
+}
+
+body.is-phone:not(.has-gamepad) .phone-bottom-nav .phone-nav-btn:active {
+  transform: scale(0.91);
+}
+
+body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end) .phone-bottom-nav .phone-nav-btn.active svg {
+  animation: zsaNavIconPop 360ms var(--ease-apple-spring) both;
+}
+
+/* ==================== 6. PC / TABLET / TV: CINEMATIC DEPTH & SPOTLIGHT SHEEN ==================== */
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .main-ribbon-layer {
+  transition:
+    transform 540ms var(--ease-gta),
+    opacity 400ms var(--ease-gta) !important;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu:not(.from-folder) .main-ribbon-layer {
+  transform: translate3d(0, -246px, 0) scale(0.96);
+  opacity: 0.24;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .ps4-game-submenu {
+  transform: translate3d(0, 32px, 0) scale(0.98);
+  transition:
+    transform 520ms var(--ease-gta),
+    opacity 380ms var(--ease-gta),
+    visibility 0s linear 520ms !important;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .ps4-game-submenu {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 540ms var(--ease-gta),
+    opacity 400ms var(--ease-gta),
+    visibility 0s linear 0s !important;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .submenu-left-col {
+  transform: translate3d(0, 22px, 0) scale(0.975);
+  transition:
+    transform 520ms var(--ease-gta) 25ms,
+    opacity 380ms var(--ease-gta) 25ms !important;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .submenu-right-col {
+  transform: translate3d(0, 30px, 0) scale(0.985);
+  transition:
+    transform 560ms var(--ease-gta) 65ms,
+    opacity 420ms var(--ease-gta) 65ms !important;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .submenu-left-col,
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .submenu-right-col {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* GTA VI hero cover zoom settle + diagonal light glint when opening submenu */
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .submenu-cover-box {
+  position: relative;
+  overflow: hidden;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .submenu-cover-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 52%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .submenu-cover-box::after {
+  animation: zsaCoverSheenSweep 840ms var(--ease-gta) 140ms both;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode) .submenu-cover-box > * {
+  transform: scale(1.06);
+  transition: transform 640ms var(--ease-gta) 60ms;
+}
+
+body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode).state-submenu .submenu-cover-box > * {
+  transform: scale(1);
+}
+
+/* Restrained Apple/Rockstar pointer sheen on desktop/tablet hover (fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-spot-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-spot-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.085),
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 240ms var(--ease-gta);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-spot-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ==================== 7. AMBIENT LIVE SIGNALS (CALM, NON-DISTRACTING) ==================== */
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .bus-dot.is-live {
+  animation: zsaLivePulse 2.4s ease-out infinite;
+}
+
+body:not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplified-mode):not(.wcag-high-contrast) .status-user .online-dot {
+  animation: zsaAccentDotPulse 3.2s ease-out infinite;
+}
+
+/* ==================== 8. TV FOCUS POLISH ==================== */
+
+body.is-tv:not(.zsa-reduced-motion):not(.zsa-simplified-mode) :is(.zsa-spatial-focused, .pad-focused) {
+  transform: scale(1.024) !important;
+  transition:
+    transform 280ms var(--ease-apple-spring),
+    box-shadow 260ms var(--ease-gta),
+    border-color 220ms var(--ease-gta) !important;
+}
+
+/* ==================== 9. FULL OPT-OUT (REDUCED MOTION / LOW-END / SIMPLIFIED / WCAG) ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .zsa-m-init,
+  .zsa-m-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .zsa-view-enter,
+  .zsa-slide-in,
+  .zsa-gate-card,
+  .bus-dot.is-live,
+  .status-user .online-dot,
+  .phone-bottom-nav .phone-nav-btn.active svg {
+    animation: none !important;
+  }
+  .phone-bottom-nav .zsa-nav-pill {
+    transition: none !important;
+  }
+}
+
+body.zsa-reduced-motion .zsa-m-init,
+body.zsa-low-end .zsa-m-init,
+body.zsa-simplified-mode .zsa-m-init,
+body.wcag-high-contrast .zsa-m-init {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.wcag-high-contrast .phone-bottom-nav .zsa-nav-pill,
+body.zsa-simplified-mode .phone-bottom-nav .zsa-nav-pill {
+  display: none !important;
+}

@@ -8,7 +8,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_SHELL = "zsa-shell-v17";
+const CACHE_SHELL = "zsa-shell-v18";
 const CACHE_ASSETS = "zsa-assets-v1";
 const ACTIVE_CACHES = [CACHE_SHELL, CACHE_ASSETS];
 
@@ -20,6 +20,7 @@ const CORE_SHELL_FILES = [
   "./style.css",
   "./tv-kiosk.css",
   "./design-craft.css",
+  "./motion-craft.css",
   "./simplified-mode.css",
   "./access-gate.js",
   "./base.js",
@@ -34,6 +35,7 @@ const CORE_SHELL_FILES = [
   "./tv-kiosk.js",
   "./capacitor-bridge.js",
   "./updater.js",
+  "./motion-craft.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

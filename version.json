@@ -1,13 +1,14 @@
 {
-  "version": "1.22.1",
+  "version": "1.23.0",
   "releaseDate": "2026-12-16",
-  "notes": "Bramka hasła przed start ekranem (admin/owner), poprawki safe-area i dolnego paska na iPhone/mobile, nowy adres oraz usunięcie sekcji autorskich.",
+  "notes": "Spójny system animacji w stylu Apple / GTA VI na mobile, PC, tablet i TV (płynne wejścia aplikacji, kaskadowe karty, przesuwany wskaźnik paska na dole, paralaksa hero i subtelny połysk).",
   "baseUrl": "https://informationtechjaz.github.io/aszlomza/",
   "files": [
     "index.html",
     "style.css",
     "tv-kiosk.css",
     "design-craft.css",
+    "motion-craft.css",
     "simplified-mode.css",
     "access-gate.js",
     "base.js",
@@ -22,6 +23,7 @@
     "tv-kiosk.js",
     "capacitor-bridge.js",
     "updater.js",
+    "motion-craft.js",
     "manifest.json",
     "favicon.ico"
   ],

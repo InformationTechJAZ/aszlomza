@@ -6,7 +6,7 @@
   const TARGET_HEX = "08dba93be1008093f2480b7888a7cadf45256e0de2fb40a0efd839d2eb060299";
   const COOKIE_MAX_AGE = 31536000;
   const FAIL_DELAY_MS = 750;
-  const ASSET_VER = "1.22.1";
+  const ASSET_VER = "1.23.0";
 
   const APP_SCRIPTS = [
     "base.js",
@@ -20,7 +20,8 @@
     "intro.js",
     "tv-kiosk.js",
     "capacitor-bridge.js",
-    "updater.js"
+    "updater.js",
+    "motion-craft.js"
   ];
 
   let unlocked = false;
