@@ -1,7 +1,7 @@
 /* ============================================================================
    ZSA Łomża — Moduł Kiosku TV, Pilnych Komunikatów, Lekcji Skróconych,
    Kodów QR „Zabierz na telefon”, Ochrony RODO oraz WCAG
-   Działa na zsalomza.github.io (GitHub Pages) oraz w ZSALomza.exe (Electron).
+   Działa na informationtechjaz.github.io/aszlomza (GitHub Pages) oraz w ZSALomza.exe (Electron).
    ============================================================================ */
 (function () {
   "use strict";
@@ -326,7 +326,7 @@
       <div class="tv-idle-grid" id="tv-idle-content"></div>
       <div class="tv-idle-footer">
         <span id="tv-idle-hint">Dotknij ekranu, porusz myszką lub naciśnij OK na pilocie, aby otworzyć menu szkoły</span>
-        <span>zsalomza.github.io</span>
+        <span>informationtechjaz.github.io/aszlomza</span>
       </div>
     `;
     document.body.appendChild(el);
@@ -488,7 +488,7 @@
   }
 
   function openTvIdle() {
-    if (!isTvMode() || idleOpen) return;
+    if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || !isTvMode() || idleOpen) return;
     ensureTvIdleDom();
     wipePublicSessionMemory();
     idleOpen = true;
@@ -563,7 +563,7 @@
       qr.make();
       target.innerHTML = qr.createSvgTag(6, 0);
     } else {
-      // Fallback: obrazek QR (działa online na zsalomza.github.io)
+      // Fallback: obrazek QR (działa online na informationtechjaz.github.io/aszlomza)
       const img = document.createElement("img");
       img.width = 210;
       img.height = 210;
@@ -577,7 +577,7 @@
   function injectQrButtons() {
     const targets = [
       { parentSel: "#zsa-timetable-view .tt-top-right-group", title: "Plan Lekcji ZSA (PDF)", url: "https://zsa.mans.edu.pl/wp-content/uploads/2026/09/PL_UC_21092026_v2.pdf" },
-      { parentSel: "#zsa-calendar-view .tt-top-right-group", title: "Terminarz ZSA Łomża", url: "https://zsalomza.github.io/" },
+      { parentSel: "#zsa-calendar-view .tt-top-right-group", title: "Terminarz ZSA Łomża", url: "https://informationtechjaz.github.io/aszlomza/" },
       { parentSel: "#zsa-buses-view .tt-top-right-group", title: "Kiedy Przyjedzie — Przystanek Szkolny", url: "https://lomza.kiedyprzyjedzie.pl/#/stops/28806:52491/departures" },
       { parentSel: "#zsa-docs-view .tt-top-right-group", title: "Dokumentacja ZSA", url: "https://zsa.mans.edu.pl/" }
     ];

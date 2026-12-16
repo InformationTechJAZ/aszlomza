@@ -1,14 +1,14 @@
 /* ============================================================================
    ZSA Łomża — Service Worker (PWA / PWABuilder / Android TWA / iOS Safari)
    - App Shell (HTML/CSS/JS): Network-First z fallbackiem offline (zawsze świeże
-     aktualizacje z zsalomza.github.io + pełne działanie offline)
+     aktualizacje z informationtechjaz.github.io/aszlomza + pełne działanie offline)
    - Zasoby statyczne (ikony, obrazy, czcionki, 3D, audio): Cache-First
    - Zewnętrzne API (Librus Worker, Supabase, Kiedy Przyjedzie, Tłumacz):
      zawsze prosto z sieci (nigdy nie cachuje wrażliwych danych ani POST-ów)
    ============================================================================ */
 "use strict";
 
-const CACHE_SHELL = "zsa-shell-v15";
+const CACHE_SHELL = "zsa-shell-v16";
 const CACHE_ASSETS = "zsa-assets-v1";
 const ACTIVE_CACHES = [CACHE_SHELL, CACHE_ASSETS];
 
@@ -21,6 +21,7 @@ const CORE_SHELL_FILES = [
   "./tv-kiosk.css",
   "./design-craft.css",
   "./simplified-mode.css",
+  "./access-gate.js",
   "./base.js",
   "./admin.js",
   "./librus.js",

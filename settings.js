@@ -504,7 +504,6 @@
       "Dokumentacja": "Documentation",
       "Kontakt": "Contact",
       "Ustawienia": "Settings",
-      "Autorzy": "Authors",
       "Informacje": "Information",
       "Start": "Start",
       "Wróć": "Back",
@@ -719,7 +718,6 @@
       "Dokumentacja": "Документація",
       "Kontakt": "Контакти",
       "Ustawienia": "Налаштування",
-      "Autorzy": "Автори",
       "Informacje": "Інформація",
       "Start": "Старт",
       "Wróć": "Назад",
@@ -993,7 +991,7 @@
     if (!s || s.length < 2) return true;
     if (/^[\d\s.,:;+\-–—/%()•★☆✕○●◀▶▲▼←→↑↓!?|#@\[\]{}]+$/.test(s)) return true;
     if (/^https?:\/\//i.test(s) || /^[\w.-]+@[\w.-]+\.\w+$/i.test(s)) return true;
-    if (/^(zsalomza\.github\.io|zsa\.mans\.edu\.pl|ZSA Łomża|ZSAGames|Librus|Librus Synergia|Polski|English|Українська|WebGL|WCAG|PDF|QR|OS|PS4|MANS)$/i.test(s)) return true;
+    if (/^(informationtechjaz\.github\.io(?:\/aszlomza)?|zsa\.mans\.edu\.pl|ZSA Łomża|ZSAGames|Librus|Librus Synergia|Polski|English|Українська|WebGL|WCAG|PDF|QR|OS|PS4|MANS)$/i.test(s)) return true;
     if (/^\d[A-Z]{1,3}\s+(ALO|AT)$/i.test(s)) return true;
     if (!/[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(s)) return true;
     return false;
@@ -1076,7 +1074,7 @@
         : `${m[1]} – Lesson ${roomTr} (${m[3]}), ends in ${m[4]}`;
     }
 
-    // Przerwa N., Plan 4D AT, Mój plan (4D AT) →, Lekcja N, Sala N, N zmian w planie, za N dni
+    // Przerwa N., Plan klasy, Mój plan →, Lekcja N, Sala N, N zmian w planie, za N dni
     m = core.match(/^Przerwa\s+(\d+)\.$/);
     if (m) return lang === "uk" ? `Перерва ${m[1]}.` : `Break ${m[1]}.`;
 

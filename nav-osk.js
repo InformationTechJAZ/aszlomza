@@ -266,7 +266,7 @@
       ["Z", "X", "C", "V", "B", "N", "M", "-", "_", "."]
     ],
     extra: [
-      ["@", ".pl", ".com", ".edu.pl", "zsa", "4D AT", "http://", "https://", "www.", "2026"],
+      ["@", ".pl", ".com", ".edu.pl", "zsa", "mans", "http://", "https://", "www.", "2026"],
       ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
       ["+", "-", "*", "/", "=", "%", ",", ".", ":", ";"],
       ["(", ")", "[", "]", "{", "}", "!", "?", "#", "_"]
@@ -1240,7 +1240,7 @@
 
   /* ==========================================================================
      4. UNIWERSALNY SILNIK NAWIGACJI PRZESTRZENNEJ 2D (LIBRUS, KALKULATOR,
-        USTAWIENIA, GOLDHEN, TERMINARZ, AUTORZY, MODAL PŁYTY)
+        USTAWIENIA, GOLDHEN, TERMINARZ, MODAL PŁYTY)
      ========================================================================== */
   const FOCUSABLE_SELECTOR = [
     "button:not([disabled])",
@@ -1289,7 +1289,6 @@
       "zsa-calendar-view",
       "zsa-buses-view",
       "zsa-it-tools-view",
-      "zsa-authors-view",
       "zsa-exit-view"
     ];
 
@@ -1562,7 +1561,7 @@
       return "HANDLED";
     }
 
-    // Jeśli nie ma kolejnego elementu w górę/w dół — przewiń kontener (np. Autorzy, długie listy)
+    // Jeśli nie ma kolejnego elementu w górę/w dół — przewiń kontener (np. długie listy)
     if (dir === "down" || dir === "up") {
       const scroller = getScrollableAncestor(cur, ctx.root);
       if (scroller) {
@@ -1645,7 +1644,7 @@
     "keydown",
     (e) => {
       // Skrót F2 otwiera/zamyka klawiaturę PS4 (tylko gdy OSK jest dozwolone)
-      if (document.body.classList.contains("zsa-simplified-mode")) return;
+      if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
       if (e.key === "F2" && !isMobileWithoutGamepad()) {
         if (oskOpen) {
           e.preventDefault();
@@ -1801,7 +1800,7 @@
 
   // Pokazuj pływający przycisk ⌨ PS4 przy fokusie dowolnego pola tekstowego (albo otwórz OSK od razu na padzie)
   document.addEventListener("focusin", (e) => {
-    if (document.body.classList.contains("zsa-simplified-mode")) return;
+    if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
     const el = e.target;
     if (!isTextLikeInput(el)) {
       if (!oskOpen && oskTriggerBtn) oskTriggerBtn.classList.remove("visible");
@@ -1842,7 +1841,7 @@
 
   // Synchronizacja podświetlenia przy najechaniu myszką w widokach spatial-nav (pomija dotyk na mobile)
   document.addEventListener("pointerover", (e) => {
-    if (document.body.classList.contains("zsa-simplified-mode")) return;
+    if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
     if (oskOpen || isSelectOpen() || e.pointerType === "touch" || isMobileWithoutGamepad()) return;
     const ctx = getActiveSpatialContainer();
     if (!ctx) return;

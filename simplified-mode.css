@@ -783,3 +783,13 @@ body.zsa-simplified-mode .lib-svg-tile-icon svg {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* Ekran dostępu zawsze nad trybem uproszczonym */
+body.zsa-simplified-mode.zsa-access-locked .zsa-simple-shell,
+body.zsa-simplified-mode.zsa-access-locked .ps4-stage {
+  display: none !important;
+}
+body.zsa-simplified-mode .zsa-access-gate {
+  display: flex !important;
+}

@@ -3812,3 +3812,162 @@ body.is-phone .zsa-news-list {
   flex: 0 0 auto;
   overflow: visible !important;
 }
+
+
+/* ================= 35. EKRAN DOSTĘPU (PIERWSZE URUCHOMIENIE / ADMIN & OWNER) ================= */
+html.zsa-access-locked,
+body.zsa-access-locked {
+  overflow: hidden !important;
+}
+
+body.zsa-access-locked #ps4-boot-intro,
+body.zsa-access-locked .ps4-stage,
+body.zsa-access-locked .ps4-top-bar,
+body.zsa-access-locked .zsa-simple-shell,
+body.zsa-access-locked .ps4-bottom-prompts,
+body.zsa-access-locked .phone-bottom-nav,
+body.zsa-access-locked .mobile-controls,
+body.zsa-access-locked #zsa-update-banner,
+body.zsa-access-locked #zsa-tv-idle-overlay,
+body.zsa-access-locked #school-3d-canvas,
+body.zsa-access-locked #ps4-wave-canvas {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.zsa-access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #091326;
+  color: #f4f7fb;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+
+.zsa-access-gate.is-unlocked {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zsa-gate-card {
+  width: min(400px, 100%);
+  padding: 28px 26px 24px;
+  border-radius: 14px;
+  background: #101e38;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zsa-gate-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zsa-gate-arc {
+  width: 46px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.zsa-gate-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.zsa-gate-sub {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: #a9b9d2;
+}
+
+.zsa-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zsa-gate-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zsa-gate-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #081022;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-family: inherit;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.zsa-gate-input:focus {
+  border-color: #f28436;
+  box-shadow: 0 0 0 3px rgba(242, 132, 54, 0.26);
+}
+
+.zsa-gate-toggle {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #182b4d;
+  color: #dbe6f7;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.zsa-gate-toggle:hover {
+  background: #213965;
+  color: #ffffff;
+}
+
+.zsa-gate-submit {
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #d96b27;
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.zsa-gate-submit:hover:not(:disabled) {
+  background: #e57a35;
+}
+
+.zsa-gate-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.zsa-gate-error {
+  min-height: 18px;
+  font-size: 0.84rem;
+  color: #fca5a5;
+}

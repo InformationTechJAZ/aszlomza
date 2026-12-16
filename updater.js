@@ -1,6 +1,6 @@
 /* ============================================================================
    ZSA Łomża — Automatyczne Sprawdzanie i Instalacja Aktualizacji (GitHub Pages)
-   - Łączy się z https://zsalomza.github.io/version.json
+   - Łączy się z https://informationtechjaz.github.io/aszlomza/version.json
    - W aplikacji Android (Capacitor APK): pobiera TYLKO zaktualizowane pliki
      z GitHuba przez natywny plugin ZsaOta i instaluje je w pamięci aplikacji
      (bez ponownego pobierania .apk i z pełnym działaniem offline!)
@@ -12,8 +12,8 @@
 
   const META_VER = document.querySelector('meta[name="zsa-app-version"]')?.getAttribute("content");
   const BUNDLED_VERSION = (META_VER || "1.20.0").trim();
-  const VERSION_URL = "https://zsalomza.github.io/version.json";
-  const DEFAULT_BASE_URL = "https://zsalomza.github.io/";
+  const VERSION_URL = "https://informationtechjaz.github.io/aszlomza/version.json";
+  const DEFAULT_BASE_URL = "https://informationtechjaz.github.io/aszlomza/";
   const FETCH_TIMEOUT_MS = 4500;
   const MIN_CHECK_INTERVAL_MS = 15 * 60 * 1000;
   const DISMISS_SESSION_KEY = "zsa_update_dismissed_ver_v1";
@@ -24,6 +24,7 @@
     "tv-kiosk.css",
     "design-craft.css",
     "simplified-mode.css",
+    "access-gate.js",
     "base.js",
     "admin.js",
     "librus.js",
@@ -370,7 +371,7 @@
     if (!info) return;
     if (!forceShow && isDismissedForSession(info.tag)) return;
 
-    if (window.ZSA_INTRO && typeof window.ZSA_INTRO.isActive === "function" && window.ZSA_INTRO.isActive()) {
+    if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || (window.ZSA_INTRO && typeof window.ZSA_INTRO.isActive === "function" && window.ZSA_INTRO.isActive())) {
       clearTimeout(introWaitTimer);
       introWaitTimer = setTimeout(() => renderAndShowUpdateBanner(info, forceShow), 550);
       return;

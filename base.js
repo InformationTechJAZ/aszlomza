@@ -120,7 +120,7 @@
         id: "przygoda-davea",
         title: "Przygoda Dave'a",
         subtitle: "PROJEKT #1 • ZSAGAMES",
-        url: "https://zsalomza.github.io/platformer",
+        url: "https://informationtechjaz.github.io/aszlomza/platformer",
         cover: "PDCover.png",
         background: "PDBackground.png",
         music: "PDTheme.mp3",
@@ -133,7 +133,7 @@
         id: "aksamitna-otchlan",
         title: "AKSAMITNA OTCHŁAŃ",
         subtitle: "PROJEKT #2 • ZSAGAMES",
-        url: "https://zsalomza.github.io/velvet",
+        url: "https://informationtechjaz.github.io/aszlomza/velvet",
         cover: "VPCover.png",
         background: "VPBackground.mp4",
         music: "VPTheme.mp3",
@@ -146,7 +146,7 @@
         id: "ravenfield-pl",
         title: "RavenField Polska Edition",
         subtitle: "PROJEKT #3 • ZSAGAMES",
-        url: "https://zsalomza.github.io/ravenfield",
+        url: "https://informationtechjaz.github.io/aszlomza/ravenfield",
         cover: "RFCover.png",
         background: "RFBackground.png",
         music: "RFTheme.mp3",
@@ -368,7 +368,7 @@
         type: "system",
         title: "Leaderboards & Rankingi",
         subtitle: "SIECIOWA TABLICA WYNIKÓW",
-        url: "https://zsalomza.github.io/leaderboards",
+        url: "https://informationtechjaz.github.io/aszlomza/leaderboards",
         cover: "LCoverNew.png",
         background: "LBackground.png",
         music: "",
@@ -418,29 +418,6 @@
         description: "Zmień motyw kolorystyczny i fale w tle, dostosuj model 3D szkoły, włącz lub wyłącz dźwięki menu i muzykę oraz skonfiguruj interfejs.",
         svg: `<svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M23 11a3 3 0 0 0-3 3v6h-8a4 4 0 0 0-4 4v26a4 4 0 0 0 4 4h40a4 4 0 0 0 4-4V24a4 4 0 0 0-4-4h-8v-6a3 3 0 0 0-3-3H23zm2 5h14v4H25v-4zm-13 18h40v4H36v4h-8v-4H12v-4z"/>
-              </svg>`
-      },
-      {
-        id: "authors-app",
-        type: "system",
-        isAuthors: true,
-        title: "Autorzy",
-        subtitle: "INFORMACJE O PROJEKCIE • KLASA 4D AT",
-        url: "",
-        cover: "",
-        background: "",
-        music: "",
-        fallbackBg: "",
-        author: "Uczniowie klasy 4D AT — ZSA w Łomży",
-        platform: "Projekt uczniowski (Non-Profit / Edukacyjny)",
-        description: "Informacje o twórcach portalu ZSA MANS Łomża, jego celu wspierającym uczniów, źródłach danych oraz kontakcie dla Dyrekcji i Nauczycieli.",
-        svg: `<svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
-                <circle cx="32" cy="21" r="8"/>
-                <path d="M18 49c0-7.5 6.3-13 14-13s14 5.5 14 13v3H18v-3z"/>
-                <circle cx="14.5" cy="26" r="5.2" opacity="0.82"/>
-                <path d="M6 49c0-5.2 3.8-9 9-9 .8 0 1.6.1 2.4.3-2.1 2.4-3.4 5.4-3.4 8.7v3H6v-3z" opacity="0.82"/>
-                <circle cx="49.5" cy="26" r="5.2" opacity="0.82"/>
-                <path d="M58 49c0-5.2-3.8-9-9-9-.8 0-1.6.1-2.4.3 2.1 2.4 3.4 5.4 3.4 8.7v3h8v-3z" opacity="0.82"/>
               </svg>`
       },
       {
@@ -1593,7 +1570,7 @@
     window.triggerZsaDesktopShutdown = triggerZsaDesktopShutdown;
 
     function syncBackgroundMusic() {
-      if (isShuttingDown || isSystemSleeping || !runtimeSystemSettings.musicEnabled) {
+      if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || isShuttingDown || isSystemSleeping || !runtimeSystemSettings.musicEnabled) {
         trackRegistry.forEach((track) => track.fadeOut());
         return;
       }
@@ -8112,14 +8089,7 @@ const TEACHERS_PDF_DB = [
         startBtnTextEl.textContent = "Zastosuj i Wróć";
         startBtnEl.classList.add("focused");
         if (typeof window.onOpenZsaSettings === "function") window.onOpenZsaSettings();
-      } else if (item.isAuthors) {
-        if (zsaAuthorsViewEl) zsaAuthorsViewEl.style.display = "flex";
-        rightLabelEl.textContent = "O projekcie • 4D AT";
-        leftNavLabelEl.textContent = "Autorzy i Informacje";
-        startBtnTextEl.textContent = "Kontakt ZSA";
-        startBtnEl.classList.add("focused");
-        const authorsScroll = document.getElementById("authors-scroll-wrap");
-        if (authorsScroll) authorsScroll.scrollTop = 0;
+      
       } else if (item.isExit) {
         if (zsaExitViewEl) zsaExitViewEl.style.display = "flex";
         rightLabelEl.textContent = "Opcje zasilania";
@@ -8146,7 +8116,7 @@ const TEACHERS_PDF_DB = [
         document.getElementById("sub-desc-text").textContent = item.description || "";
         document.getElementById("sub-meta-author").textContent = item.author || "ZSA Łomża";
         document.getElementById("sub-meta-platform").textContent = item.platform || "Przeglądarka HTML5";
-        document.getElementById("sub-meta-url").textContent = item.url || "https://zsalomza.github.io";
+        document.getElementById("sub-meta-url").textContent = item.url || "https://informationtechjaz.github.io/aszlomza/";
       }
 
       updateSubmenuBackdropMedia(item);
@@ -9366,6 +9336,7 @@ const TEACHERS_PDF_DB = [
     }
 
     window.addEventListener("keydown", (e) => {
+      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (isShuttingDown) { e.preventDefault(); return; }
       if (document.body.classList.contains("zsa-simplified-mode")) {
         if (isWebInternalBrowserOpen && (e.key === "F1" || (e.altKey && e.key === "Home") || e.key === "Escape")) {
@@ -9501,6 +9472,7 @@ const TEACHERS_PDF_DB = [
 
     let lastWheelTime = 0;
     window.addEventListener("wheel", (e) => {
+      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (isShuttingDown) return;
       if (document.body.classList.contains("zsa-simplified-mode")) return;
       if (window.ZSA_PS4_OSK && window.ZSA_PS4_OSK.isOpen()) return;
@@ -9574,6 +9546,7 @@ const TEACHERS_PDF_DB = [
     }, true);
 
     window.addEventListener("touchstart", (e) => {
+      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) { touchSwipeDisabled = true; return; }
       if (document.body.classList.contains("zsa-simplified-mode")) { touchSwipeDisabled = true; return; }
       if (window.ZSA_INTRO && window.ZSA_INTRO.isBlockingInput()) return;
       if (isSystemSleeping || e.touches.length !== 1) return;
@@ -9599,6 +9572,7 @@ const TEACHERS_PDF_DB = [
     }, { passive: true });
 
     window.addEventListener("touchmove", (e) => {
+      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (document.body.classList.contains("zsa-simplified-mode")) return;
       if (window.ZSA_INTRO && window.ZSA_INTRO.isBlockingInput()) return;
       if (isSystemSleeping || e.touches.length !== 1 || touchSwipeDisabled) return;
@@ -10315,6 +10289,7 @@ const TEACHERS_PDF_DB = [
     }
 
     function pollGamepad(now, dtSec = 0.016) {
+      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       const currentlyConnected = checkAnyGamepadConnected();
       if (currentlyConnected !== isGamepadConnected) {
         syncInputPromptsUI();
@@ -11332,7 +11307,7 @@ const TEACHERS_PDF_DB = [
         selEl.innerHTML = window.getZsaAllClassIds()
           .map((id) => `<option value="${id}">${id}</option>`)
           .join("");
-        selEl.value = runtimeSystemSettings.pinnedClass || "4D AT";
+        selEl.value = runtimeSystemSettings.pinnedClass || "1A ALO";
       }
 
       if (jumpBtn) {
@@ -11606,8 +11581,15 @@ const TEACHERS_PDF_DB = [
       fetchLatestZsaNews2026(false);
       fetchCloudScheduleData();
     };
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(runDeferredStartupFetches, { timeout: 1400 });
+    const scheduleStartupFetches = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runDeferredStartupFetches, { timeout: 1400 });
+      } else {
+        setTimeout(runDeferredStartupFetches, 750);
+      }
+    };
+    if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) {
+      window.ZSA_ACCESS_GATE.onUnlock(scheduleStartupFetches);
     } else {
-      setTimeout(runDeferredStartupFetches, 750);
+      scheduleStartupFetches();
     }

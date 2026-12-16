@@ -1,14 +1,15 @@
 {
-  "version": "1.21.2",
-  "releaseDate": "2026-11-25",
-  "notes": "Przełącznik automatycznego logowania Librusa w Ustawieniach, naprawione przyciski i widoki na mobile (Wykaz %, Frekwencja i Tematy, Zadania, Nowości) oraz posty z Facebooka ZSALOMZA w Co nowego.",
-  "baseUrl": "https://zsalomza.github.io/",
+  "version": "1.22.0",
+  "releaseDate": "2026-12-16",
+  "notes": "Migracja na nowy adres, zabezpieczenie pierwszego dostępu hasłem (admin/owner) oraz usunięcie sekcji autorskich.",
+  "baseUrl": "https://informationtechjaz.github.io/aszlomza/",
   "files": [
     "index.html",
     "style.css",
     "tv-kiosk.css",
     "design-craft.css",
     "simplified-mode.css",
+    "access-gate.js",
     "base.js",
     "admin.js",
     "librus.js",
@@ -25,7 +26,7 @@
     "favicon.ico"
   ],
   "apkVersion": "1.16.0",
-  "apkUrl": "https://github.com/zsalomza/zsalomza.github.io/releases/latest",
+  "apkUrl": "https://github.com/informationtechjaz/aszlomza/releases/latest",
   "desktopVersion": "1.15.0",
-  "desktopUrl": "https://github.com/zsalomza/zsalomza.github.io/releases/latest"
+  "desktopUrl": "https://github.com/informationtechjaz/aszlomza/releases/latest"
 }

@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="zsa-access-locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ZSA MANS Łomża</title>
   <meta name="description" content="Portal uczniowski Zespołu Szkół Akademickich w Łomży." />
   <meta name="theme-color" content="#0d182d" />
-  <meta name="zsa-app-version" content="1.21.2" />
+  <meta name="zsa-app-version" content="1.22.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="ZSA MANS Łomża" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="shortcut icon" href="/favicon.ico?v=3" type="image/x-icon" />
-  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-192.png?v=3" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=3" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=3" />
-  <meta name="msapplication-TileImage" content="/icons/icon-512.png?v=3" />
+  <link rel="shortcut icon" href="./favicon.ico?v=3" type="image/x-icon" />
+  <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png?v=3" />
+  <meta name="msapplication-TileImage" content="./icons/icon-512.png?v=3" />
   <meta name="msapplication-TileColor" content="#0d182d" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +30,50 @@
   <link rel="stylesheet" href="design-craft.css" />
   <link rel="stylesheet" href="simplified-mode.css" />
 </head>
-<body class="state-intro">
+<body class="state-intro zsa-access-locked">
+  <div class="zsa-access-gate" id="zsa-access-gate" role="dialog" aria-modal="true" aria-labelledby="zsa-gate-title">
+    <div class="zsa-gate-card">
+      <div class="zsa-gate-head">
+        <svg class="zsa-gate-arc" viewBox="0 0 110 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#ff832b" d="M 12.5 34.5 C 3.2 36.8, -1.2 26.8, 5.4 19.6 C 29.5 4.8, 72.5 -2.6, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+          <path fill="#c74e12" opacity="0.42" d="M 12.5 34.5 C 6.8 35.8, 2.2 32.2, 2.4 27.6 C 33.8 13.6, 70.0 2.8, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+        </svg>
+        <div>
+          <h1 class="zsa-gate-title" id="zsa-gate-title">ZSA MANS Łomża</h1>
+          <p class="zsa-gate-sub">Wpisz hasło dostępu, aby uruchomić aplikację.</p>
+        </div>
+      </div>
+      <form class="zsa-gate-form" id="zsa-gate-form" autocomplete="off">
+        <div class="zsa-gate-input-wrap">
+          <input type="password" id="zsa-gate-pass" class="zsa-gate-input" placeholder="Hasło dostępu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required />
+          <button type="button" id="zsa-gate-toggle" class="zsa-gate-toggle">Pokaż</button>
+        </div>
+        <button type="submit" id="zsa-gate-submit" class="zsa-gate-submit">Odblokuj</button>
+        <div class="zsa-gate-error" id="zsa-gate-error" role="alert"></div>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        var ok = false;
+        var a = (localStorage.getItem("zsa_is_admin") || localStorage.getItem("admin") || "").toLowerCase();
+        var o = (localStorage.getItem("zsa_is_owner") || localStorage.getItem("owner") || "").toLowerCase();
+        var r = (localStorage.getItem("zsa_access_role") || localStorage.getItem("role") || "").toLowerCase();
+        if (((a === "true" || a === "1") && (o === "true" || o === "1")) || (r.indexOf("admin") !== -1 && r.indexOf("owner") !== -1)) ok = true;
+        if (!ok && document.cookie) {
+          var c = document.cookie.toLowerCase();
+          if ((/(?:^|;\s*)(?:zsa_)?admin=(?:1|true)(?:;|$)/.test(c) && /(?:^|;\s*)(?:zsa_)?owner=(?:1|true)(?:;|$)/.test(c)) || /(?:^|;\s*)(?:zsa_)?role=[^;]*admin[^;]*owner|(?:^|;\s*)(?:zsa_)?role=[^;]*owner[^;]*admin/.test(c)) ok = true;
+        }
+        if (ok) {
+          document.documentElement.classList.remove("zsa-access-locked");
+          document.body.classList.remove("zsa-access-locked");
+          var g = document.getElementById("zsa-access-gate");
+          if (g) g.style.display = "none";
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- TŁO FAL XMB/PS4 + WARSTWA CUSTOM TŁA GRY (OBRAZ / GIF / WIDEO BEZ DŹWIĘKU) -->
   <canvas id="school-3d-canvas"></canvas>
@@ -65,10 +108,10 @@
         <div class="boot-warning-title">INFORMACJA — ZSA MANS Łomża</div>
         <div class="boot-warning-divider"></div>
         <p class="boot-warning-text">
-          <strong>ZSA MANS Łomża</strong> to niekomercyjny projekt uczniowski stworzony przez uczniów klasy <strong>4D AT</strong> dla społeczności Zespołu Szkół Akademickich w Łomży.
+          <strong>ZSA MANS Łomża</strong> to portal informacyjny dla społeczności Zespołu Szkół Akademickich w Łomży.
         </p>
         <p class="boot-warning-text">
-          Jeśli chcesz dowiedzieć się więcej o projekcie i prawach autorskich, zajrzyj do zakładki <strong>„Autorzy”</strong> w menu głównym.
+          Plan lekcji, rozkład autobusów, terminarz, dokumentacja oraz narzędzia szkolne w jednym miejscu.
         </p>
         <div class="boot-warning-skip-hint" id="boot-warning-skip-hint" style="display:none;">
           Kliknij lub naciśnij Spację / Enter, aby pominąć
@@ -408,7 +451,7 @@
 
           <div class="info-meta-grid">
             <div class="info-meta-card">
-              <span class="meta-label">Wydawca / Autor</span>
+              <span class="meta-label">Wydawca</span>
               <span class="meta-value" id="sub-meta-author">ZSA MANS w Łomży</span>
             </div>
             <div class="info-meta-card">
@@ -417,7 +460,7 @@
             </div>
             <div class="info-meta-card">
               <span class="meta-label">Adres docelowy</span>
-              <span class="meta-value" id="sub-meta-url">https://zsalomza.github.io</span>
+              <span class="meta-value" id="sub-meta-url">https://informationtechjaz.github.io/aszlomza/</span>
             </div>
           </div>
         </div>
@@ -2053,87 +2096,6 @@
             <div class="it-tools-grid" id="it-tools-grid"></div>
           </div>
         </div>
-
-        <!-- WIDOK APLIKACJI: AUTORZY I INFORMACJE O PROJEKCIE (KLASA 4D AT) -->
-        <div class="zsa-authors-view" id="zsa-authors-view">
-          <div class="authors-scroll-wrap" id="authors-scroll-wrap">
-            <!-- Baner tytułowy -->
-            <div class="dir-detail-hero authors-hero">
-              <span class="dir-detail-badge">INFORMACJE O PROJEKCIE • SPOŁECZNOŚĆ ZSA W ŁOMŻY</span>
-              <h2 class="dir-detail-title">ZSA MANS Łomża — Stworzone przez uczniów klasy 4D AT (KINEX oraz GigaZupa)</h2>
-              <p class="dir-detail-lead">
-                Niekomercyjny projekt uczniowski powstały z myślą o społeczności <strong>Zespołu Szkół Akademickich w Łomży</strong>, aby ułatwić codzienną organizację nauki oraz połączyć praktyczne narzędzia szkolne z pasją do programowania.
-              </p>
-            </div>
-
-            <!-- Główne informacje i intencje projektu -->
-            <div class="authors-grid">
-              <article class="dir-info-card authors-card">
-                <div class="dir-info-card-head">
-                  <span class="dir-info-card-title">Cel projektu — pomoc uczniom ZSA MANS</span>
-                  <span class="dir-info-card-code">NARZĘDZIE SZKOLNE</span>
-                </div>
-                <p class="dir-info-card-desc">
-                  Projekt powstał jako szybsza, czytelniejsza i wygodniejsza alternatywa wspierająca uczniów ZSA MANS w codziennym sprawdzaniu planu lekcji, godzin dzwonków, planu nauczycieli, dokumentów szkolnych, kalkulatora ocen oraz szybkiego podglądu ocen i tematów lekcji — szczególnie wtedy, gdy standardowy dziennik Librus działa wolno, jest mało intuicyjny lub chwilowo niedostępny.
-                </p>
-              </article>
-
-              <article class="dir-info-card authors-card school-only-el">
-                <div class="dir-info-card-head">
-                  <span class="dir-info-card-title">Nowoczesny interfejs i dostępność</span>
-                  <span class="dir-info-card-code">PROJEKT UCZNIOWSKI</span>
-                </div>
-                <p class="dir-info-card-desc">
-                  Serwis <strong>ZSA MANS Łomża</strong> został zaprojektowany z myślą o szybkości, przejrzystości i wygodzie obsługi na każdym urządzeniu — telefonach, tabletach, komputerach szkolnych oraz ekranach informacyjnych TV. Projekt ma charakter wyłącznie edukacyjny oraz użytkowy i powstał z pełnym szacunkiem dla społeczności szkoły.
-                </p>
-              </article>
-
-              <article class="dir-info-card authors-card games-only-el">
-                <div class="dir-info-card-head">
-                  <span class="dir-info-card-title">Życzliwa przerwa</span>
-                  <span class="dir-info-card-code">SZACUNEK &amp; PASJA</span>
-                </div>
-                <p class="dir-info-card-desc">
-                  Nazwa <strong>ZSA MANS Łomża</strong> ma charakter lekkiej, życzliwej parodii nawiązującej do interfejsu konsolowego (PlayStation®4). Projekt <strong>nie ma w żadnym stopniu na celu nikogo obrażać, ośmieszać ani upokarzać</strong> — ani szkoły, ani Dyrekcji, ani Nauczycieli, ani uczniów. Sekcja gier zawiera autorskie projekty uczniowskie, które mają zapewnić chwilę rozrywki w czasie wolnym lub gdy ktoś po prostu nie ma w co zagrać.
-                </p>
-              </article>
-            </div>
-
-            <!-- Informacja dla Pani Dyrektor, Nauczycieli i Pracowników Szkoły -->
-            <div class="authors-contact-banner">
-              <div class="authors-contact-head">
-                <span class="dir-detail-badge" style="margin:0;">INFORMACJA DLA DYREKCJI, NAUCZYCIELI I PRACOWNIKÓW ZSA MANS</span>
-              </div>
-              <p class="authors-contact-text">
-                Szanowna Pani Dyrektor, Szanowni Nauczyciele oraz Pracownicy Zespołu Szkół Akademickich w Łomży — cały serwis został stworzony wyłącznie w dobrej wierze, dla wygody i wsparcia uczniów naszej szkoły. Jeżeli jakikolwiek element strony budzi Państwa wątpliwości, wymaga poprawki, aktualizacji lub usunięcia, <strong>serdecznie prosimy o kontakt z uczniami klasy 4D AT: KINEX lub GigaZupa</strong>. Chętnie wysłuchamy wszelkich uwag i niezwłocznie wprowadzimy wskazane zmiany.
-              </p>
-            </div>
-
-            <!-- Prawa autorskie i zastrzeżenia (Sony / PS4 / Non-profit) -->
-            <div class="dir-highlights-box authors-legal-box">
-              <div class="dir-highlights-title">Prawa autorskie, źródła i zastrzeżenia (Credits &amp; Legal)</div>
-              <ul class="dir-highlights-list authors-legal-list">
-                <li class="school-only-el">
-                  <span><strong>Dostępność i platformy:</strong> Portal działa bezpośrednio w przeglądarce (PWA), na telefonach z Androidem i iOS, komputerach Windows oraz szkolnych ekranach informacyjnych TV.</span>
-                </li>
-                <li class="games-only-el">
-                  <span><strong>PlayStation®4 / Orbis OS:</strong> Układ wizualny menu jest niekomercyjnym hołdem fanowskim. <em>All rights to the PlayStation 4 system menu design, visual identity, and trademarks belong to Sony Interactive Entertainment Inc.</em></span>
-                </li>
-                <li>
-                  <span class="school-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji oraz narzędzi szkolnych przygotowali uczniowie <strong>klasy 4D AT | KINEX oraz GigaZupa (ZSA w Łomży)</strong> w celach edukacyjnych i organizacyjnych (projekt w 100% niekomercyjny / non-profit).</span>
-                  <span class="games-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji, narzędzi szkolnych i autorskich gier przygotowali uczniowie <strong>klasy 4D AT | KINEX oraz GigaZupa (ZSA w Łomży)</strong> w celach edukacyjnych i hobbystycznych (projekt w 100% niekomercyjny / non-profit).</span>
-                </li>
-                <li>
-                  <span><strong>Materiały ZSA:</strong> Plany lekcji, regulaminy, statuty i aktualności pochodzą z publicznych źródeł <strong>ZSA MANS w Łomży</strong> (zsa.mans.edu.pl) i służą wyłącznie ułatwieniu dostępu uczniom.</span>
-                </li>
-                <li>
-                  <span><strong>Prywatność:</strong> Dane logowania w Szybkim Librusie nie są nigdzie zapisywane ani przechowywane przez twórców — służą wyłącznie do jednorazowego <strong>TYMCZASOWEGO W TEJ SESJI</strong> odczytu danych użytkownika.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
         <!-- WIDOK APLIKACJI: JAKIE AUTOBUSY? (KIEDY PRZYJEDZIE ŁOMŻA — CZYSTY JSON) -->
         <div class="zsa-buses-view" id="zsa-buses-view" style="display:none;">
           <div class="tt-top-bar bus-top-bar">
@@ -2252,6 +2214,7 @@
     </div>
   </div>
 
+   <script src="access-gate.js"></script>
    <script src="base.js"></script>
    <script src="admin.js"></script>
    <script src="librus.js"></script>

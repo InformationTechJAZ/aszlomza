@@ -622,6 +622,12 @@
 
   function boot() {
     bindIntroEvents();
+    if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) {
+      window.ZSA_ACCESS_GATE.onUnlock(() => {
+        startBootSequence(false);
+      });
+      return;
+    }
     startBootSequence(false);
   }
 
