@@ -1,0 +1,100 @@
+{
+  "id": "/",
+  "name": "ZSA Łomża",
+  "short_name": "ZSA Łomża",
+  "description": "Portal uczniowski Zespołu Szkół Akademickich w Łomży.",
+  "lang": "pl",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#0d182d",
+  "theme_color": "#0d182d",
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan Lekcji",
+      "short_name": "Plan",
+      "description": "Otwórz plan lekcji klas ALO i AT",
+      "url": "/?app=timetable-app&source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Szybki Librus",
+      "short_name": "Librus",
+      "description": "Oceny, frekwencja, wiadomości i zadania",
+      "url": "/?app=librus-app&source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Terminarz",
+      "short_name": "Terminarz",
+      "description": "Dni wolne, nieobecności i sprawdziany",
+      "url": "/?app=calendar-app&source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Jakie Autobusy?",
+      "short_name": "Autobusy",
+      "description": "Odjazdy na żywo i rozkład z przystanku szkolnego",
+      "url": "/?app=buses-app&source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": "1.21.2",
+  "releaseDate": "2026-11-25",
+  "notes": "Naprawiono zły napis drugiego przystanku w aplikacji (Kiedy autobus)",
+  "baseUrl": "https://zsalomza.github.io/",
+  "files": [
+    "index.html",
+    "style.css",
+    "tv-kiosk.css",
+    "design-craft.css",
+    "simplified-mode.css",
+    "base.js",
+    "admin.js",
+    "librus.js",
+    "calculator.js",
+    "buses.js",
+    "settings.js",
+    "school-bg-3d.js",
+    "nav-osk.js",
+    "intro.js",
+    "tv-kiosk.js",
+    "capacitor-bridge.js",
+    "updater.js",
+    "manifest.json",
+    "favicon.ico"
+  ],
+  "apkVersion": "1.16.0",
+  "apkUrl": "https://github.com/zsalomza/zsalomza.github.io/releases/latest",
+  "desktopVersion": "1.15.0",
+  "desktopUrl": "https://github.com/zsalomza/zsalomza.github.io/releases/latest"
+}

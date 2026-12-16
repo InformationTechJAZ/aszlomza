@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ZSA MANS Łomża</title>
+  <meta name="description" content="Portal uczniowski Zespołu Szkół Akademickich w Łomży." />
+  <meta name="theme-color" content="#0d182d" />
+  <meta name="zsa-app-version" content="1.21.2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="ZSA MANS Łomża" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="shortcut icon" href="/favicon.ico?v=3" type="image/x-icon" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=3" />
+  <meta name="msapplication-TileImage" content="/icons/icon-512.png?v=3" />
+  <meta name="msapplication-TileColor" content="#0d182d" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tv-kiosk.css" />
+  <link rel="stylesheet" href="design-craft.css" />
+  <link rel="stylesheet" href="simplified-mode.css" />
+</head>
+<body class="state-intro">
+
+  <!-- TŁO FAL XMB/PS4 + WARSTWA CUSTOM TŁA GRY (OBRAZ / GIF / WIDEO BEZ DŹWIĘKU) -->
+  <canvas id="school-3d-canvas"></canvas>
+  <canvas id="ps4-wave-canvas"></canvas>
+  <div class="game-theme-backdrop" id="game-theme-backdrop">
+    <video class="game-theme-video" id="game-theme-video" muted loop playsinline preload="metadata"></video>
+  </div>
+
+  <!-- PS4 SYSTEM BOOT INTRO (ZSAGames 1:1) -->
+  <div class="ps4-boot-intro phase-logo" id="ps4-boot-intro" aria-live="polite">
+    <div class="boot-black-veil"></div>
+
+    <!-- FAZA 1: Białe logo ZSAGames na czarnym tle (preloading zasobów w tle) -->
+    <div class="boot-logo-stage">
+      <div class="boot-main-logo">
+        <svg class="boot-zsa-mark" viewBox="0 0 110 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#ffffff" d="M 12.5 34.5 C 3.2 36.8, -1.2 26.8, 5.4 19.6 C 29.5 4.8, 72.5 -2.6, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+          <path fill="rgba(255,255,255,0.45)" d="M 12.5 34.5 C 6.8 35.8, 2.2 32.2, 2.4 27.6 C 33.8 13.6, 70.0 2.8, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+        </svg>
+        <div class="boot-wordmark">ZSA MANS Łomża</div>
+        <div class="boot-submark">ZESPÓŁ SZKÓŁ AKADEMICKICH W ŁOMŻY</div>
+      </div>
+      <div class="boot-logo-status" id="boot-logo-status">Inicjalizacja systemu i zasobów...</div>
+      <div class="boot-warning-skip-hint boot-logo-skip-hint" id="boot-logo-skip-hint" style="display:none;">
+        Kliknij lub naciśnij Spację / Enter, aby pominąć
+      </div>
+    </div>
+
+    <!-- FAZA 2: Krótki Disclaimer (5 sekund, bez klikania) -->
+    <div class="boot-warning-stage">
+      <div class="boot-warning-box">
+        <div class="boot-warning-title">INFORMACJA — ZSA MANS Łomża</div>
+        <div class="boot-warning-divider"></div>
+        <p class="boot-warning-text">
+          <strong>ZSA MANS Łomża</strong> to niekomercyjny projekt uczniowski stworzony przez uczniów klasy <strong>4D AT</strong> dla społeczności Zespołu Szkół Akademickich w Łomży.
+        </p>
+        <p class="boot-warning-text">
+          Jeśli chcesz dowiedzieć się więcej o projekcie i prawach autorskich, zajrzyj do zakładki <strong>„Autorzy”</strong> w menu głównym.
+        </p>
+        <div class="boot-warning-skip-hint" id="boot-warning-skip-hint" style="display:none;">
+          Kliknij lub naciśnij Spację / Enter, aby pominąć
+        </div>
+      </div>
+    </div>
+
+    <!-- FAZA 3 & 4: Niebieska fala Flow (góra-lewo) + logo w lewym górnym rogu + ekran powitalny -->
+    <div class="boot-welcome-stage">
+      <div class="boot-corner-logo">
+        <svg class="boot-corner-mark" viewBox="0 0 110 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#ff832b" d="M 12.5 34.5 C 3.2 36.8, -1.2 26.8, 5.4 19.6 C 29.5 4.8, 72.5 -2.6, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+          <path fill="#c74e12" opacity="0.42" d="M 12.5 34.5 C 6.8 35.8, 2.2 32.2, 2.4 27.6 C 33.8 13.6, 70.0 2.8, 107.2 14.8 C 78.2 4.8, 48.2 15.2, 12.5 34.5 Z" />
+        </svg>
+        <span class="boot-corner-text">ZSA MANS Łomża</span>
+      </div>
+
+      <div class="boot-welcome-center">
+        <div class="boot-welcome-title">Witamy z powrotem w ZSA MANS Łomża</div>
+        <div class="boot-welcome-sub" id="boot-welcome-sub">
+          Kliknij myszką albo naciśnij Enter lub Spację, aby przejść do menu.
+        </div>
+        <div class="boot-welcome-pad-hint" id="boot-welcome-pad-hint"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILT-IN WEB MODE BAR (WBUDOWANA PRZEGLĄDARKA W APLIKACJI .EXE) -->
+  <div class="desktop-webmode-bar" id="desktop-webmode-bar" aria-label="Wbudowana przeglądarka ZSA MANS Łomża">
+    <div class="dwm-left">
+      <button type="button" class="dwm-btn dwm-return-btn" id="dwm-return-btn" title="Wróć do Menu (F1 lub Alt+Home)">
+        ← Menu
+      </button>
+      <div class="dwm-nav-group">
+        <button type="button" class="dwm-btn dwm-ico-btn" id="dwm-back-btn" title="Wstecz" disabled>◀</button>
+        <button type="button" class="dwm-btn dwm-ico-btn" id="dwm-fwd-btn" title="Dalej" disabled>▶</button>
+        <button type="button" class="dwm-btn dwm-ico-btn" id="dwm-reload-btn" title="Odśwież / Zatrzymaj">↻</button>
+      </div>
+    </div>
+
+    <form class="dwm-address-wrap" id="dwm-url-form">
+      <span class="dwm-secure-ico" id="dwm-secure-ico" title="Połączenie"><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <input type="text" class="dwm-url-input" id="dwm-url-input" placeholder="https://..." autocomplete="off" spellcheck="false" />
+      <span class="dwm-title-pill" id="dwm-title-pill"></span>
+    </form>
+
+    <div class="dwm-right">
+      <button type="button" class="dwm-btn dwm-mode-btn" id="dwm-mode-btn" title="Przełącz tryb sterowania (SHARE / L3)">Kursor</button>
+      <button type="button" class="dwm-btn dwm-zoom-pill" id="dwm-zoom-pill" title="Resetuj powiększenie do 100% (R3)" style="display:none;">100%</button>
+      <span class="dwm-hint-pill" id="dwm-hint-pill">F1 — Menu</span>
+      <button type="button" class="dwm-btn dwm-ico-btn" id="dwm-fs-btn" title="Pełny ekran (F11)"><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+    </div>
+
+    <div class="dwm-progress" id="dwm-progress"></div>
+  </div>
+
+  <!-- WBUDOWANA PRZEGLĄDARKA WWW / GIER (INTERNAL BROWSER NA STRONIE I PWA) -->
+  <div class="web-internal-browser" id="web-internal-browser" aria-hidden="true">
+    <div class="wib-bar">
+      <div class="wib-left">
+        <button type="button" class="dwm-btn dwm-return-btn" id="wib-close-btn" title="Wróć do Menu (F1 lub Alt+Home)">← Menu</button>
+        <button type="button" class="dwm-btn dwm-ico-btn" id="wib-reload-btn" title="Odśwież">↻</button>
+      </div>
+      <div class="wib-title-wrap">
+        <strong id="wib-title">Aplikacja</strong>
+        <span id="wib-url"></span>
+      </div>
+      <div class="wib-right">
+        <button type="button" class="dwm-btn" id="wib-newtab-btn" title="Otwórz w nowej karcie">↗ Nowa karta</button>
+        <button type="button" class="dwm-btn dwm-ico-btn" id="wib-fs-btn" title="Pełny ekran"><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+      </div>
+    </div>
+    <iframe
+      id="wib-frame"
+      class="wib-frame"
+      src="about:blank"
+      title="Wbudowana przeglądarka ZSA Łomża"
+      allow="fullscreen; gamepad; autoplay; clipboard-read; clipboard-write"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <!-- EKRAN TRYBU SPOCZYNKU (PS4 SLEEP MODE) -->
+  <div class="ps4-sleep-overlay" id="ps4-sleep-overlay">
+    <div class="sleep-power-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.73 0" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="sleep-lightbar"></div>
+    <div class="sleep-status-tag">Tryb spoczynku — Wstrzymano efekty i audio</div>
+    <div class="sleep-active-app" id="sleep-app-title">Uruchamianie aplikacji...</div>
+    <div class="sleep-prompt">Kliknij aby powrócić do systemu</div>
+  </div>
+
+  <!-- EKRAN WYŁĄCZANIA APLIKACJI DESKTOP (STYL PS4 SHUTDOWN + WŁASNY GIF) -->
+  <div class="ps4-shutdown-overlay" id="ps4-shutdown-overlay" aria-live="assertive" aria-hidden="true">
+    <div class="shutdown-black-veil" id="shutdown-black-veil"></div>
+    <div class="shutdown-content" id="shutdown-content">
+      <div class="shutdown-top-row">
+        <div class="shutdown-circle-spinner" aria-hidden="true"></div>
+        <div class="shutdown-heading" id="shutdown-heading">Przygotowywanie do wyłączenia aplikacji...</div>
+      </div>
+
+      <div class="shutdown-body-row">
+        <div class="shutdown-media-box" id="shutdown-media-box">
+          <img
+            src="shutdown.gif"
+            alt=""
+            class="shutdown-custom-gif"
+            id="shutdown-custom-gif"
+            style="display:none;"
+          />
+          <div class="shutdown-device-box" id="shutdown-fallback-box" data-device="pc" aria-hidden="true"></div>
+        </div>
+
+        <p class="shutdown-notice" id="shutdown-notice">
+          Nie zamykaj ręcznie okna ani nie wyłączaj zasilania,<br />
+          dopóki aplikacja nie zakończy pracy.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- MODAL AKTYWACJI PŁYTY / KLUCZA LICENCYJNEGO PS4 -->
+  <div class="ps4-disc-modal" id="ps4-disc-modal">
+    <div class="disc-modal-card">
+      <div class="disc-modal-top">
+        <div class="disc-modal-cover" id="disc-modal-cover"></div>
+        <div class="disc-modal-info">
+          <span class="dir-detail-badge">WERSJA PŁYTOWA • WYMAGANY KLUCZ</span>
+          <h2 class="disc-modal-title" id="disc-modal-title">Tytuł gry</h2>
+          <p class="disc-modal-desc">
+            Ta gra wymaga posiadania płyty lub klucza aktywacyjnego. Przejdź do sklepu, aby ją zakupić, a następnie wpisz otrzymany klucz poniżej, aby odblokować uruchamianie.
+          </p>
+        </div>
+      </div>
+
+      <div class="disc-modal-key-box">
+        <input
+          type="text"
+          id="disc-key-input"
+          class="tch-search-input gh-input"
+          value="ZSA-"
+          maxlength="13"
+          placeholder="ZSA-0000-0000"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          style="text-transform: uppercase; letter-spacing: 1px;"
+        />
+        <div class="gh-status-msg" id="disc-key-msg"></div>
+      </div>
+
+      <div class="disc-modal-actions">
+        <button type="button" class="dir-open-original-btn" id="disc-buy-btn">Kup grę / Otwórz sklep</button>
+        <button type="button" class="zsa-refresh-btn" id="disc-activate-btn">Aktywuj klucz i Uruchom</button>
+        <button type="button" class="tt-back-step-btn" id="disc-cancel-btn">Anuluj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GÓRNY PASEK STATUSU PS4 -->
+  <header class="ps4-top-bar">
+    <div class="top-left-icons">
+      <a href="#" id="ps-plus-goldhen-btn" class="ps-plus-icon" title="ZSA MANS Łomża">
+  <svg viewBox="0 0 100 34" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Maska ograniczająca błysk wyłącznie do kształtu łuku ZSA -->
+      <clipPath id="zsa-line-clip">
+        <path d="M 11.5 30.5 C 2.8 32.5, -1.4 23.2, 4.8 16.8 C 27.5 3.4, 67.5 -3.4, 99.2 12.8 C 72.5 3.6, 44.5 12.8, 11.5 30.5 Z" />
+      </clipPath>
+
+      <!-- Pionowy gradient ciepłego rozbłysku ZSA (od dołu do góry) -->
+      <linearGradient id="zsa-gold-flash" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ff7d23" stop-opacity="0" />
+        <stop offset="30%" stop-color="#ffb87a" stop-opacity="0.82" />
+        <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="70%" stop-color="#ffb87a" stop-opacity="0.82" />
+        <stop offset="100%" stop-color="#ff7d23" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Główny pomarańczowy łuk z logo ZSA MANS (#ff7d23) -->
+    <path
+      fill="#ff7d23"
+      d="M 11.5 30.5 C 2.8 32.5, -1.4 23.2, 4.8 16.8 C 27.5 3.4, 67.5 -3.4, 99.2 12.8 C 72.5 3.6, 44.5 12.8, 11.5 30.5 Z"
+    />
+
+    <!-- Dolne cieniowanie w kolorze terakoty elewacji ZSA (#c84f14) -->
+    <path
+      fill="#c84f14"
+      opacity="0.46"
+      d="M 11.5 30.5 C 6.2 31.6, 1.8 28.4, 2.0 24.2 C 31.5 11.2, 65.2 1.6, 99.2 12.8 C 72.5 3.6, 44.5 12.8, 11.5 30.5 Z"
+    />
+
+    <!-- Warstwa szybkiego złotego błysku od dołu do góry po najechaniu -->
+    <g clip-path="url(#zsa-line-clip)">
+      <rect
+        class="gold-line-flash"
+        x="-10"
+        y="0"
+        width="120"
+        height="14"
+        fill="url(#zsa-gold-flash)"
+      />
+    </g>
+  </svg>
+</a>
+      <div class="ps-notif-circle">i</div>
+    </div>
+
+    <div class="top-center-status">
+      <div class="status-friends">
+        <div class="friends-badge">
+          <span class="online-dot"></span>
+          <span>500+</span>
+        </div>
+        <svg class="friends-glyph" viewBox="0 0 24 24">
+          <path d="M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 10c-4.42 0-8 1.79-8 4v2h16v-2c0-2.21-3.58-4-8-4zm7.5-9a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm0 9c-1.2 0-2.32.22-3.28.6 1.73 1.02 2.78 2.43 2.78 4v1.4h6.5v-2c0-2.02-2.69-4-6-4z"/>
+        </svg>
+      </div>
+
+      <a href="https://zsa.mans.edu.pl" target="_blank" rel="noopener" class="status-user" id="top-zsa-profile-link">
+        <span class="online-dot"></span>
+        <div class="user-avatar-wrap">
+          <img src="ZSACover.png" alt="ZSA MANS" />
+        </div>
+        <span class="user-name">ZSA MANS Łomża</span>
+        <svg class="ps-plus-mini" viewBox="0 0 100 34">
+         <path fill="#ff7d23" d="M 11.5 30.5 C 2.8 32.5, -1.4 23.2, 4.8 16.8 C 27.5 3.4, 67.5 -3.4, 99.2 12.8 C 72.5 3.6, 44.5 12.8, 11.5 30.5 Z"/>
+         <path fill="#c84f14" opacity="0.46" d="M 11.5 30.5 C 6.2 31.6, 1.8 28.4, 2.0 24.2 C 31.5 11.2, 65.2 1.6, 99.2 12.8 C 72.5 3.6, 44.5 12.8, 11.5 30.5 Z"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <!-- Zegar 24-godzinny wraz z Dniem, Miesiącem i Rokiem -->
+    <div class="top-right-clock" id="ps4-clock">
+      <button type="button" class="clock-myclass-chip" id="ps4-clock-myclass" style="display:none;" title="Kliknij, aby otworzyć swój plan lekcji"></button>
+      <span class="clock-bell-chip" id="ps4-clock-bell" style="display:none;"></span>
+      <span class="clock-date-part" id="ps4-clock-date">13.11.2026</span>
+      <span class="clock-time-part" id="ps4-clock-time">17:00</span>
+    </div>
+  </header>
+
+  <!-- TRYB UPROSZCZONY (DLA NAUCZYCIELI) — STATYCZNY PASEK I NAWIGACJA -->
+  <div class="zsa-simple-shell" id="zsa-simple-shell" aria-label="Tryb uproszczony ZSA Łomża">
+    <div class="zsa-simple-topbar">
+      <div class="zsa-simple-brand">
+        <strong>ZSA MANS Łomża</strong>
+        <span>System Informacyjny Szkoły — Tryb uproszczony</span>
+      </div>
+      <div class="zsa-simple-meta">
+        <span id="zsa-simple-bell"></span>
+        <span id="zsa-simple-clock"></span>
+        <button type="button" class="zsa-simple-exit-mode-btn" id="zsa-simple-disable-btn">
+          Wróć do pełnego interfejsu
+        </button>
+      </div>
+    </div>
+    <nav class="zsa-simple-nav" id="zsa-simple-nav" aria-label="Moduły szkolne"></nav>
+  </div>
+
+  <!-- GŁÓWNA SCENA PS4 -->
+  <main class="ps4-stage">
+    <div class="ps4-top-guide"></div>
+
+    <!-- Rząd 1: Główna Wstęga PS4 -->
+    <div class="main-ribbon-layer" id="main-ribbon-layer">
+      <!-- Baner powitalny (wyłącznie na telefonach) -->
+      <div class="phone-home-hero" id="phone-home-hero">
+        <div class="phone-hero-top">
+          <div class="phone-hero-brand">
+            <span class="phone-hero-eyebrow" id="phone-hero-date">ZSA MANS Łomża</span>
+            <h2 class="phone-hero-greeting">Zespół Szkół Akademickich</h2>
+          </div>
+          <span class="phone-hero-bell" id="phone-hero-bell">Poza lekcjami</span>
+        </div>
+        <div class="phone-hero-actions">
+          <button type="button" class="phone-hero-pill primary" id="phone-hero-librus-btn">Szybki Librus</button>
+          <button type="button" class="phone-hero-pill" id="phone-hero-plan-btn">Plan Lekcji</button>
+          <button type="button" class="phone-hero-pill" id="phone-hero-myclass-btn" style="display:none;"></button>
+        </div>
+      </div>
+
+      <div class="ribbon-track" id="main-ribbon-track"></div>
+    </div>
+
+    <!-- Rząd 2: Zawartość Folderu -->
+    <div class="folder-ribbon-layer" id="folder-ribbon-layer">
+      <div class="phone-folder-header" id="phone-folder-header">
+        <button type="button" class="phone-hdr-back" id="phone-folder-back-btn">‹ Wróć</button>
+        <strong class="phone-hdr-title">Gry ZSAGames</strong>
+        <span class="phone-hdr-spacer"></span>
+      </div>
+      <div class="ribbon-track" id="folder-ribbon-track"></div>
+    </div>
+
+    <!-- Rząd 3: PS4 Sub-Menu (Informacje o Grze LUB Aktualności ZSA LUB Plan Lekcji LUB Kierunki) -->
+    <section class="ps4-game-submenu" id="ps4-game-submenu">
+      <!-- Natywny pasek aplikacji (wyłącznie na telefonach) -->
+      <div class="phone-app-header" id="phone-app-header">
+        <button type="button" class="phone-hdr-back" id="phone-header-back">‹ Wróć</button>
+        <strong class="phone-hdr-title" id="phone-header-title">Aplikacja</strong>
+        <button type="button" class="phone-hdr-action" id="phone-header-action">Akcja</button>
+      </div>
+
+      <!-- Lewa Kolumna -->
+      <div class="submenu-left-col">
+        <div class="submenu-cover-box" id="sub-cover-box"></div>
+        <div class="submenu-start-row focused" id="sub-start-btn">
+          <span class="ds4-badge cross">✕</span>
+          <span id="sub-start-btn-text">Start</span>
+        </div>
+        <div class="submenu-nav-list">
+          <div class="submenu-nav-item active">
+            <span id="sub-left-nav-label">Informacje</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prawa Kolumna -->
+      <div class="submenu-right-col">
+        <div class="submenu-header-bar">
+          <h1 class="submenu-game-title" id="sub-game-title">Tytuł</h1>
+          <span class="submenu-overview-label" id="sub-header-right-label">Informacje</span>
+        </div>
+
+        <!-- WIDOK A: Czyste Informacje o Grze / Aplikacji -->
+        <div class="game-info-view" id="game-info-view">
+          <div class="info-main-box">
+            <div class="info-subtitle-tag" id="sub-desc-tag">INFORMACJE • ZSA ŁOMŻA</div>
+            <p class="info-description-text" id="sub-desc-text"></p>
+          </div>
+
+          <div class="info-meta-grid">
+            <div class="info-meta-card">
+              <span class="meta-label">Wydawca / Autor</span>
+              <span class="meta-value" id="sub-meta-author">ZSA MANS w Łomży</span>
+            </div>
+            <div class="info-meta-card">
+              <span class="meta-label">Platforma</span>
+              <span class="meta-value" id="sub-meta-platform">Przeglądarka HTML5 (PC / Mobile / Pad)</span>
+            </div>
+            <div class="info-meta-card">
+              <span class="meta-label">Adres docelowy</span>
+              <span class="meta-value" id="sub-meta-url">https://zsalomza.github.io</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK B: Aktualności na żywo z https://zsa.mans.edu.pl/2026/ (dla "Co nowego") -->
+        <div class="zsa-news-view" id="zsa-news-view">
+          <div class="zsa-news-toolbar">
+            <div class="zsa-news-status">
+              <span class="online-dot"></span>
+              <span id="zsa-news-status-text">Kafelki aktualności ZSA — nawiguj strzałkami / padem i otwórz wpis</span>
+            </div>
+            <button type="button" class="zsa-refresh-btn" id="zsa-refresh-btn">Odśwież wieści</button>
+          </div>
+          <div class="zsa-news-list" id="zsa-news-list"></div>
+        </div>
+
+        <!-- WIDOK C: Interaktywny Plan Lekcji ZSA + Zegar + Wykaz Przerw + Legenda -->
+        <div class="zsa-timetable-view" id="zsa-timetable-view">
+          <div class="tt-top-bar">
+            <div class="tt-breadcrumb" id="tt-breadcrumb">
+              Wybierz typ szkoły: <strong>Liceum (ALO)</strong> lub <strong>Technikum (AT)</strong>
+            </div>
+            <div class="tt-top-right-group">
+              <div class="tt-live-clock">
+                <span><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Godzina:</span>
+                <span class="tt-live-clock-time" id="tt-clock-time">12:00:00</span>
+                <span class="tt-live-clock-status" id="tt-clock-status"></span>
+              </div>
+              <button type="button" class="tt-back-step-btn" id="tt-back-step-btn" style="display:none;">
+                <span class="ds4-badge circle">○</span> Wstecz
+              </button>
+            </div>
+          </div>
+
+          <!-- Krok 1: Wybór Szkoły -->
+          <div class="tt-school-grid" id="tt-school-step">
+            <div class="tt-school-card" data-school="ALO">
+              <div>
+                <span class="tt-school-badge">Liceum • ALO</span>
+                <div class="tt-school-name">Akademickie Liceum Ogólnokształcące</div>
+                <p class="tt-school-desc">Rozkład zajęć dla klas I–IV Akademickiego Liceum Ogólnokształcącego w ZSA w Łomży (ul. Studencka 19).</p>
+              </div>
+              <div class="tt-school-count">✕ Wybierz (8 oddziałów: 1A – 4C ALO)</div>
+            </div>
+
+            <div class="tt-school-card" data-school="AT">
+              <div>
+                <span class="tt-school-badge">Technikum • AT</span>
+                <div class="tt-school-name">Akademickie Technikum</div>
+                <p class="tt-school-desc">Rozkład zajęć dla klas I–V Akademickiego Technikum (Programista, Informatyk, Mechanik, Logistyk) w ZSA w Łomży.</p>
+              </div>
+              <div class="tt-school-count">✕ Wybierz (12 oddziałów: 1A – 5C AT)</div>
+            </div>
+          </div>
+
+          <!-- Szybki podgląd: Gdzie teraz ma lekcję klasa X + skrót Moja Klasa -->
+          <div class="tt-where-now-box" id="tt-where-now-box">
+            <div class="tt-where-head">
+              <span class="tt-legend-title" style="margin:0;">Gdzie teraz ma klasa? (Live)</span>
+              <div class="tt-where-controls">
+                <select id="tt-where-select" class="lib-select"></select>
+                <button type="button" class="dir-open-original-btn lib-compact-btn" id="tt-where-open-btn">Otwórz plan</button>
+                <button type="button" class="zsa-refresh-btn lib-compact-btn" id="tt-myclass-jump-btn" style="display:none;"></button>
+              </div>
+            </div>
+            <div class="tt-where-result" id="tt-where-result"></div>
+          </div>
+
+          <!-- Krok 2: Wybór Klasy -->
+          <div class="tt-class-grid" id="tt-class-step" style="display:none;"></div>
+
+          <!-- Krok 3: Tabela Wykazu Lekcji + Wykaz Przerw + Legenda Skrótów -->
+          <div class="tt-schedule-wrap" id="tt-schedule-step" style="display:none;">
+            <!-- Mobilny widok dzienny Pn-Pt (tylko na telefonach) -->
+            <div class="tt-phone-day-view" id="tt-phone-day-view">
+              <div class="tt-phone-day-tabs" id="tt-phone-day-tabs" role="tablist">
+                <button type="button" class="tt-phone-day-tab" data-tt-day="Pn">Pn</button>
+                <button type="button" class="tt-phone-day-tab" data-tt-day="Wt">Wt</button>
+                <button type="button" class="tt-phone-day-tab" data-tt-day="Sr">Śr</button>
+                <button type="button" class="tt-phone-day-tab" data-tt-day="Czw">Czw</button>
+                <button type="button" class="tt-phone-day-tab" data-tt-day="Pi">Pi</button>
+                <button type="button" class="tt-phone-day-tab is-table-toggle" id="tt-phone-table-toggle">Tabela</button>
+              </div>
+              <div class="tt-phone-day-summary" id="tt-phone-day-summary" style="display:none;"></div>
+              <div class="tt-phone-day-cards" id="tt-phone-day-cards"></div>
+            </div>
+
+            <div class="tt-slot-inspector" id="tt-slot-inspector" style="display:none;"></div>
+            <div class="tt-week-unmatched" id="tt-week-unmatched" style="display:none;"></div>
+
+            <table class="tt-table">
+              <thead>
+                <tr>
+                  <th class="tt-col-nr">Lek.</th>
+                  <th class="tt-col-time">Godziny</th>
+                  <th>Poniedziałek</th>
+                  <th>Wtorek</th>
+                  <th>Środa</th>
+                  <th>Czwartek</th>
+                  <th>Piątek</th>
+                </tr>
+              </thead>
+              <tbody id="tt-schedule-tbody"></tbody>
+            </table>
+
+            <!-- Wykaz przerw międzylekcyjnych -->
+            <div class="tt-breaks-box">
+              <div class="tt-legend-title">Wykaz przerw międzylekcyjnych</div>
+              <div class="tt-breaks-grid" id="tt-breaks-grid"></div>
+            </div>
+
+            <!-- Legenda skrótów przedmiotów pod tabelą -->
+            <div class="tt-legend-box">
+              <div class="tt-legend-title">Legenda skrótów przedmiotów (ZSA w Łomży)</div>
+              <div class="tt-legend-grid" id="tt-legend-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK D: Kierunki Kształcenia (Technikum i Liceum) -->
+        <div class="zsa-directions-view" id="zsa-directions-view">
+          <div class="dir-top-bar">
+            <div class="dir-breadcrumb" id="dir-breadcrumb">
+              Wybierz sekcję, aby przeczytać najważniejsze informacje: <strong>Technikum (AT)</strong> lub <strong>Liceum (ALO)</strong>
+            </div>
+            <button type="button" class="tt-back-step-btn" id="dir-back-step-btn" style="display:none;">
+              <span class="ds4-badge circle">○</span> Wróć do wyboru
+            </button>
+          </div>
+
+          <!-- Krok 1: 4 Karty Wyboru (Technikum & Liceum) -->
+          <div class="dir-columns" id="dir-list-step">
+            <!-- Kolumna Technikum -->
+            <div class="dir-section-box">
+              <div class="dir-section-title">Technikum (AT / ASP)</div>
+              <div class="dir-link-card" data-dir-idx="0" data-url="https://zsa.mans.edu.pl/technikum/">
+                <span class="dir-link-tag">Oferta kierunków • Technikum</span>
+                <span class="dir-link-name">Kierunki Kształcenia — Technikum</span>
+                <span class="dir-link-desc-preview">Programista, Informatyk, Logistyk, Mechanik — kwalifikacje zawodowe i opis profili.</span>
+                <span class="dir-link-url">✕ Czytaj podsumowanie w menu</span>
+              </div>
+              <div class="dir-link-card" data-dir-idx="1" data-url="https://zsa.mans.edu.pl/akademicka-szkola-ponadpodstawowa/">
+                <span class="dir-link-tag">Informacje o szkole • Technikum</span>
+                <span class="dir-link-name">Akademickie Technikum (ASP)</span>
+                <span class="dir-link-desc-preview">Zaplecze MANS, patronat WAT, praktyki zawodowe, języki obce i organizacja nauki.</span>
+                <span class="dir-link-url">✕ Czytaj podsumowanie w menu</span>
+              </div>
+            </div>
+
+            <!-- Kolumna Liceum -->
+            <div class="dir-section-box">
+              <div class="dir-section-title">Liceum (ALO)</div>
+              <div class="dir-link-card" data-dir-idx="2" data-url="https://zsa.mans.edu.pl/liceum/">
+                <span class="dir-link-tag">Oferta profili • Liceum</span>
+                <span class="dir-link-name">Kierunki Kształcenia — Liceum</span>
+                <span class="dir-link-desc-preview">Bezpieczeństwo wewnętrzne (mundurowy), biologiczno-chemiczny, humanistyczny i matematyczny.</span>
+                <span class="dir-link-url">✕ Czytaj podsumowanie w menu</span>
+              </div>
+              <div class="dir-link-card" data-dir-idx="3" data-url="https://zsa.mans.edu.pl/akademickie-liceum-ogolnoksztalcace/">
+                <span class="dir-link-tag">Informacje o szkole • Liceum</span>
+                <span class="dir-link-name">Akademickie Liceum Ogólnokształcące</span>
+                <span class="dir-link-desc-preview">Przygotowanie do matury, patronaty uczelni, wyjazdy edukacyjne i kampus przy ul. Studenckiej 19.</span>
+                <span class="dir-link-url">✕ Czytaj podsumowanie w menu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Krok 2: Sformatowany widok szczegółowy wybranej sekcji + przycisk do oryginalnego linku -->
+          <div class="dir-detail-wrap" id="dir-detail-step">
+            <div class="dir-detail-hero">
+              <span class="dir-detail-badge" id="dir-detail-badge">TECHNIKUM • OFERTA</span>
+              <h2 class="dir-detail-title" id="dir-detail-title">Tytuł sekcji</h2>
+              <p class="dir-detail-lead" id="dir-detail-lead"></p>
+            </div>
+
+            <div class="dir-detail-grid" id="dir-detail-cards"></div>
+
+            <div class="dir-highlights-box">
+              <div class="dir-highlights-title" id="dir-highlights-title">Najważniejsze atuty i organizacja</div>
+              <ul class="dir-highlights-list" id="dir-highlights-list"></ul>
+            </div>
+
+            <div class="dir-detail-actions">
+              <div>
+                <div class="meta-label">Oryginalne źródło strony ZSA:</div>
+                <div class="dir-original-url-text" id="dir-detail-url-text">https://zsa.mans.edu.pl/</div>
+              </div>
+              <button type="button" class="dir-open-original-btn" id="dir-open-original-btn">
+                <span class="ds4-badge cross">✕</span>
+                <span>Otwórz oryginalny link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK E: Plan Nauczycieli ZSA (Wykaz Godzin Lekcyjnych, Klas i Sal z PDF) -->
+        <div class="zsa-teachers-view" id="zsa-teachers-view">
+          <div class="tt-top-bar">
+            <div class="tt-breadcrumb" id="tch-breadcrumb">
+              Wybierz nauczyciela z listy (<strong>53 nauczycieli ZSA</strong>) — sprawdź godziny lekcyjne i sale
+            </div>
+            <div class="tt-top-right-group">
+              <input
+                type="text"
+                class="tch-search-input"
+                id="tch-search-input"
+                placeholder="Szukaj nauczyciela, przedmiotu lub sali (np. Polkowski, Pai, 603)..."
+                autocomplete="off"
+              />
+              <button type="button" class="tt-back-step-btn" id="tch-back-step-btn" style="display:none;">
+                <span class="ds4-badge circle">○</span> Lista nauczycieli
+              </button>
+            </div>
+          </div>
+
+          <!-- Krok 1: Siatka wyboru nauczyciela z pliku PDF -->
+          <div class="tch-grid" id="tch-list-step"></div>
+
+          <!-- Krok 2: Tabela godzin lekcyjnych i sal wybranego nauczyciela + wykaz dzienny -->
+          <div class="tt-schedule-wrap" id="tch-schedule-step" style="display:none;">
+            <div class="tch-summary-banner" id="tch-summary-banner"></div>
+
+            <table class="tt-table tch-table">
+              <thead>
+                <tr>
+                  <th class="tt-col-nr">Lek.</th>
+                  <th class="tt-col-time">Godziny</th>
+                  <th>Poniedziałek</th>
+                  <th>Wtorek</th>
+                  <th>Środa</th>
+                  <th>Czwartek</th>
+                  <th>Piątek</th>
+                </tr>
+              </thead>
+              <tbody id="tch-schedule-tbody"></tbody>
+            </table>
+
+            <!-- Szczegółowy wykaz lekcji dzień po dniu (Godzina + Przedmiot + Klasa + Sala) -->
+            <div class="tch-daily-box">
+              <div class="tt-legend-title" id="tch-daily-title">Szczegółowy wykaz godzin lekcyjnych i sal</div>
+              <div class="tch-daily-grid" id="tch-daily-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK F: Dokumentacja Szkolna ZSA (Czytnik DOCX i PDF + Wyszukiwarka słów kluczowych) -->
+        <div class="zsa-docs-view" id="zsa-docs-view">
+          <div class="tt-top-bar">
+            <div class="tt-breadcrumb" id="doc-breadcrumb">
+              Wybierz (<strong>dokument</strong>) lub wpisz słowo kluczowe
+            </div>
+            <div class="tt-top-right-group">
+              <input
+                type="text"
+                class="tch-search-input"
+                id="doc-search-input"
+                placeholder="Szukaj słowa w dokumencie (np. mundur, beret, oceny, opiekun, Librus)..."
+                autocomplete="off"
+              />
+              <button type="button" class="tt-back-step-btn" id="doc-back-step-btn" style="display:none;">
+                <span class="ds4-badge circle">○</span> Lista dokumentów
+              </button>
+            </div>
+          </div>
+
+          <!-- Krok 1: Posegregowana lista dokumentów (2 kolumny jak w Kierunkach Kształcenia) -->
+          <div class="dir-columns" id="doc-list-step"></div>
+
+          <!-- Krok 2: Wbudowany czytnik dokumentu z przewijaniem i podświetlaniem fraz -->
+          <div class="dir-detail-wrap" id="doc-reader-step" style="display:none;">
+            <div class="dir-detail-hero">
+              <div class="doc-reader-meta-row">
+                <span class="dir-detail-badge" id="doc-reader-badge">DOKUMENT • ZSA</span>
+                <span class="doc-match-counter" id="doc-match-counter"></span>
+              </div>
+              <h2 class="dir-detail-title" id="doc-reader-title">Tytuł dokumentu</h2>
+              <p class="dir-detail-lead" id="doc-reader-lead"></p>
+            </div>
+
+            <!-- Lista rozdziałów / paragrafów dokumentu -->
+            <div class="doc-sections-list" id="doc-sections-list"></div>
+
+            <div class="dir-detail-actions">
+              <div>
+                <div class="meta-label">Plik źródłowy w katalogu projektu:</div>
+                <div class="dir-original-url-text" id="doc-reader-file-text">plik.pdf</div>
+              </div>
+              <div class="doc-action-btns-group">
+                <button type="button" class="dir-open-original-btn" id="doc-open-file-btn">
+                  <span class="ds4-badge cross">✕</span>
+                  <span>Otwórz / Pobierz oryginalny plik</span>
+                </button>
+                <button type="button" class="tt-back-step-btn" id="doc-open-secondary-btn" style="display:none;">
+                  <span>Regulamin Wycieczek (PDF) ↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+       <!-- WIDOK G: Globalny Terminarz (Kalendarz Dni Wolnych i Nieobecności Nauczycieli) -->
+        <div class="zsa-calendar-view" id="zsa-calendar-view">
+          <div class="tt-top-bar">
+            <div class="cal-month-nav-group">
+              <button type="button" class="zsa-refresh-btn lib-compact-btn cal-return-pill" id="cal-return-prev-btn" style="display:none;">← Wróć</button>
+              <button type="button" class="tt-back-step-btn" id="cal-prev-month" title="Poprzedni miesiąc">◀</button>
+              <strong id="cal-month-title">Listopad 2026</strong>
+              <button type="button" class="tt-back-step-btn" id="cal-next-month" title="Następny miesiąc">▶</button>
+              <button type="button" class="tt-back-step-btn" id="cal-today-btn">Dziś</button>
+            </div>
+            <div class="tt-top-right-group cal-mode-group">
+              <button type="button" class="tt-back-step-btn active" id="cal-mode-cal-btn">Kalendarz</button>
+              <button type="button" class="tt-back-step-btn" id="cal-mode-changes-btn">Zmiany <span class="cal-mode-badge" id="cal-changes-count" style="display:none;">0</span></button>
+              <button type="button" class="tt-back-step-btn" id="cal-mode-exams-btn">Egzaminy</button>
+            </div>
+          </div>
+
+          <div class="cal-layout">
+            <!-- Lewa część: Siatka miesięcznego kalendarza -->
+            <div class="cal-board">
+              <div class="cal-weekdays">
+                <span>Pon</span><span>Wt</span><span>Śr</span><span>Czw</span><span>Pią</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-legend-bar" id="cal-legend-bar">
+                <span><i class="cal-dot holiday"></i> Dzień wolny</span>
+                <span><i class="cal-dot absence"></i> Nieobecność</span>
+                <span class="cal-leg-librus"><i class="cal-dot canceled"></i> Odwołane</span>
+                <span class="cal-leg-librus"><i class="cal-dot substitution"></i> Zastępstwo</span>
+                <span class="cal-leg-librus"><i class="cal-dot exam"></i> Sprawdzian</span>
+                <span class="cal-leg-librus"><i class="cal-dot quiz"></i> Kartkówka</span>
+                <span class="cal-leg-librus"><i class="cal-dot oral"></i> Odpowiedź ustna</span>
+                <span class="cal-leg-librus"><i class="cal-dot librus-other"></i> Inne</span>
+                <span><i class="cal-dot today"></i> Dzisiaj</span>
+              </div>
+            </div>
+
+            <!-- Prawa część: Szczegóły wybranego dnia -->
+            <div class="cal-details-panel" id="cal-details-panel">
+              <div class="cal-details-header" id="cal-selected-date-label">Wybierz dzień w kalendarzu</div>
+              <div class="cal-details-list" id="cal-details-list"></div>
+            </div>
+          </div>
+
+          <!-- Zakładka 2 Terminarza: Zastępstwa, Odwołane Lekcje i Nieobecności -->
+          <div class="cal-changes-view" id="cal-changes-view" style="display:none;">
+            <div class="lib-slim-bar cal-changes-toolbar">
+              <div class="lib-detail-controls">
+                <select id="cal-changes-filter" class="lib-select">
+                  <option value="all">Wszystkie zmiany</option>
+                  <option value="substitution">Zastępstwa</option>
+                  <option value="canceled">Odwołane lekcje</option>
+                  <option value="absence">Nieobecności nauczycieli</option>
+                </select>
+                <span class="lib-muted" id="cal-changes-subtitle"></span>
+              </div>
+            </div>
+            <div class="cal-changes-list" id="cal-changes-list"></div>
+          </div>
+
+          <!-- Zakładka 3 Terminarza: Odliczanie do Egzaminów -->
+          <div class="cal-exams-view" id="cal-exams-view" style="display:none;">
+            <div class="cal-exams-grid" id="cal-exams-grid"></div>
+            <div class="cal-exams-note">
+              Daty orientacyjne wg harmonogramu CKE (woj. podlaskie).
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK H: Kontakt ZSA w Łomży -->
+        <div class="zsa-contact-view" id="zsa-contact-view">
+          <div class="contact-scroll-wrap" id="contact-scroll-wrap">
+            <!-- Baner z adresem i Dyrektorem -->
+            <div class="dir-detail-hero">
+              <span class="dir-detail-badge">KONTAKT • ZESPÓŁ SZKÓŁ AKADEMICKICH W ŁOMŻY</span>
+              <h2 class="dir-detail-title">Zespół Szkół Akademickich MANS w Łomży</h2>
+              <p class="dir-detail-lead">
+                Dyrektor Zespołu Szkół Akademickich — <strong>Barbara Aleksandra Turek</strong>
+              </p>
+            </div>
+
+            <!-- Kafelki z danymi kontaktowymi -->
+            <div class="contact-info-grid">
+              <div class="dir-info-card">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Adres szkoły</span>
+                  <span class="dir-info-card-code">SIEDZIBA</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  <strong>ul. Studencka 19</strong><br />
+                  18-402 Łomża
+                </p>
+              </div>
+
+              <div class="dir-info-card">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Sekretariat</span>
+                  <span class="dir-info-card-code">GODZINY PRACY</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  Poniedziałek – piątek<br />
+                  <strong>7:30 – 15:30</strong>
+                </p>
+              </div>
+
+              <div class="dir-info-card">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Telefon</span>
+                  <span class="dir-info-card-code">TEL.</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  <a href="tel:+48862150249" class="contact-direct-link">+48 86 215 02 49</a>
+                </p>
+              </div>
+
+              <div class="dir-info-card">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Poczta elektroniczna</span>
+                  <span class="dir-info-card-code">E-MAIL</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  <a href="mailto:asp@mans.edu.pl" class="contact-direct-link">asp@mans.edu.pl</a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Pomoc Psychologiczno-Pedagogiczna (Dyżury Pedagogów i Psychologa) -->
+            <div class="dir-highlights-box contact-support-box">
+              <div class="contact-support-head">
+                <div class="dir-highlights-title" style="margin:0;">Pomoc Psychologiczno-Pedagogiczna — Dyżury</div>
+                <button type="button" class="zsa-refresh-btn lib-compact-btn" id="contact-support-refresh-btn">Odśwież dyżury</button>
+              </div>
+              <div class="contact-support-stack">
+                <div class="dir-info-card contact-support-card">
+                  <div class="dir-info-card-head">
+                    <span class="dir-info-card-title">Pedagodzy szkolni</span>
+                    <span class="dir-info-card-code">DYŻURY</span>
+                  </div>
+                  <div class="contact-support-live" id="contact-pedagog-live">Ładowanie dyżurów pedagogów...</div>
+                </div>
+
+                <div class="dir-info-card contact-support-card">
+                  <div class="dir-info-card-head">
+                    <span class="dir-info-card-title">Psycholog szkolny</span>
+                    <span class="dir-info-card-code">DYŻURY</span>
+                  </div>
+                  <div class="contact-support-live" id="contact-psycholog-live">Ładowanie dyżurów psychologa...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Media społecznościowe (nawigowalne klawiaturą, padem, myszką i dotykiem) -->
+            <div class="dir-highlights-box">
+              <div class="dir-highlights-title">Media społecznościowe ZSA w Łomży</div>
+              <div class="contact-social-grid">
+                <div class="dir-link-card contact-social-card social-fb" data-contact-idx="0" data-url="https://www.facebook.com/ZSALOMZA/" data-title="Facebook — ZSA Łomża">
+                  <span class="dir-link-tag">SOCIAL MEDIA • FACEBOOK</span>
+                  <span class="dir-link-name">Facebook</span>
+                  <span class="dir-link-desc-preview">Oficjalny profil ZSA w Łomży (aktualności, wydarzenia, zdjęcia).</span>
+                  <span class="dir-link-url">✕ Otwórz Facebook</span>
+                </div>
+
+                <div class="dir-link-card contact-social-card social-ig" data-contact-idx="1" data-url="https://www.instagram.com/zsa.lomza/" data-title="Instagram — ZSA Łomża">
+                  <span class="dir-link-tag">SOCIAL MEDIA • INSTAGRAM</span>
+                  <span class="dir-link-name">Instagram</span>
+                  <span class="dir-link-desc-preview">Relacje i galerie ze szkolnego życia (@zsa.lomza).</span>
+                  <span class="dir-link-url">✕ Otwórz Instagram</span>
+                </div>
+
+                <div class="dir-link-card contact-social-card social-yt" data-contact-idx="2" data-url="https://www.youtube.com/results?search_query=szko%C5%82y%20akademickie%20w%20%C5%82om%C5%BCy" data-title="YouTube — Szkoły Akademickie w Łomży">
+                  <span class="dir-link-tag">SOCIAL MEDIA • YOUTUBE</span>
+                  <span class="dir-link-name">YouTube</span>
+                  <span class="dir-link-desc-preview">Filmy promocyjne i materiały wideo szkół akademickich w Łomży.</span>
+                  <span class="dir-link-url">✕ Otwórz YouTube</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK I: GoldHEN (Zintegrowany Panel Administratora Terminarza — Styl Librus) -->
+        <div class="zsa-goldhen-view" id="zsa-goldhen-view">
+          <!-- Ekran 1: Logowanie -->
+          <div class="gh-login-box" id="gh-login-step">
+            <div class="gh-badge-row">
+              <span class="dir-detail-badge" style="margin:0;">ZSA ŁOMŻA • PANEL ADMINISTRACYJNY</span>
+              <span class="gh-ver-pill">v2.4b</span>
+            </div>
+            <h2 class="gh-title">Wymagane uwierzytelnienie</h2>
+            <p class="gh-desc">Zaloguj się kontem administratora chmury ZSA (Supabase), aby zarządzać Dniami Wolnymi, Nieobecnościami Nauczycieli oraz Ekranami TV.</p>
+
+            <form class="gh-form" id="gh-login-form">
+              <label class="gh-field">
+                <span>Email administratora</span>
+                <input type="email" id="gh-email" class="tch-search-input gh-input" placeholder="admin@zsa.pl" autocomplete="off" required />
+              </label>
+              <label class="gh-field">
+                <span>Hasło</span>
+                <input type="password" id="gh-password" class="tch-search-input gh-input" placeholder="••••••••" autocomplete="off" required />
+              </label>
+              <div class="gh-status-msg" id="gh-status-msg"></div>
+              <div class="gh-btn-row">
+                <button type="submit" class="dir-open-original-btn" id="gh-submit-btn">Zaloguj do chmury</button>
+                <button type="button" class="tt-back-step-btn" id="gh-exit-login-btn">Wyjdź</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Ekran 2: Zalogowany — Terminarz Administratora (wspólne klasy .cal-layout) -->
+          <div class="gh-workspace-box" id="gh-workspace-step" style="display:none;">
+            <div class="tt-top-bar">
+              <div class="tt-breadcrumb">
+                Panel Admina • <strong id="gh-month-title">Listopad 2026</strong>
+                <span class="gh-user-chip" id="gh-user-email">Admin</span>
+              </div>
+              <div class="tt-top-right-group gh-toolbar-btns">
+                <button type="button" class="tt-back-step-btn" id="gh-prev-month" title="Poprzedni miesiąc">◀</button>
+                <button type="button" class="tt-back-step-btn" id="gh-today-btn">Dziś</button>
+                <button type="button" class="tt-back-step-btn" id="gh-next-month" title="Następny miesiąc">▶</button>
+                <button type="button" class="tt-back-step-btn" id="gh-kiosk-toggle-btn" title="Zarządzaj ekranami TV i komunikatami (Supabase)">Ekrany TV</button>
+                <button type="button" class="zsa-refresh-btn" id="gh-refresh-btn">Odśwież</button>
+                <button type="button" class="tt-back-step-btn" id="gh-logout-btn">Wyloguj</button>
+                <button type="button" class="tt-back-step-btn" id="gh-exit-workspace-btn">Wyjdź</button>
+              </div>
+            </div>
+
+            <div class="cal-layout">
+              <!-- Lewa część: Kalendarz Pon–Pią (te same klasy co Terminarz) -->
+              <div class="cal-board">
+                <div class="cal-weekdays">
+                  <span>Pon</span><span>Wt</span><span>Śr</span><span>Czw</span><span>Pią</span>
+                </div>
+                <div class="cal-grid" id="gh-cal-grid"></div>
+                <div class="cal-legend-bar">
+                  <span><i class="cal-dot holiday"></i> Dzień wolny</span>
+                  <span><i class="cal-dot absence"></i> Nieobecność</span>
+                  <span><i class="cal-dot today"></i> Dzisiaj</span>
+                </div>
+              </div>
+
+              <!-- Prawa część: Panel dnia (Dodaj / Edytuj / Usuń — styl Librus) -->
+              <div class="cal-details-panel gh-details-panel" id="gh-details-panel">
+                <div class="gh-day-header-row">
+                  <div class="cal-details-header" id="gh-selected-day-label" style="border:none;padding:0;">Wybrany dzień</div>
+                  <div class="gh-scope-tabs">
+                    <button type="button" class="gh-scope-btn active" id="gh-tab-day">Dzień</button>
+                    <button type="button" class="gh-scope-btn" id="gh-tab-all">Wszystkie</button>
+                  </div>
+                </div>
+
+                <div class="gh-quick-actions">
+                  <button type="button" class="gh-quick-btn holiday" id="gh-add-holiday-btn">+ Dzień wolny</button>
+                  <button type="button" class="gh-quick-btn absence" id="gh-add-absence-btn">+ Nieobecność</button>
+                </div>
+
+                <div class="gh-status-msg" id="gh-action-msg"></div>
+
+                <!-- Wspólny zwijany formularz dodawania i edycji -->
+                <div class="gh-editor-panel" id="gh-editor-panel" style="display:none;">
+                  <div class="gh-editor-head">
+                    <span id="gh-editor-title">Dodaj wpis</span>
+                  </div>
+
+                  <form class="gh-editor-form" id="gh-entry-form">
+                    <!-- Pola dla: Dzień wolny -->
+                    <div class="gh-field-group" id="gh-fields-holiday" style="display:none;">
+                      <label class="gh-field">
+                        <span>Nazwa dnia wolnego</span>
+                        <input type="text" id="gh-hol-title" class="tch-search-input gh-input" placeholder="np. Ferie zimowe / Dzień Dyrektorski" />
+                      </label>
+                    </div>
+
+                    <!-- Pola dla: Nieobecność nauczyciela -->
+                    <div class="gh-field-group" id="gh-fields-absence" style="display:none;">
+                      <div class="gh-tp-wrap" id="gh-teacher-picker">
+                        <div class="gh-tp-top-row">
+                          <span class="gh-tp-label">Nauczyciel</span>
+                          <button type="button" class="gh-tp-multi-btn" id="gh-teacher-multi-toggle" title="Zaznacz wielu nauczycieli naraz">+ Wielu</button>
+                        </div>
+
+                        <div class="gh-tp-chips" id="gh-teacher-chips"></div>
+
+                        <div class="gh-tp-search-box">
+                          <input type="text" id="gh-teacher-search" class="tch-search-input gh-input" placeholder="Szukaj po nazwisku, kodzie, przedmiocie lub klasie..." autocomplete="off" />
+                          <button type="button" class="gh-tp-clear-btn" id="gh-teacher-search-clear" title="Wyczyść">×</button>
+                        </div>
+
+                        <div class="gh-tp-cats" id="gh-teacher-cats">
+                          <button type="button" class="gh-tp-cat active" data-cat="all">Wszyscy</button>
+                          <button type="button" class="gh-tp-cat" data-cat="it">IT / Prog</button>
+                          <button type="button" class="gh-tp-cat" data-cat="lang">Języki</button>
+                          <button type="button" class="gh-tp-cat" data-cat="stem">Mat / Przyr</button>
+                          <button type="button" class="gh-tp-cat" data-cat="tech">Mech / Log</button>
+                          <button type="button" class="gh-tp-cat" data-cat="wf">WF / Bw</button>
+                          <button type="button" class="gh-tp-cat" data-cat="tutor">Wychowawcy</button>
+                        </div>
+
+                        <div class="gh-tp-list" id="gh-teacher-list"></div>
+                      </div>
+
+                      <label class="gh-toggle-row">
+                        <input type="checkbox" id="gh-abs-all-day" checked />
+                        <span>Nieobecny cały dzień</span>
+                      </label>
+
+                      <div class="gh-row-2" id="gh-abs-hours-row" style="display:none;">
+                        <label class="gh-field">
+                          <span>Od godziny</span>
+                          <input type="time" id="gh-abs-time-from" class="tch-search-input gh-input" value="08:00" />
+                        </label>
+                        <label class="gh-field">
+                          <span>Do godziny</span>
+                          <input type="time" id="gh-abs-time-to" class="tch-search-input gh-input" value="12:35" />
+                        </label>
+                        <div class="gh-preset-bar">
+                          <button type="button" class="gh-hour-preset" data-from="08:00" data-to="10:35">1–3 lek.</button>
+                          <button type="button" class="gh-hour-preset" data-from="10:45" data-to="14:15">4–7 lek.</button>
+                          <button type="button" class="gh-hour-preset" data-from="12:40" data-to="16:45">Od 12:40</button>
+                        </div>
+                      </div>
+
+                      <label class="gh-field">
+                        <span>Uwaga / Zastępstwo (opcjonalnie)</span>
+                        <input type="text" id="gh-abs-note" class="tch-search-input gh-input" placeholder="np. Wycieczka / Zastępstwo sala 603" />
+                      </label>
+                    </div>
+
+                    <!-- Wspólny wybór daty (1 dzień lub zakres od – do) -->
+                    <label class="gh-toggle-row">
+                      <input type="checkbox" id="gh-range-toggle" />
+                      <span>Wiele dni (zakres dat od – do)</span>
+                    </label>
+
+                    <div class="gh-row-2">
+                      <label class="gh-field">
+                        <span>Data (od)</span>
+                        <input type="date" id="gh-date-from" class="tch-search-input gh-input" required />
+                      </label>
+                      <label class="gh-field" id="gh-date-to-wrap" style="display:none;">
+                        <span>Data (do)</span>
+                        <input type="date" id="gh-date-to" class="tch-search-input gh-input" />
+                      </label>
+                    </div>
+
+                    <div class="gh-btn-row">
+                      <button type="submit" class="dir-open-original-btn" id="gh-save-entry-btn" style="padding:7px 16px;font-size:0.86rem;">Dodaj wpis</button>
+                      <button type="button" class="tt-back-step-btn" id="gh-cancel-entry-btn">Anuluj</button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Lista bieżących wpisów (z przyciskami Edytuj i Usuń) -->
+                <div class="cal-details-list" id="gh-entries-list"></div>
+              </div>
+            </div>
+
+            <!-- Zakładka sterowania ekranami TV (widoczna wyłącznie po zalogowaniu jako admin w Supabase) -->
+            <div class="set-rows-stack" id="gh-kiosk-controls" style="display:none;flex-direction:column;gap:14px;margin-top:6px;padding:18px 20px;border-radius:14px;background:rgba(15,28,54,0.72);border:1px solid rgba(150,190,245,0.26);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <h3 style="margin:0;font-size:1.1rem;">Sterowanie ekranami TV i szkołą (Supabase)</h3>
+                <span class="gh-status-msg" id="gh-kiosk-status-msg" style="margin:0;"></span>
+              </div>
+
+              <label class="gh-field">
+                <span>Pasek pilnego komunikatu (zostaw puste, aby wyłączyć)</span>
+                <input type="text" id="gh-urgent-banner" class="tch-search-input gh-input" placeholder="np. Apel na sali gimnastycznej o 10:45" autocomplete="off" />
+              </label>
+
+              <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                <label class="gh-toggle-row"><input type="checkbox" id="gh-short-lessons" /> <span>Lekcje skrócone (30 min)</span></label>
+                <label class="gh-toggle-row"><input type="checkbox" id="gh-hide-librus-tv" checked /> <span>Ukryj Librusa w trybie TV (RODO)</span></label>
+                <label class="gh-toggle-row games-only-el"><input type="checkbox" id="gh-block-games-lessons" checked /> <span>Blokuj Gry podczas lekcji</span></label>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;">
+                <label class="gh-field" style="min-width:280px;flex:1;max-width:420px;">
+                  <span>Tryb tablicy TV</span>
+                  <select id="gh-tv-mode" class="lib-select">
+                    <option value="normal">Normalny (dzwonki + nieobecności)</option>
+                    <option value="wywiadowka">Wywiadówka (sale wychowawców)</option>
+                    <option value="dni-otwarte">Dni Otwarte (rekrutacja)</option>
+                  </select>
+                </label>
+                <button type="button" class="dir-open-original-btn" id="gh-save-kiosk-btn">Zapisz w Supabase</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: SZYBKI LIBRUS (MINIMALISTYCZNY HUB -> MODUŁ, STYL PLANU LEKCJI) -->
+        <div class="zsa-librus-view" id="zsa-librus-view">
+
+          <!-- KROK 1: LOGOWANIE -->
+          <div id="lib-login-step" class="lib-login-step">
+            <div class="lib-login-card-min">
+              <div class="lib-login-header-row">
+                <span class="dir-detail-badge" style="margin:0;">SZYBKI LIBRUS • SYNERGIA</span>
+                <div class="lib-status-pills-row">
+                  <span class="lib-server-pill" id="lib-server-pill" title="Kliknij, aby sprawdzić API">
+                    <i class="lib-server-dot"></i>
+                    <span id="lib-server-text">API...</span>
+                  </span>
+                  <span class="lib-server-pill" id="lib-portal-pill" title="Status portalu Librus">
+                    <i class="lib-server-dot"></i>
+                    <span id="lib-portal-text">Librus...</span>
+                  </span>
+                </div>
+              </div>
+
+              <div id="lib-maint-banner" class="lib-maint-banner" style="display:none;">
+                <div class="lib-maint-icon">!</div>
+                <div class="lib-maint-body">
+                  <strong id="lib-maint-title">Przerwa techniczna w systemie Librus</strong>
+                  <p id="lib-maint-text"></p>
+                  <a href="https://portal.librus.pl/rodzina/synergia/loguj" target="_blank" rel="noopener noreferrer" class="lib-maint-link">
+                    Otwórz stronę Librus Synergia ↗
+                  </a>
+                </div>
+              </div>
+
+              <h2 class="lib-login-title">Dziennik Elektroniczny</h2>
+              <p class="lib-login-desc">
+                Zaloguj się kontem Librus Synergia. Sesja wyloguje się automatycznie po <strong>2:30 min</strong> bezczynności.
+              </p>
+
+              <form id="lib-login-form" class="lib-login-form">
+                <label class="lib-field">
+                  <span>Login Librus Synergia</span>
+                  <input type="text" id="lib-login-input" class="tch-search-input lib-input" placeholder="np. 11104552u" autocomplete="off" required />
+                </label>
+
+                <label class="lib-field">
+                  <span>Hasło</span>
+                  <input type="password" id="lib-pass-input" class="tch-search-input lib-input" placeholder="••••••••" autocomplete="off" required />
+                </label>
+
+                <div class="lib-remember-group" id="lib-remember-group" style="display:none;">
+                  <label class="lib-remember-row" id="lib-remember-row">
+                    <input type="checkbox" id="lib-remember-checkbox" />
+                    <span>Zapamiętaj login i hasło na tym telefonie</span>
+                  </label>
+                  <label class="lib-remember-row lib-autologin-row" id="lib-autologin-row">
+                    <input type="checkbox" id="lib-autologin-checkbox" />
+                    <span>Automatyczne logowanie przy starcie aplikacji</span>
+                  </label>
+                </div>
+
+                <div class="lib-loader-bar" id="lib-loader-bar" style="display:none;">
+                  <div class="lib-loader-fill"></div>
+                </div>
+                <div id="lib-status-msg" class="lib-status-msg" style="display:none;"></div>
+
+                <button type="submit" class="dir-open-original-btn lib-submit-full" id="lib-submit-btn">
+                  Zaloguj do Synergii
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- KROK 2: ZALOGOWANY — JEDEN PASEK GÓRNY + HUB MODUŁÓW LUB WYBRANY MODUŁ -->
+          <div id="lib-data-step" class="lib-data-step" style="display:none;">
+
+            <div class="tt-top-bar lib-min-topbar">
+              <div class="lib-min-topbar-left">
+                <button type="button" class="zsa-refresh-btn lib-compact-btn cal-return-pill" id="lib-return-prev-btn" style="display:none;">← Wróć</button>
+                <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-back-hub-btn" style="display:none;">
+                  <span class="ds4-badge circle">○</span> Moduły
+                </button>
+                <div class="lib-min-identity" id="lib-hub-identity">
+                  <span class="lib-avatar-badge lib-avatar-sm" id="lib-user-initials">ZSA</span>
+                  <div class="lib-min-id-text">
+                    <strong id="lib-user-name">Uczeń ZSA</strong>
+                    <span id="lib-user-meta" class="lib-user-meta">Librus Synergia</span>
+                  </div>
+                  <span class="lib-reg-pill" id="lib-reg-pill" style="display:none;" title="Twój numer w dzienniku">Nr <strong id="lib-reg-num">—</strong></span>
+                  <span class="lib-lucky-pill" id="lib-lucky-pill" style="display:none;">★ <strong id="lib-lucky-num">–</strong></span>
+                </div>
+                <div class="lib-min-section-crumb" id="lib-section-crumb" style="display:none;">
+                  <span class="lib-muted">Szybki Librus /</span>
+                  <strong id="lib-section-crumb-title">Moduł</strong>
+                </div>
+              </div>
+
+              <div class="lib-top-actions">
+                <span class="lib-session-timer" id="lib-session-timer" title="Auto-wylogowanie po 2:30 min bezczynności">
+                  <svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> <strong id="lib-session-countdown">02:30</strong>
+                </span>
+                <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-refresh-btn">Odśwież</button>
+                <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-logout-btn">Wyloguj</button>
+              </div>
+            </div>
+
+            <!-- HUB SZYBKIEGO LIBRUSA: KAFELKI Z IKONAMI SVG (JAK NA WSTĘDZE PS4) -->
+            <div class="lib-hub-step" id="lib-hub-step">
+              <div class="lib-svg-tile-grid">
+
+                <button type="button" class="lib-svg-tile" data-lib-open="feed">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-feed">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path d="M32 9c-1.8 0-3.2 1.4-3.2 3.2v1.6C21.5 15.3 16 21.8 16 29.6V41l-4.5 5.4c-.9 1.1-.1 2.6 1.3 2.6h38.4c1.4 0 2.2-1.5 1.3-2.6L48 41V29.6c0-7.8-5.5-14.3-12.8-15.8v-1.6C35.2 10.4 33.8 9 32 9zM26.5 52a5.5 5.5 0 0 0 11 0h-11z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Nowości</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-feed">Bieżące wpisy</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="messages">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-messages">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path d="M10 17a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v2.6L32 34.4 10 19.6V17zm0 7.6V47a4 4 0 0 0 4 4h36a4 4 0 0 0 4-4V24.6L34.2 38a3.8 3.8 0 0 1-4.4 0L10 24.6z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Wiadomości</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-messages">Odebrane i wysłane</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="compose">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge">Nowa</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path d="M44.6 10.4a4.2 4.2 0 0 1 6 0l3 3a4.2 4.2 0 0 1 0 6L27.4 45.6 15 49l3.4-12.4L44.6 10.4zM12 53h40v4H12v-4z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Napisz</span>
+                    <span class="lib-svg-tile-sub">Nowa wiadomość</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="announcements">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-ann">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path d="M51 12L25 22H13a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h4.5l3.2 11.4a2.5 2.5 0 0 0 2.4 1.8h4.2a2 2 0 0 0 1.9-2.6L26.2 40H27l24 10a2 2 0 0 0 2.8-1.8V13.8A2 2 0 0 0 51 12z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Ogłoszenia</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-ann">Komunikaty szkoły</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="homework">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-hw">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M23 9a3 3 0 0 0-3 3h-5a4 4 0 0 0-4 4v36a4 4 0 0 0 4 4h34a4 4 0 0 0 4-4V16a4 4 0 0 0-4-4h-5a3 3 0 0 0-3-3H23zm2 5h14v4H25v-4zm-6 13h26v4H19v-4zm0 9h26v4H19v-4zm0 9h16v4H19v-4z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Zadania</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-hw">Zadania domowe</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="grades">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-grades">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path d="M32 9l6.7 13.6L53.8 25l-10.9 10.6 2.6 15L32 43.5 18.5 50.6l2.6-15L10.2 25l15.1-2.4L32 9z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Oceny</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-grades">Przedmioty i średnie</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="attendance">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-att">0</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M18 9h5v5h18V9h5v5h4a4 4 0 0 1 4 4v33a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4h4V9zm-3 15v26h34V24H15zm13.4 18.8l12.2-12.2-3-3-9.2 9.2-4.6-4.6-3 3 7.6 7.6z"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Frekwencja i Tematy</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-att">Wpisy i tematy lekcji</span>
+                  </div>
+                </button>
+
+                <button type="button" class="lib-svg-tile" data-lib-open="stats">
+                  <div class="lib-svg-tile-art">
+                    <span class="lib-svg-tile-badge" id="lib-count-stats">—</span>
+                    <svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
+                      <rect x="11" y="34" width="10" height="19" rx="2"/>
+                      <rect x="27" y="23" width="10" height="30" rx="2"/>
+                      <rect x="43" y="11" width="10" height="42" rx="2"/>
+                    </svg>
+                  </div>
+                  <div class="lib-svg-tile-foot">
+                    <span class="lib-svg-tile-name">Wykaz %</span>
+                    <span class="lib-svg-tile-sub" id="lib-hub-desc-stats">Frekwencja wg przedmiotów</span>
+                  </div>
+                </button>
+
+              </div>
+
+              <div class="lib-hub-quickbar">
+                <span class="lib-muted" id="lib-hub-sync-note">Sesja tymczasowa • wylogowanie czyści dane w Terminarzu i Kalkulatorze</span>
+                <div class="lib-detail-controls">
+                  <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-hub-terminarz-btn">Terminarz →</button>
+                  <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-hub-calc-btn">Kalkulator →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- KONTENER AKTYWNEGO MODUŁU -->
+            <div class="lib-panels-stage" id="lib-panels-stage" style="display:none;">
+
+              <!-- NOWOŚCI -->
+              <div class="lib-panel" id="lib-panel-feed">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-feed-filter-select" class="lib-select">
+                      <option value="all">Kategoria: Wszystkie</option>
+                      <option value="grade">Nowe oceny (ten tydzień)</option>
+                      <option value="change">Zastępstwa / Odwołane</option>
+                      <option value="exam">Sprawdziany / Kartkówki</option>
+                      <option value="message">Wiadomości</option>
+                      <option value="announcement">Ogłoszenia</option>
+                      <option value="homework">Zadania domowe</option>
+                    </select>
+                    <span class="lib-feed-sync-mini" id="lib-feed-sync-text">Auto-sync co 60 s</span>
+                  </div>
+                  <div class="lib-detail-controls">
+                    <button type="button" class="dir-open-original-btn lib-compact-btn" id="lib-feed-compose-btn"><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Napisz</button>
+                    <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-feed-sync-btn">Odśwież</button>
+                  </div>
+                </div>
+                <div class="lib-pane-scroll lib-feed-list" id="lib-feed-list"></div>
+              </div>
+
+              <!-- WIADOMOŚCI -->
+              <div class="lib-panel" id="lib-panel-messages">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-msg-folder-select" class="lib-select">
+                      <option value="5">Folder: Odebrane</option>
+                      <option value="6">Folder: Wysłane</option>
+                      <option value="7">Folder: Kosz</option>
+                    </select>
+                    <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-msg-reload-btn">Odśwież</button>
+                  </div>
+                  <div class="lib-detail-controls">
+                    <input type="text" id="lib-msg-search" class="tch-search-input lib-inline-search" placeholder="Szukaj nadawcy lub tematu..." autocomplete="off" />
+                    <button type="button" class="dir-open-original-btn lib-compact-btn" id="lib-msg-new-btn"><svg class="zsa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Napisz</button>
+                  </div>
+                </div>
+
+                <div class="lib-split-layout lib-att-split">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-head">
+                      <span id="lib-msg-folder-title">Odebrane</span>
+                      <span class="lib-pane-badge" id="lib-msg-list-count">0</span>
+                    </div>
+                    <div class="lib-pane-scroll" id="lib-msg-list"></div>
+                  </aside>
+
+                  <section class="lib-detail-pane lib-att-inspector" id="lib-msg-right-pane">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="messages">‹ Wróć do listy wiadomości</button>
+                    <div id="lib-msg-viewer" class="lib-msg-viewer"></div>
+
+                    <form id="lib-msg-compose" class="lib-msg-compose" style="display:none;">
+                      <div class="lib-compose-head">
+                        <h3 id="lib-compose-title">Nowa wiadomość</h3>
+                        <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-compose-cancel-btn">Anuluj</button>
+                      </div>
+
+                      <div class="gh-tp-wrap">
+                        <div class="gh-tp-top-row">
+                          <span class="gh-tp-label">Odbiorcy</span>
+                          <span class="lib-muted" id="lib-recv-status"></span>
+                        </div>
+                        <div class="gh-tp-chips" id="lib-recv-chips"></div>
+                        <div class="lib-detail-controls" style="width:100%;">
+                          <select id="lib-recv-cat-select" class="lib-select">
+                            <option value="all">Wszyscy odbiorcy</option>
+                            <option value="wychowawca">Wychowawca</option>
+                            <option value="nauczyciel">Nauczyciele</option>
+                            <option value="pedagog">Pedagodzy / Psycholog</option>
+                            <option value="uczen">Uczniowie</option>
+                            <option value="sekretariat">Sekretariat</option>
+                            <option value="bibliotekarz">Biblioteka</option>
+                            <option value="rodzic">Rodzice</option>
+                            <option value="admin">Admin</option>
+                          </select>
+                          <input type="text" id="lib-recv-search" class="tch-search-input lib-input" style="flex:1;" placeholder="Szukaj odbiorcy..." autocomplete="off" />
+                        </div>
+                        <div class="gh-tp-list lib-recv-list" id="lib-recv-list"></div>
+                      </div>
+
+                      <label class="lib-field">
+                        <span>Temat</span>
+                        <input type="text" id="lib-compose-subject" class="tch-search-input lib-input" placeholder="Temat wiadomości" required />
+                      </label>
+
+                      <label class="lib-field" style="flex:1;display:flex;flex-direction:column;">
+                        <span>Treść</span>
+                        <textarea id="lib-compose-body" class="tch-search-input lib-compose-textarea" rows="5" placeholder="Dzień dobry, ..." required></textarea>
+                      </label>
+
+                      <div id="lib-compose-msg" class="lib-status-msg" style="display:none;"></div>
+
+                      <div class="gh-btn-row">
+                        <button type="submit" class="dir-open-original-btn" id="lib-compose-send-btn">Wyślij wiadomość</button>
+                        <button type="button" class="tt-back-step-btn" id="lib-compose-clear-btn">Wyczyść</button>
+                      </div>
+                    </form>
+                  </section>
+                </div>
+              </div>
+
+              <!-- OGŁOSZENIA -->
+              <div class="lib-panel" id="lib-panel-announcements">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-ann-cat-select" class="lib-select">
+                      <option value="all">Kategoria: Wszystkie</option>
+                      <option value="school">Szkoła / Dyrekcja</option>
+                      <option value="events">Konkursy i Wydarzenia</option>
+                      <option value="urgent">Organizacja / Pilne</option>
+                    </select>
+                    <select id="lib-ann-sort" class="lib-select">
+                      <option value="newest">Najnowsze</option>
+                      <option value="oldest">Najstarsze</option>
+                    </select>
+                    <span class="lib-muted" id="lib-ann-summary" style="display:none;"></span>
+                  </div>
+                  <input type="text" id="lib-ann-search" class="tch-search-input lib-inline-search" placeholder="Szukaj ogłoszeń..." autocomplete="off" />
+                </div>
+                <div class="lib-split-layout lib-att-split">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-head">
+                      <span>Ogłoszenia</span>
+                      <span class="lib-pane-badge" id="lib-ann-badge">0</span>
+                    </div>
+                    <div class="lib-pane-scroll" id="lib-ann-list"></div>
+                  </aside>
+                  <section class="lib-detail-pane lib-att-inspector" id="lib-ann-detail-wrap">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="announcements">‹ Wróć do listy ogłoszeń</button>
+                    <div class="lib-detail-inner-col" id="lib-ann-inspector"></div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- ZADANIA DOMOWE -->
+              <div class="lib-panel" id="lib-panel-homework">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-hw-status-select" class="lib-select">
+                      <option value="all">Status: Wszystkie</option>
+                      <option value="urgent">Pilne / Po terminie</option>
+                      <option value="todo">Do wykonania</option>
+                      <option value="done">Wykonane</option>
+                    </select>
+                    <select id="lib-hw-subj-filter" class="lib-select">
+                      <option value="-1">Wszystkie przedmioty</option>
+                    </select>
+                    <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-hw-dates-toggle">Zakres dat ▾</button>
+                  </div>
+                  <a href="https://synergia.librus.pl/moje_zadania" target="_blank" rel="noopener noreferrer" class="tt-back-step-btn lib-compact-btn">
+                    Synergia ↗
+                  </a>
+                </div>
+
+                <div class="lib-slim-bar lib-hw-dates-row" id="lib-hw-dates-row" style="display:none;">
+                  <div class="lib-detail-controls">
+                    <span class="lib-muted">Od:</span>
+                    <input type="date" id="lib-hw-from" class="lib-select" />
+                    <span class="lib-muted">Do:</span>
+                    <input type="date" id="lib-hw-to" class="lib-select" />
+                  </div>
+                  <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-hw-filter-btn">Zastosuj daty</button>
+                </div>
+
+                <div class="lib-split-layout lib-att-split">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-head">
+                      <span>Zadania domowe</span>
+                      <span class="lib-pane-badge" id="lib-hw-badge">0</span>
+                    </div>
+                    <div class="lib-pane-scroll" id="lib-hw-list"></div>
+                  </aside>
+                  <section class="lib-detail-pane lib-att-inspector lib-hw-inspector" id="lib-hw-detail-wrap">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="homework">‹ Wróć do listy zadań</button>
+                    <div class="lib-detail-inner-col" id="lib-hw-inspector"></div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- OCENY -->
+              <div class="lib-panel" id="lib-panel-grades">
+                <div class="lib-slim-bar lib-grades-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-grade-cat-group-select" class="lib-select">
+                      <option value="all">Kategoria: Wszystkie</option>
+                      <option value="exam">Sprawdziany</option>
+                      <option value="quiz">Kartkówki</option>
+                      <option value="oral">Odpowiedzi</option>
+                      <option value="work">Aktywność / PD</option>
+                      <option value="other">Inne</option>
+                    </select>
+                    <select id="lib-grade-sem-filter" class="lib-select">
+                      <option value="ALL">Oba semestry</option>
+                      <option value="1">Semestr 1</option>
+                      <option value="2">Semestr 2</option>
+                    </select>
+                  </div>
+                  <div class="lib-grades-action-row">
+                    <select id="lib-grade-sort" class="lib-select">
+                      <option value="category">Wg kategorii</option>
+                      <option value="date">Najnowsze</option>
+                      <option value="weight">Wg wagi</option>
+                    </select>
+                    <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-grade-to-calc-btn">Symuluj w Kalkulatorze →</button>
+                  </div>
+                </div>
+
+                <div class="lib-overall-avg-bar" id="lib-grade-overall-bar" style="display:none;">
+                  <div class="lib-overall-avg-main">
+                    <span class="lib-overall-avg-label" id="lib-grade-overall-label">Średnia ogólna (półrocze)</span>
+                    <strong class="lib-overall-avg-value" id="lib-grade-overall-val">—</strong>
+                    <span class="lib-overall-avg-badge" id="lib-grade-overall-badge" style="display:none;"></span>
+                  </div>
+                  <div class="lib-overall-avg-meta" id="lib-grade-overall-meta"></div>
+                </div>
+
+                <div class="lib-split-layout lib-grades-split">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-head">
+                      <span>Przedmioty</span>
+                      <span class="lib-pane-badge" id="lib-grade-subj-count">0</span>
+                    </div>
+                    <div class="lib-pane-scroll" id="lib-grade-subjects-list"></div>
+                  </aside>
+
+                  <section class="lib-detail-pane">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="grades">‹ Wróć do przedmiotów</button>
+                    <div class="lib-detail-toolbar">
+                      <div class="lib-detail-heading">
+                        <h3 id="lib-grade-active-subject">Wybierz przedmiot</h3>
+                        <span id="lib-grade-active-avg" class="lib-avg-gold"></span>
+                      </div>
+                    </div>
+                    <div class="lib-pane-scroll lib-detail-scroll" id="lib-grades-detail-body"></div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- FREKWENCJA I TEMATY LEKCJI (POŁĄCZONE W JEDNYM MODULE) -->
+              <div class="lib-panel" id="lib-panel-attendance">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <div class="set-mode-switch" role="group" aria-label="Widok frekwencji">
+                      <button type="button" class="set-mode-btn active" id="lib-att-mode-entries">Wpisy</button>
+                      <button type="button" class="set-mode-btn" id="lib-att-mode-topics">Tematy (<span id="lib-count-topics">0</span>)</button>
+                    </div>
+                    <select id="lib-att-filter-select" class="lib-select">
+                      <option value="ALL">Typ: Wszystkie</option>
+                      <option value="nb">Nieobecności (nb)</option>
+                      <option value="u">Usprawiedliwione (u)</option>
+                      <option value="s">Spóźnienia (s)</option>
+                      <option value="zw">Zwolnienia (zw)</option>
+                      <option value="topic">Tylko z tematem</option>
+                    </select>
+                    <span class="lib-muted" id="lib-att-summary-mini"></span>
+                  </div>
+                  <input type="text" id="lib-att-search" class="tch-search-input lib-inline-search" placeholder="Szukaj przedmiotu lub tematu..." autocomplete="off" />
+                </div>
+
+                <!-- Podwidok 1: Wpisy frekwencji + Inspektor z tematem lekcji -->
+                <div class="lib-split-layout lib-att-split" id="lib-att-entries-view">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-scroll" id="lib-att-list"></div>
+                  </aside>
+                  <section class="lib-detail-pane lib-att-inspector" id="lib-att-detail-wrap">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="attendance">‹ Wróć do wpisów frekwencji</button>
+                    <div class="lib-detail-inner-col" id="lib-att-inspector"></div>
+                  </section>
+                </div>
+
+                <!-- Podwidok 2: Tematy lekcji pogrupowane wg przedmiotów -->
+                <div class="lib-split-layout lib-topics-split" id="lib-att-topics-view" style="display:none;">
+                  <aside class="lib-master-pane">
+                    <div class="lib-pane-head">
+                      <span>Przedmioty</span>
+                      <span class="lib-pane-badge" id="lib-topic-subj-count">0</span>
+                    </div>
+                    <div class="lib-pane-scroll" id="lib-topic-subjects-list"></div>
+                  </aside>
+
+                  <section class="lib-detail-pane">
+                    <button type="button" class="phone-detail-back-bar" data-phone-close-detail="attendance">‹ Wróć do przedmiotów</button>
+                    <div class="lib-detail-toolbar">
+                      <div class="lib-detail-heading">
+                        <h3 id="lib-topic-active-subject">Tematy zajęć</h3>
+                        <span id="lib-topic-active-count" class="lib-pane-badge">0</span>
+                      </div>
+                    </div>
+                    <div class="lib-pane-scroll lib-detail-scroll" id="lib-topics-detail-body"></div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- WYKAZ % -->
+              <div class="lib-panel" id="lib-panel-stats">
+                <div class="lib-slim-bar">
+                  <div class="lib-detail-controls">
+                    <select id="lib-stats-cat-select" class="lib-select">
+                      <option value="all">Kategoria: Wszystkie przedmioty</option>
+                      <option value="danger">Zagrożone (&lt;50%)</option>
+                      <option value="warn">Uwaga (50–79%)</option>
+                      <option value="safe">Bezpieczne (≥80%)</option>
+                    </select>
+                    <select id="lib-stats-sort" class="lib-select">
+                      <option value="percent-asc">Od najniższej %</option>
+                      <option value="percent-desc">Od najwyższej %</option>
+                      <option value="absences-desc">Najwięcej nieob.</option>
+                      <option value="alpha">Alfabetycznie</option>
+                    </select>
+                  </div>
+                  <div class="lib-detail-controls">
+                    <button type="button" class="zsa-refresh-btn lib-compact-btn" id="lib-goto-calc-att-btn">Kalkulator % →</button>
+                    <button type="button" class="tt-back-step-btn lib-compact-btn" id="lib-goto-calc-beh-btn">Zachowanie →</button>
+                  </div>
+                </div>
+
+                <div class="lib-stats-kpis lib-stats-kpis-min" id="lib-stats-kpis"></div>
+
+                <div class="lib-detail-pane" style="flex:1;">
+                  <div class="lib-pane-scroll" style="padding:0;">
+                    <table class="tt-table calc-scale-table">
+                      <thead>
+                        <tr>
+                          <th>Przedmiot</th>
+                          <th>Nauczyciel</th>
+                          <th style="text-align:center;">Obecności</th>
+                          <th style="text-align:center;">Nieob.</th>
+                          <th style="text-align:center;">Razem</th>
+                          <th>Frekwencja i zapas do 50%</th>
+                        </tr>
+                      </thead>
+                      <tbody id="lib-stats-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: KALKULATOR OCEN (MINIMALISTYCZNY HUB -> NARZĘDZIE, STYL PLANU LEKCJI) -->
+        <div class="zsa-calculator-view" id="zsa-calculator-view">
+
+          <div class="tt-top-bar calc-min-topbar">
+            <div class="lib-min-topbar-left">
+              <button type="button" class="zsa-refresh-btn lib-compact-btn cal-return-pill" id="calc-return-prev-btn" style="display:none;">← Wróć</button>
+              <button type="button" class="tt-back-step-btn lib-compact-btn" id="calc-back-hub-btn" style="display:none;">
+                <span class="ds4-badge circle">○</span> Narzędzia
+              </button>
+              <div class="tt-breadcrumb" id="calc-breadcrumb">
+                Wybierz narzędzie: <strong>Średnia</strong>, <strong>Punkty %</strong>, <strong>Frekwencja</strong> lub <strong>Zachowanie</strong>
+              </div>
+            </div>
+
+            <div class="lib-detail-controls">
+              <select id="calc-pm-rule" class="lib-select" style="display:none;" title="Wartość plusa i minusa">
+                <option value="zsa" selected>+0,50 / −0,20 (ZSA)</option>
+                <option value="classic">+0,50 / −0,25</option>
+              </select>
+              <button type="button" class="tt-back-step-btn lib-compact-btn" id="calc-top-terminarz-btn">Terminarz</button>
+              <button type="button" class="tt-back-step-btn lib-compact-btn" id="calc-top-librus-btn">Połącz z Librusem</button>
+            </div>
+          </div>
+
+          <!-- KROK 1: HUB (4 CZYSTE KARTY JAK W PLANIE LEKCJI) -->
+          <div class="calc-hub-step" id="calc-hub-step">
+            <div class="calc-hub-grid">
+              <button type="button" class="tt-school-card calc-hub-card" data-calc-open="avg">
+                <div>
+                  <span class="tt-school-badge">ŚREDNIA WAŻONA</span>
+                  <div class="tt-school-name">Średnia i Cel</div>
+                  <p class="tt-school-desc">Policz średnią ważoną (ręcznie lub z Szybkiego Librusa) i sprawdź, jakiej oceny potrzebujesz.</p>
+                </div>
+                <div class="tt-school-count" id="calc-hub-meta-avg">Otwórz kalkulator średniej</div>
+              </button>
+
+              <button type="button" class="tt-school-card calc-hub-card" data-calc-open="points">
+                <div>
+                  <span class="tt-school-badge">SKALA 15-STOPNIOWA</span>
+                  <div class="tt-school-name">Ocena z Punktów (%)</div>
+                  <p class="tt-school-desc">Przelicz punkty ze sprawdzianu na dokładną ocenę oraz zobacz tabelę progów procentowych.</p>
+                </div>
+                <div class="tt-school-count">Otwórz przelicznik punktów</div>
+              </button>
+
+              <button type="button" class="tt-school-card calc-hub-card" data-calc-open="attendance">
+                <div>
+                  <span class="tt-school-badge">PROGI 50% I 80%</span>
+                  <div class="tt-school-name">Bezpieczna Frekwencja</div>
+                  <p class="tt-school-desc">Sprawdź procent obecności z przedmiotów oraz ile lekcji możesz bezpiecznie opuścić.</p>
+                </div>
+                <div class="tt-school-count" id="calc-hub-meta-att">Otwórz symulator frekwencji</div>
+              </button>
+
+              <button type="button" class="tt-school-card calc-hub-card" data-calc-open="behavior">
+                <div>
+                  <span class="tt-school-badge">STATUT ZSA §59</span>
+                  <div class="tt-school-name">Punkty Zachowania</div>
+                  <p class="tt-school-desc">Oblicz półroczną lub roczną ocenę zachowania na podstawie punktów dodatnich i ujemnych.</p>
+                </div>
+                <div class="tt-school-count" id="calc-hub-meta-beh">Otwórz kalkulator zachowania</div>
+              </button>
+            </div>
+
+            <div class="calc-terminarz-bar" id="calc-terminarz-bar" style="display:none;"></div>
+          </div>
+
+          <!-- KROK 2: AKTYWNE NARZĘDZIE -->
+          <div class="calc-panels-stage" id="calc-panels-stage" style="display:none;">
+
+            <!-- ŚREDNIA I CEL -->
+            <div class="calc-panel" id="calc-panel-avg">
+              <div class="calc-librus-bar" id="calc-librus-bar" style="display:none;"></div>
+              <div class="calc-import-note" id="calc-import-note" style="display:none;"></div>
+
+              <div class="calc-split">
+                <aside class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Twoje oceny (<strong id="calc-grades-count">0</strong>)</span>
+                    <button type="button" class="calc-clear-link" id="calc-clear-grades-btn">Wyczyść</button>
+                  </div>
+
+                  <div class="calc-scroll-pane">
+                    <div class="calc-sim-subj-row" id="calc-sim-subj-row" style="display:none;">
+                      <label class="calc-sim-subj-label" for="calc-sim-subj-select">Dodaj symulowaną ocenę do przedmiotu:</label>
+                      <select id="calc-sim-subj-select" class="lib-select"></select>
+                    </div>
+                    <div class="calc-min-add-bar">
+                      <select id="calc-grade-select" class="lib-select" title="Ocena"></select>
+                      <select id="calc-weight-select" class="lib-select" title="Waga"></select>
+                      <input type="text" id="calc-note-input" class="tch-search-input calc-note-input" placeholder="Przedmiot lub opis (opcjonalnie)" autocomplete="off" />
+                      <button type="button" class="dir-open-original-btn lib-compact-btn" id="calc-add-grade-btn">+ Dodaj</button>
+                    </div>
+                    <div class="calc-grades-items" id="calc-grades-items"></div>
+                  </div>
+                </aside>
+
+                <section class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Wynik i Symulator celu</span>
+                    <span class="lib-pane-badge" id="calc-est-grade">—</span>
+                  </div>
+
+                  <div class="calc-scroll-pane">
+                    <div class="calc-hero-box main calc-min-hero">
+                      <span class="calc-sub-label" id="calc-avg-main-label">Średnia ważona</span>
+                      <div class="calc-big-avg-row">
+                        <strong class="calc-big-avg" id="calc-weighted-avg">—</strong>
+                        <span class="calc-overall-delta" id="calc-overall-delta" style="display:none;"></span>
+                      </div>
+                      <div class="calc-min-substats" id="calc-min-substats">
+                        <span>Zwykła: <strong id="calc-simple-avg">—</strong></span>
+                        <span>•</span>
+                        <span>Suma wag: <strong id="calc-sum-weights">0</strong></span>
+                      </div>
+                    </div>
+                    <div class="calc-overall-subjects-wrap" id="calc-overall-subjects-wrap" style="display:none;"></div>
+
+                    <div class="calc-goal-card">
+                      <div class="calc-goal-title">Jaką ocenę musisz dostać na cel?</div>
+                      <div class="calc-min-goal-row">
+                        <select id="calc-goal-preset-select" class="lib-select">
+                          <option value="2.00">Cel: Zdana (2.00)</option>
+                          <option value="2.75">Cel: Na 3 (2.75)</option>
+                          <option value="3.75">Cel: Na 4 (3.75)</option>
+                          <option value="4.75" selected>Cel: Pasek / 5 (4.75)</option>
+                          <option value="5.50">Cel: Na 6 (5.50)</option>
+                          <option value="custom">Własny cel...</option>
+                        </select>
+                        <input type="number" id="calc-goal-input" class="tch-search-input calc-num-input" value="4.75" min="1" max="6" step="0.05" style="display:none;" />
+                        <select id="calc-goal-weight-select" class="lib-select" title="Waga nowej oceny"></select>
+                      </div>
+                      <div id="calc-goal-output"></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <!-- OCENA Z PUNKTÓW (%) -->
+            <div class="calc-panel" id="calc-panel-points">
+              <div class="calc-split calc-points-split">
+                <section class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Przelicznik punktów</span>
+                    <span class="lib-pane-badge">Skala 15-st.</span>
+                  </div>
+                  <div class="calc-scroll-pane">
+                    <div class="calc-pts-form">
+                      <label class="lib-field">
+                        <span>Zdobyte punkty</span>
+                        <input type="number" id="calc-pts-scored" class="tch-search-input lib-input" placeholder="np. 17" min="0" step="0.5" />
+                      </label>
+                      <label class="lib-field">
+                        <span>Maksymalnie punktów</span>
+                        <input type="number" id="calc-pts-max" class="tch-search-input lib-input" placeholder="np. 20" min="1" step="0.5" />
+                      </label>
+                    </div>
+                    <div class="calc-pts-result-wrap" id="calc-pts-result"></div>
+                  </div>
+                </section>
+
+                <aside class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Progi procentowe</span>
+                    <span class="lib-pane-badge">100% – 0%</span>
+                  </div>
+                  <div class="calc-scroll-pane" style="padding:0;">
+                    <table class="tt-table calc-scale-table">
+                      <thead>
+                        <tr>
+                          <th>%</th>
+                          <th>Ocena</th>
+                          <th>Punkty</th>
+                        </tr>
+                      </thead>
+                      <tbody id="calc-pts-scale-tbody"></tbody>
+                    </table>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- BEZPIECZNA FREKWENCJA -->
+            <div class="calc-panel" id="calc-panel-attendance">
+              <div class="calc-librus-bar" id="calc-att-librus-bar" style="display:none;"></div>
+              <div class="calc-split calc-points-split">
+                <section class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Symulator progów 50% i 80%</span>
+                    <span class="lib-pane-badge" id="calc-att-badge">—</span>
+                  </div>
+                  <div class="calc-scroll-pane">
+                    <div class="calc-pts-form">
+                      <label class="lib-field">
+                        <span>Obecności (ob + s)</span>
+                        <input type="number" id="calc-att-present" class="tch-search-input lib-input" value="85" min="0" step="1" />
+                      </label>
+                      <label class="lib-field">
+                        <span>Nieobecności (nb + u)</span>
+                        <input type="number" id="calc-att-absent" class="tch-search-input lib-input" value="15" min="0" step="1" />
+                      </label>
+                    </div>
+                    <div id="calc-att-output" style="display:flex;flex-direction:column;gap:10px;"></div>
+                  </div>
+                </section>
+
+                <aside class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Przedmioty (od zagrożonych)</span>
+                    <span class="lib-pane-badge">Librus</span>
+                  </div>
+                  <div class="calc-scroll-pane" style="padding:0;">
+                    <table class="tt-table calc-scale-table">
+                      <thead>
+                        <tr>
+                          <th>Przedmiot</th>
+                          <th>Ob/Razem</th>
+                          <th>%</th>
+                          <th>Zapas 50%</th>
+                        </tr>
+                      </thead>
+                      <tbody id="calc-att-subjects-tbody"></tbody>
+                    </table>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- PUNKTY ZACHOWANIA -->
+            <div class="calc-panel" id="calc-panel-behavior">
+              <div class="calc-librus-bar" id="calc-beh-librus-bar" style="display:none;"></div>
+              <div class="calc-split">
+                <aside class="calc-pane">
+                  <div class="lib-pane-head">
+                    <div class="set-mode-switch" role="group">
+                      <button type="button" class="set-mode-btn active" id="calc-beh-mode-plus">Dodatnie (+)</button>
+                      <button type="button" class="set-mode-btn" id="calc-beh-mode-minus">Ujemne (−)</button>
+                    </div>
+                    <button type="button" class="calc-clear-link" id="calc-beh-reset-btn">Zeruj</button>
+                  </div>
+                  <div class="calc-scroll-pane">
+                    <div class="calc-beh-list" id="calc-beh-plus-list"></div>
+                    <div class="calc-beh-list" id="calc-beh-minus-list" style="display:none;"></div>
+
+                    <div class="calc-pts-form" style="margin-top:8px;">
+                      <label class="lib-field">
+                        <span>Inne (+)</span>
+                        <input type="number" id="calc-beh-custom-plus" class="tch-search-input lib-input" value="0" min="0" />
+                      </label>
+                      <label class="lib-field">
+                        <span>Inne (−)</span>
+                        <input type="number" id="calc-beh-custom-minus" class="tch-search-input lib-input" value="0" min="0" />
+                      </label>
+                    </div>
+                  </div>
+                </aside>
+
+                <section class="calc-pane">
+                  <div class="lib-pane-head">
+                    <span>Wynik zachowania (§59)</span>
+                    <span class="lib-pane-badge" id="calc-beh-badge">+35 pkt • Dobre</span>
+                  </div>
+                  <div class="calc-scroll-pane">
+                    <div id="calc-beh-summary" style="display:flex;flex-direction:column;gap:12px;"></div>
+                    <div id="calc-beh-librus-section" class="calc-beh-librus-section" style="display:none;"></div>
+                    <div class="calc-goal-box">
+                      <div class="calc-goal-main" style="font-size:0.86rem;">Progi ocen zachowania (Statut ZSA)</div>
+                      <div class="calc-goal-sub">
+                        <strong>Wzorowe:</strong> ≥+100 • <strong>Bdb:</strong> 61–99 • <strong>Dobre:</strong> 15–60 (start: +35)<br/>
+                        <strong>Poprawne:</strong> −25..+14 • <strong>Nieodp.:</strong> −249..−26 • <strong>Naganne:</strong> &lt;−250 lub &gt;40 nb.
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: USTAWIENIA (MOTYWY, FALE, 3D, AUDIO I SYSTEM) -->
+        <div class="zsa-settings-view" id="zsa-settings-view">
+          <div class="set-split-layout">
+            <!-- Lewa kolumna: Kategorie Ustawień (styl PS4 System Settings) -->
+            <aside class="lib-master-pane set-cat-pane">
+              <div class="lib-pane-head">
+                <span>Kategorie ustawień</span>
+                <span class="lib-pane-badge">OS</span>
+              </div>
+              <div class="set-cat-list">
+                <button type="button" class="lib-master-item set-cat-item active" data-set-cat="themes">
+                  <div class="lib-master-top">
+                    <span class="lib-master-name"><svg class="zsa-ico zsa-ico-md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 1.7 1.7 0 0 0 1.7-1.7c0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.7 1.7 0 0 1 1.7-1.7h2A5.5 5.5 0 0 0 22 11c0-5-4.5-9-10-9Z"/></svg> Motywy i kolory</span>
+                    <span class="lib-master-count">9</span>
+                  </div>
+                  <span class="set-cat-sub">ZSA MANS, Elewacja ZSA, Flow, OLED, własny</span>
+                </button>
+
+                <button type="button" class="lib-master-item set-cat-item" data-set-cat="display">
+                  <div class="lib-master-top">
+                    <span class="lib-master-name"><svg class="zsa-ico zsa-ico-md" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg> Tło, fale i 3D</span>
+                  </div>
+                  <span class="set-cat-sub">Fale w tle, cząsteczki, budynek 3D, tryb oszczędny</span>
+                </button>
+
+                <button type="button" class="lib-master-item set-cat-item" data-set-cat="audio">
+                  <div class="lib-master-top">
+                    <span class="lib-master-name"><svg class="zsa-ico zsa-ico-md" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Dźwięk i muzyka</span>
+                  </div>
+                  <span class="set-cat-sub">Dźwięki nawigacji menu (.wav) i muzyka (.mp3)</span>
+                </button>
+
+                <button type="button" class="lib-master-item set-cat-item" data-set-cat="system">
+                  <div class="lib-master-top">
+                    <span class="lib-master-name"><svg class="zsa-ico zsa-ico-md" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg> Interfejs i system</span>
+                  </div>
+                  <span class="set-cat-sub">Język (PL / EN / UK), dzwonek, klasa i reset</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- Prawa kolumna: Aktywna kategoria ustawień -->
+            <section class="lib-detail-pane set-detail-pane">
+              <div class="lib-pane-head">
+                <span id="set-detail-title">Motywy i Kolory Systemu</span>
+                <span class="lib-pane-badge" id="set-detail-badge">ZSA MANS Łomża</span>
+              </div>
+              <div class="set-scroll-pane" id="set-detail-body"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: NIEZBĘDNIK IT (PROGRAMY NA LEKCJE I EGZAMINY INF.02 / INF.03 / INF.04) -->
+        <div class="zsa-it-tools-view" id="zsa-it-tools-view">
+          <div class="tt-top-bar it-tools-top-bar">
+            <div class="it-tools-filters" id="it-tools-filters" role="group" aria-label="Filtr kategorii narzędzi IT">
+              <button type="button" class="set-mode-btn active" data-it-cat="all">Wszystkie</button>
+              <button type="button" class="set-mode-btn" data-it-cat="inf03">INF.03</button>
+              <button type="button" class="set-mode-btn" data-it-cat="inf04">INF.04</button>
+              <button type="button" class="set-mode-btn" data-it-cat="inf02">INF.02</button>
+              <button type="button" class="set-mode-btn" data-it-cat="grafika">Grafika i Szkoła</button>
+              <button type="button" class="set-mode-btn" data-it-cat="egzaminy">Egzaminy</button>
+            </div>
+            <div class="tt-top-right-group it-tools-search-wrap">
+              <input
+                type="text"
+                class="tch-search-input"
+                id="it-tools-search"
+                placeholder="Szukaj programu (np. VS Code, XAMPP, GIMP, WinSCP, Teams)..."
+                autocomplete="off"
+              />
+              <span class="lib-pane-badge" id="it-tools-count">0</span>
+            </div>
+          </div>
+
+          <div class="it-tools-scroll" id="it-tools-scroll">
+            <div class="dir-detail-hero it-tools-hero">
+              <span class="dir-detail-badge">TECHNIK INFORMATYK &amp; PROGRAMISTA • INF.02 / INF.03 / INF.04</span>
+              <h2 class="dir-detail-title">Niezbędnik IT — Programy na lekcje i egzaminy zawodowe</h2>
+              <p class="dir-detail-lead">
+                Zbiór oficjalnych linków do oprogramowania używanego na lekcjach informatyki, programowania, sieci oraz na egzaminach państwowych CKE (<strong>INF.02</strong>, <strong>INF.03</strong>, <strong>INF.04</strong>) realizowanych w ZSA w Łomży.
+              </p>
+            </div>
+
+            <div class="it-tools-grid" id="it-tools-grid"></div>
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: AUTORZY I INFORMACJE O PROJEKCIE (KLASA 4D AT) -->
+        <div class="zsa-authors-view" id="zsa-authors-view">
+          <div class="authors-scroll-wrap" id="authors-scroll-wrap">
+            <!-- Baner tytułowy -->
+            <div class="dir-detail-hero authors-hero">
+              <span class="dir-detail-badge">INFORMACJE O PROJEKCIE • SPOŁECZNOŚĆ ZSA W ŁOMŻY</span>
+              <h2 class="dir-detail-title">ZSA MANS Łomża — Stworzone przez uczniów klasy 4D AT (Zalewski oraz Nemogai)</h2>
+              <p class="dir-detail-lead">
+                Niekomercyjny projekt uczniowski powstały z myślą o społeczności <strong>Zespołu Szkół Akademickich w Łomży</strong>, aby ułatwić codzienną organizację nauki oraz połączyć praktyczne narzędzia szkolne z pasją do programowania.
+              </p>
+            </div>
+
+            <!-- Główne informacje i intencje projektu -->
+            <div class="authors-grid">
+              <article class="dir-info-card authors-card">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Cel projektu — pomoc uczniom ZSA MANS</span>
+                  <span class="dir-info-card-code">NARZĘDZIE SZKOLNE</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  Projekt powstał jako szybsza, czytelniejsza i wygodniejsza alternatywa wspierająca uczniów ZSA MANS w codziennym sprawdzaniu planu lekcji, godzin dzwonków, planu nauczycieli, dokumentów szkolnych, kalkulatora ocen oraz szybkiego podglądu ocen i tematów lekcji — szczególnie wtedy, gdy standardowy dziennik Librus działa wolno, jest mało intuicyjny lub chwilowo niedostępny.
+                </p>
+              </article>
+
+              <article class="dir-info-card authors-card school-only-el">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Nowoczesny interfejs i dostępność</span>
+                  <span class="dir-info-card-code">PROJEKT UCZNIOWSKI</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  Serwis <strong>ZSA MANS Łomża</strong> został zaprojektowany z myślą o szybkości, przejrzystości i wygodzie obsługi na każdym urządzeniu — telefonach, tabletach, komputerach szkolnych oraz ekranach informacyjnych TV. Projekt ma charakter wyłącznie edukacyjny oraz użytkowy i powstał z pełnym szacunkiem dla społeczności szkoły.
+                </p>
+              </article>
+
+              <article class="dir-info-card authors-card games-only-el">
+                <div class="dir-info-card-head">
+                  <span class="dir-info-card-title">Życzliwa przerwa</span>
+                  <span class="dir-info-card-code">SZACUNEK &amp; PASJA</span>
+                </div>
+                <p class="dir-info-card-desc">
+                  Nazwa <strong>ZSA MANS Łomża</strong> ma charakter lekkiej, życzliwej parodii nawiązującej do interfejsu konsolowego (PlayStation®4). Projekt <strong>nie ma w żadnym stopniu na celu nikogo obrażać, ośmieszać ani upokarzać</strong> — ani szkoły, ani Dyrekcji, ani Nauczycieli, ani uczniów. Sekcja gier zawiera autorskie projekty uczniowskie, które mają zapewnić chwilę rozrywki w czasie wolnym lub gdy ktoś po prostu nie ma w co zagrać.
+                </p>
+              </article>
+            </div>
+
+            <!-- Informacja dla Pani Dyrektor, Nauczycieli i Pracowników Szkoły -->
+            <div class="authors-contact-banner">
+              <div class="authors-contact-head">
+                <span class="dir-detail-badge" style="margin:0;">INFORMACJA DLA DYREKCJI, NAUCZYCIELI I PRACOWNIKÓW ZSA MANS</span>
+              </div>
+              <p class="authors-contact-text">
+                Szanowna Pani Dyrektor, Szanowni Nauczyciele oraz Pracownicy Zespołu Szkół Akademickich w Łomży — cały serwis został stworzony wyłącznie w dobrej wierze, dla wygody i wsparcia uczniów naszej szkoły. Jeżeli jakikolwiek element strony budzi Państwa wątpliwości, wymaga poprawki, aktualizacji lub usunięcia, <strong>serdecznie prosimy o kontakt z uczniami klasy 4D AT: Dawidem Zalewskim lub Kyryło Nemogai</strong>. Chętnie wysłuchamy wszelkich uwag i niezwłocznie wprowadzimy wskazane zmiany.
+              </p>
+            </div>
+
+            <!-- Prawa autorskie i zastrzeżenia (Sony / PS4 / Non-profit) -->
+            <div class="dir-highlights-box authors-legal-box">
+              <div class="dir-highlights-title">Prawa autorskie, źródła i zastrzeżenia (Credits &amp; Legal)</div>
+              <ul class="dir-highlights-list authors-legal-list">
+                <li class="school-only-el">
+                  <span><strong>Dostępność i platformy:</strong> Portal działa bezpośrednio w przeglądarce (PWA), na telefonach z Androidem i iOS, komputerach Windows oraz szkolnych ekranach informacyjnych TV.</span>
+                </li>
+                <li class="games-only-el">
+                  <span><strong>PlayStation®4 / Orbis OS:</strong> Układ wizualny menu jest niekomercyjnym hołdem fanowskim. <em>All rights to the PlayStation 4 system menu design, visual identity, and trademarks belong to Sony Interactive Entertainment Inc.</em></span>
+                </li>
+                <li>
+                  <span class="school-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji oraz narzędzi szkolnych przygotowali uczniowie <strong>klasy 4D AT | Zalewski oraz Nemogai (ZSA w Łomży)</strong> w celach edukacyjnych i organizacyjnych (projekt w 100% niekomercyjny / non-profit).</span>
+                  <span class="games-only-el"><strong>Autorstwo i charakter:</strong> Kod aplikacji, narzędzi szkolnych i autorskich gier przygotowali uczniowie <strong>klasy 4D AT | Zalewski oraz Nemogai (ZSA w Łomży)</strong> w celach edukacyjnych i hobbystycznych (projekt w 100% niekomercyjny / non-profit).</span>
+                </li>
+                <li>
+                  <span><strong>Materiały ZSA:</strong> Plany lekcji, regulaminy, statuty i aktualności pochodzą z publicznych źródeł <strong>ZSA MANS w Łomży</strong> (zsa.mans.edu.pl) i służą wyłącznie ułatwieniu dostępu uczniom.</span>
+                </li>
+                <li>
+                  <span><strong>Prywatność:</strong> Dane logowania w Szybkim Librusie nie są nigdzie zapisywane ani przechowywane przez twórców — służą wyłącznie do jednorazowego <strong>TYMCZASOWEGO W TEJ SESJI</strong> odczytu danych użytkownika.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: JAKIE AUTOBUSY? (KIEDY PRZYJEDZIE ŁOMŻA — CZYSTY JSON) -->
+        <div class="zsa-buses-view" id="zsa-buses-view" style="display:none;">
+          <div class="tt-top-bar bus-top-bar">
+            <div class="bus-top-left">
+              <div class="bus-stop-heading">
+                <strong id="bus-stop-title">Przystanek Szkolny — Wojska Polskiego STUDENCKA 07</strong>
+              </div>
+              <div class="bus-status-pill" id="bus-status-pill">
+                <span class="bus-dot is-idle"></span>
+                <span>Łączenie z API...</span>
+              </div>
+            </div>
+            <div class="tt-top-right-group bus-tabs-group">
+              <button type="button" class="tt-back-step-btn active" data-bus-tab="live">Na żywo (Pn–Pt)</button>
+              <button type="button" class="tt-back-step-btn" data-bus-tab="schedule">Rozkład (Pn–Pt)</button>
+              <button type="button" class="zsa-refresh-btn lib-compact-btn" id="bus-refresh-btn">Odśwież</button>
+            </div>
+          </div>
+
+          <div class="bus-stop-switcher" id="bus-stop-switcher" role="tablist" aria-label="Wybór przystanku">
+            <button type="button" class="tt-back-step-btn bus-stop-btn active" data-bus-stop="28806:52491">
+              <span class="bus-stop-btn-name">Studencka 07</span>
+              <span class="bus-stop-btn-meta">6 linii • 28806:52491</span>
+            </button>
+            <button type="button" class="tt-back-step-btn bus-stop-btn" data-bus-stop="28803:52488">
+              <span class="bus-stop-btn-name" id="bus-stop2-label">Poznańska BAWEŁNA 02</span>
+              <span class="bus-stop-btn-meta">4 linie • 28803:52488</span>
+            </button>
+          </div>
+
+          <div class="bus-line-filters" id="bus-line-filters" style="display:none;"></div>
+
+          <div class="bus-scroll-pane" id="bus-content-body"></div>
+        </div>
+
+        <!-- WIDOK APLIKACJI: WYJŚCIE (OPCJE ZASILANIA: SHUTDOWN / SLEEP MODE) -->
+        <div class="zsa-exit-view" id="zsa-exit-view" style="display:none;">
+          <div class="exit-options-grid">
+            <button type="button" class="exit-option-card is-shutdown" id="exit-action-shutdown">
+              <div class="exit-option-ico" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
+                  <path d="M32 13v19"/>
+                  <path d="M21 19.5a16.5 16.5 0 1 0 22 0"/>
+                </svg>
+              </div>
+              <div class="exit-option-body">
+                <span class="exit-option-badge">ZAMKNIJ APLIKACJĘ</span>
+                <div class="exit-option-title">Shutdown</div>
+                <p class="exit-option-desc">Bezpiecznie wyłącz aplikację ZSA MANS Łomża (z ekranem zamykania) i wróć do systemu.</p>
+              </div>
+            </button>
+
+            <button type="button" class="exit-option-card is-sleep" id="exit-action-sleep">
+              <div class="exit-option-ico" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M44.5 39.5A17.5 17.5 0 0 1 24.5 19.5a17.5 17.5 0 1 0 20 20z"/>
+                  <path d="M42 15h8l-8 8h8"/>
+                </svg>
+              </div>
+              <div class="exit-option-body">
+                <span class="exit-option-badge">WSTRZYMAJ SYSTEM</span>
+                <div class="exit-option-title">Sleep Mode</div>
+                <p class="exit-option-desc">Przejdź w tryb spoczynku — wstrzymuje efekty, tło 3D i muzykę. Kliknij lub naciśnij dowolny klawisz, aby wrócić.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- PODPOWIEDZI KLAWISZY PS4 -->
+  <div class="ps4-bottom-prompts" id="bottom-prompts">
+    <span class="ps4-prompt-item"><span class="ds4-badge">◀ ▶ ▲ ▼</span> Nawigacja</span>
+    <span class="ps4-prompt-item"><span class="ds4-badge circle">○</span> Wróć</span>
+    <span class="ps4-prompt-item"><span class="ds4-badge cross">✕</span> Wybierz / Uruchom</span>
+  </div>
+
+  <!-- DOLNY PASEK NAWIGACJI SOCIAL-MEDIA (WYŁĄCZNIE NA TELEFONACH) -->
+  <nav class="phone-bottom-nav" id="phone-bottom-nav" aria-label="Nawigacja mobilna">
+    <button type="button" class="phone-nav-btn active" data-phone-nav="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2L3 10.6v9.9a1.5 1.5 0 0 0 1.5 1.5H9.5v-6.5h5V22h5a1.5 1.5 0 0 0 1.5-1.5v-9.9L12 3.2z"/></svg>
+      <span>Start</span>
+    </button>
+    <button type="button" class="phone-nav-btn" data-phone-nav="timetable-app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="5" height="4.5" rx="1"/><rect x="9.5" y="10" width="5" height="4.5" rx="1"/><rect x="16" y="10" width="5" height="4.5" rx="1"/><rect x="3" y="16" width="5" height="4.5" rx="1"/><rect x="9.5" y="16" width="5" height="4.5" rx="1"/><rect x="16" y="16" width="5" height="4.5" rx="1"/></svg>
+      <span>Plan</span>
+    </button>
+    <button type="button" class="phone-nav-btn" data-phone-nav="librus-app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h8V7H8zm0 4v2h5v-2H8zm6.7 6.3l3.3-3.3-1.4-1.4-1.9 1.9-1-1-1.4 1.4 2.4 2.4z"/></svg>
+      <span>Librus</span>
+    </button>
+    <button type="button" class="phone-nav-btn" data-phone-nav="calendar-app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v11h14V9H5zm3 3h3v3H8v-3zm5 0h3v3h-3v-3z"/></svg>
+      <span>Terminarz</span>
+    </button>
+    <button type="button" class="phone-nav-btn" data-phone-nav="calculator-app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 3v4h8V5H8zm0 6v2.5h2.5V11H8zm4.75 0v2.5h2.5V11h-2.5zM8 15.5V18h2.5v-2.5H8zm4.75 0V18h2.5v-2.5h-2.5z"/></svg>
+      <span>Kalkulator</span>
+    </button>
+  </nav>
+
+  <!-- KONTROLKI MOBILNE (TABLET / FALLBACK) -->
+  <div class="mobile-controls">
+    <div class="touch-dpad">
+      <button type="button" class="touch-btn" id="btn-left">◀</button>
+      <button type="button" class="touch-btn" id="btn-up">▲</button>
+      <button type="button" class="touch-btn" id="btn-down">▼</button>
+      <button type="button" class="touch-btn" id="btn-right">▶</button>
+    </div>
+    <button type="button" class="touch-btn pill mobile-return-menu-btn" id="btn-return-menu">▲ Menu</button>
+    <div class="touch-actions">
+      <button type="button" class="touch-btn pill" id="btn-back">○ Wróć</button>
+      <button type="button" class="touch-btn pill" id="btn-play">✕ Start</button>
+    </div>
+  </div>
+
+   <script src="base.js"></script>
+   <script src="admin.js"></script>
+   <script src="librus.js"></script>
+   <script src="calculator.js"></script>
+   <script src="buses.js"></script>
+   <script src="settings.js"></script>
+   <script src="school-bg-3d.js"></script>
+   <script src="nav-osk.js"></script>
+   <script src="intro.js"></script>
+   <script src="tv-kiosk.js"></script>
+   <script src="capacitor-bridge.js"></script>
+   <script src="updater.js"></script>
+   <script>
+     (function () {
+       // Rejestracja Service Workera PWA (pomija wersję Electron .exe oraz lokalne pliki file://)
+       const isDesktopExe = Boolean(window.ZSA_DESKTOP_APP && window.ZSA_DESKTOP_APP.isDesktopApp);
+       const isCapacitorNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+       const isSecurePwaOrigin =
+         window.location.protocol === "https:" ||
+         window.location.hostname === "localhost" ||
+         window.location.hostname === "127.0.0.1";
+
+       if (!isDesktopExe && !isCapacitorNative && isSecurePwaOrigin && "serviceWorker" in navigator) {
+         window.addEventListener("load", function () {
+           navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+         });
+       }
+
+       // Obsługa skrótów ikony aplikacji (Android PWA shortcuts: ?app=timetable-app itd.)
+       try {
+         const startAppId = new URLSearchParams(window.location.search).get("app");
+         if (startAppId) {
+           window.addEventListener("load", function () {
+             setTimeout(function () {
+               if (typeof window.openZsaAppById === "function") {
+                 window.openZsaAppById(startAppId);
+               }
+             }, 450);
+           });
+         }
+       } catch (_) {}
+     })();
+   </script>
+</body>
+</html>

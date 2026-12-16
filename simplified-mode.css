@@ -1,0 +1,785 @@
+/* ============================================================================
+   ZSA Łomża — Tryb Uproszczony (dla nauczycieli) v2
+   - Czysty, płaski, ciemny interfejs klasycznego dziennika szkolnego (wysoki kontrast)
+   - Kolorystyka nagłówka, zakładek i akcentów pobierana z wybranego Motywu (--sm-*)
+   - Standardowe fonty systemowe, surowe tabele HTML z krawędziami 1px, zero animacji
+   - Naturalny, pełnoekranowy scroll przeglądarki bez wewnętrznych pułapek scrolla
+   ============================================================================ */
+
+.zsa-simple-shell {
+  display: none;
+}
+
+html.zsa-simplified-mode {
+  height: auto !important;
+  min-height: 100% !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: var(--sm-bg, #0c0e12) !important;
+  scroll-behavior: auto !important;
+}
+
+body.zsa-simplified-mode {
+  background: var(--sm-bg, #0c0e12) !important;
+  background-image: none !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  font-family: Tahoma, Arial, "Segoe UI", sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.44 !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  touch-action: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* Całkowite ukrycie warstwy konsolowej, tła 3D, fal, wstęgi, klawiatury OSK i podpowiedzi pada */
+body.zsa-simplified-mode #school-3d-canvas,
+body.zsa-simplified-mode #ps4-wave-canvas,
+body.zsa-simplified-mode .game-theme-backdrop,
+body.zsa-simplified-mode .ps4-top-bar,
+body.zsa-simplified-mode .ps4-top-guide,
+body.zsa-simplified-mode .main-ribbon-layer,
+body.zsa-simplified-mode .folder-ribbon-layer,
+body.zsa-simplified-mode .submenu-left-col,
+body.zsa-simplified-mode .ps4-bottom-prompts,
+body.zsa-simplified-mode .mobile-controls,
+body.zsa-simplified-mode .phone-bottom-nav,
+body.zsa-simplified-mode .phone-app-header,
+body.zsa-simplified-mode .ps4-osk-trigger,
+body.zsa-simplified-mode .ds4-badge {
+  display: none !important;
+}
+
+/* Zero animacji, cieni, przejść, blurów, transformacji hoverowych i dużych zaokrągleń */
+body.zsa-simplified-mode *,
+body.zsa-simplified-mode *::before,
+body.zsa-simplified-mode *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  border-radius: 2px !important;
+}
+
+body.zsa-simplified-mode .zsa-spatial-focused,
+body.zsa-simplified-mode .pad-focused {
+  outline: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ==================== GÓRNY PASEK I MENU ZAKŁADEK ==================== */
+body.zsa-simplified-mode .zsa-simple-shell {
+  display: block !important;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: var(--sm-surface, #14181f);
+  border-bottom: 2px solid var(--sm-border-strong, #49566b);
+}
+
+body.zsa-simplified-mode .zsa-simple-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 14px;
+  background: var(--sm-header-bg, #1a388c);
+  color: #ffffff;
+  border-bottom: 3px solid var(--sm-accent, #f28436);
+}
+
+body.zsa-simplified-mode .zsa-simple-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.zsa-simplified-mode .zsa-simple-brand strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+body.zsa-simplified-mode .zsa-simple-brand span {
+  font-size: 12px;
+  color: #e4ecf8 !important;
+}
+
+body.zsa-simplified-mode .zsa-simple-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #ffffff !important;
+}
+
+body.zsa-simplified-mode .zsa-simple-meta span {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+body.zsa-simplified-mode .zsa-simple-exit-mode-btn {
+  padding: 4px 10px !important;
+  background: #0c0e12 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+body.zsa-simplified-mode .zsa-simple-exit-mode-btn:hover {
+  background: #1d232e !important;
+  border-color: #ffffff !important;
+}
+
+body.zsa-simplified-mode .zsa-simple-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0 8px;
+  background: var(--sm-surface, #14181f);
+  border-top: 1px solid var(--sm-border, #2f3846);
+}
+
+body.zsa-simplified-mode .zsa-simple-tab {
+  padding: 8px 11px !important;
+  background: transparent !important;
+  color: #d6dfec !important;
+  border: 0 !important;
+  border-right: 1px solid var(--sm-border, #2f3846) !important;
+  border-bottom: 3px solid transparent !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+body.zsa-simplified-mode .zsa-simple-tab:hover {
+  background: var(--sm-surface-alt, #1b212b) !important;
+  color: #ffffff !important;
+}
+
+body.zsa-simplified-mode .zsa-simple-tab.active {
+  background: var(--sm-surface-alt, #1b212b) !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid var(--sm-accent, #f28436) !important;
+}
+
+/* ==================== GŁÓWNY KONTENER DOKUMENTU ==================== */
+body.zsa-simplified-mode .ps4-stage {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+body.zsa-simplified-mode .ps4-game-submenu {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  max-width: 1380px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 12px 14px 36px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+body.zsa-simplified-mode .submenu-right-col {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+body.zsa-simplified-mode .submenu-header-bar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px !important;
+  margin-bottom: 12px !important;
+  background: var(--sm-surface, #14181f) !important;
+  border: 1px solid var(--sm-border, #2f3846) !important;
+  border-left: 4px solid var(--sm-accent, #f28436) !important;
+}
+
+body.zsa-simplified-mode .submenu-game-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--sm-text, #f1f5f9) !important;
+}
+
+body.zsa-simplified-mode .submenu-overview-label {
+  font-size: 12px !important;
+  color: var(--sm-text-muted, #aeb9c9) !important;
+}
+
+/* ==================== ZDJĘCIE WSZYSTKICH WEWNĘTRZNYCH BLOKAD SCROLLA ==================== */
+body.zsa-simplified-mode .zsa-news-view,
+body.zsa-simplified-mode .zsa-news-list,
+body.zsa-simplified-mode .zsa-timetable-view,
+body.zsa-simplified-mode .tt-class-grid,
+body.zsa-simplified-mode .zsa-directions-view,
+body.zsa-simplified-mode .dir-columns,
+body.zsa-simplified-mode .dir-detail-wrap,
+body.zsa-simplified-mode .zsa-teachers-view,
+body.zsa-simplified-mode .tch-grid,
+body.zsa-simplified-mode .zsa-docs-view,
+body.zsa-simplified-mode .zsa-calendar-view,
+body.zsa-simplified-mode .cal-layout,
+body.zsa-simplified-mode .cal-board,
+body.zsa-simplified-mode .cal-details-panel,
+body.zsa-simplified-mode .cal-changes-view,
+body.zsa-simplified-mode .cal-changes-list,
+body.zsa-simplified-mode .cal-exams-view,
+body.zsa-simplified-mode .zsa-buses-view,
+body.zsa-simplified-mode .bus-scroll-pane,
+body.zsa-simplified-mode .zsa-contact-view,
+body.zsa-simplified-mode .contact-scroll-wrap,
+body.zsa-simplified-mode .zsa-it-tools-view,
+body.zsa-simplified-mode .it-tools-scroll,
+body.zsa-simplified-mode .zsa-authors-view,
+body.zsa-simplified-mode .authors-scroll-wrap,
+body.zsa-simplified-mode .zsa-librus-view,
+body.zsa-simplified-mode .lib-data-step,
+body.zsa-simplified-mode .lib-panels-stage,
+body.zsa-simplified-mode .lib-panel.active,
+body.zsa-simplified-mode .lib-split-layout,
+body.zsa-simplified-mode .lib-att-split,
+body.zsa-simplified-mode .lib-grades-split,
+body.zsa-simplified-mode .lib-master-pane,
+body.zsa-simplified-mode .lib-detail-pane,
+body.zsa-simplified-mode .lib-login-step,
+body.zsa-simplified-mode .zsa-calculator-view,
+body.zsa-simplified-mode .calc-hub-step,
+body.zsa-simplified-mode .calc-panels-stage,
+body.zsa-simplified-mode .calc-panel.active,
+body.zsa-simplified-mode .calc-split,
+body.zsa-simplified-mode .calc-points-split,
+body.zsa-simplified-mode .calc-pane,
+body.zsa-simplified-mode .calc-scroll-pane,
+body.zsa-simplified-mode .zsa-settings-view,
+body.zsa-simplified-mode .set-split-layout,
+body.zsa-simplified-mode .set-cat-pane,
+body.zsa-simplified-mode .set-detail-pane,
+body.zsa-simplified-mode .set-scroll-pane,
+body.zsa-simplified-mode .zsa-goldhen-view,
+body.zsa-simplified-mode .gh-workspace-box {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: auto !important;
+}
+
+/* Tabele szerokie (Plan Lekcji / Rozkład autobusów) mogą przewijać się poziomo, ale nie pionowo */
+body.zsa-simplified-mode .tt-schedule-wrap,
+body.zsa-simplified-mode .bus-sched-table-wrap {
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+/* W Szybkim Librusie listy boczne mogą mieć rozsądny max-height, żeby nie ciągnąć strony na 5000px */
+body.zsa-simplified-mode .lib-pane-scroll {
+  max-height: 560px !important;
+  overflow-y: auto !important;
+}
+
+/* ==================== PŁASKIE PANELE, KARTY I KONTENERY (CIEMNE, SPÓJNE) ==================== */
+body.zsa-simplified-mode .tt-top-bar,
+body.zsa-simplified-mode .dir-top-bar,
+body.zsa-simplified-mode .lib-slim-bar,
+body.zsa-simplified-mode .lib-app-topbar,
+body.zsa-simplified-mode .lib-master-pane,
+body.zsa-simplified-mode .lib-detail-pane,
+body.zsa-simplified-mode .calc-pane,
+body.zsa-simplified-mode .cal-board,
+body.zsa-simplified-mode .cal-details-panel,
+body.zsa-simplified-mode .cal-empty-clean,
+body.zsa-simplified-mode .dir-detail-hero,
+body.zsa-simplified-mode .dir-info-card,
+body.zsa-simplified-mode .dir-section-box,
+body.zsa-simplified-mode .dir-highlights-box,
+body.zsa-simplified-mode .dir-link-card,
+body.zsa-simplified-mode .tt-school-card,
+body.zsa-simplified-mode .tt-class-card,
+body.zsa-simplified-mode .tt-where-now-box,
+body.zsa-simplified-mode .tch-card,
+body.zsa-simplified-mode .doc-section-card,
+body.zsa-simplified-mode .set-cat-pane,
+body.zsa-simplified-mode .set-detail-pane,
+body.zsa-simplified-mode .set-row,
+body.zsa-simplified-mode .set-theme-card,
+body.zsa-simplified-mode .zsa-news-card,
+body.zsa-simplified-mode .contact-spec-card,
+body.zsa-simplified-mode .cal-event-card,
+body.zsa-simplified-mode .cal-exam-card,
+body.zsa-simplified-mode .calc-hub-card,
+body.zsa-simplified-mode .calc-hero-box,
+body.zsa-simplified-mode .calc-goal-box,
+body.zsa-simplified-mode .calc-goal-card,
+body.zsa-simplified-mode .calc-beh-librus-section,
+body.zsa-simplified-mode .calc-beh-row,
+body.zsa-simplified-mode .lib-svg-tile,
+body.zsa-simplified-mode .lib-feed-card,
+body.zsa-simplified-mode .lib-grade-tile,
+body.zsa-simplified-mode .lib-overall-avg-bar,
+body.zsa-simplified-mode .lib-empty-box,
+body.zsa-simplified-mode .lib-login-shell,
+body.zsa-simplified-mode .lib-login-card,
+body.zsa-simplified-mode .lib-login-card-min,
+body.zsa-simplified-mode .lib-login-form,
+body.zsa-simplified-mode .lib-hub-quickbar,
+body.zsa-simplified-mode .lib-att-row,
+body.zsa-simplified-mode .lib-topic-row,
+body.zsa-simplified-mode .bus-card,
+body.zsa-simplified-mode .bus-dep-row,
+body.zsa-simplified-mode .bus-weekend-card,
+body.zsa-simplified-mode .bus-empty-box,
+body.zsa-simplified-mode .bus-overview-card,
+body.zsa-simplified-mode .authors-contact-banner,
+body.zsa-simplified-mode .gh-login-box,
+body.zsa-simplified-mode .zsa-update-banner,
+body.zsa-simplified-mode .info-main-box,
+body.zsa-simplified-mode .info-meta-card {
+  background: var(--sm-surface, #14181f) !important;
+  background-color: var(--sm-surface, #14181f) !important;
+  background-image: none !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  border: 1px solid var(--sm-border, #2f3846) !important;
+  transform: none !important;
+}
+
+/* Subtelny, płaski hover bez skakania i bez jasnoniebieskich plam */
+body.zsa-simplified-mode .dir-link-card:hover,
+body.zsa-simplified-mode .tt-school-card:hover,
+body.zsa-simplified-mode .tt-class-card:hover,
+body.zsa-simplified-mode .tch-card:hover,
+body.zsa-simplified-mode .set-row:not(.is-disabled):hover,
+body.zsa-simplified-mode .set-theme-card:hover,
+body.zsa-simplified-mode .zsa-news-card:hover,
+body.zsa-simplified-mode .calc-hub-card:hover,
+body.zsa-simplified-mode .lib-svg-tile:hover,
+body.zsa-simplified-mode .lib-feed-card:hover,
+body.zsa-simplified-mode .lib-master-item:hover,
+body.zsa-simplified-mode .lib-att-row:hover,
+body.zsa-simplified-mode .bus-dep-row:hover {
+  background: var(--sm-hover, #1f2632) !important;
+  background-color: var(--sm-hover, #1f2632) !important;
+  border-color: var(--sm-accent, #f28436) !important;
+  transform: none !important;
+}
+
+/* Nagłówki sekcji i pasków */
+body.zsa-simplified-mode .lib-pane-head,
+body.zsa-simplified-mode .lib-detail-toolbar,
+body.zsa-simplified-mode .dir-section-title,
+body.zsa-simplified-mode .dir-highlights-title,
+body.zsa-simplified-mode .lib-cat-header,
+body.zsa-simplified-mode .tt-breaks-box,
+body.zsa-simplified-mode .tt-legend-box,
+body.zsa-simplified-mode .tt-live-clock,
+body.zsa-simplified-mode .zsa-tile-caption {
+  background: var(--sm-surface-alt, #1b212b) !important;
+  background-color: var(--sm-surface-alt, #1b212b) !important;
+  background-image: none !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  border: 1px solid var(--sm-border, #2f3846) !important;
+}
+
+body.zsa-simplified-mode .tt-live-clock-time {
+  color: #ffffff !important;
+}
+
+body.zsa-simplified-mode .tt-live-clock-status {
+  color: var(--sm-link, #8ec5ff) !important;
+}
+
+/* ==================== CO NOWEGO (CZYSTA SIATKA 2-KOLUMNOWA) ==================== */
+body.zsa-simplified-mode .zsa-news-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
+  gap: 12px !important;
+  padding: 0 !important;
+}
+
+body.zsa-simplified-mode .zsa-news-card {
+  grid-column: auto !important;
+  grid-row-end: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+body.zsa-simplified-mode .zsa-tile-media .zsa-news-img {
+  max-height: 210px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+body.zsa-simplified-mode .zsa-tile-caption {
+  border: 0 !important;
+  border-top: 1px solid var(--sm-border, #2f3846) !important;
+  padding: 10px 12px !important;
+}
+
+body.zsa-simplified-mode .zsa-news-date {
+  color: var(--sm-accent, #f28436) !important;
+}
+
+body.zsa-simplified-mode .zsa-news-title {
+  color: #ffffff !important;
+  font-size: 15px !important;
+}
+
+/* ==================== SUROWE TABELE HTML (STYL KLASYCZNEGO DZIENNIKA) ==================== */
+body.zsa-simplified-mode table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: var(--sm-surface, #14181f) !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  font-size: 13px !important;
+}
+
+body.zsa-simplified-mode table thead th {
+  background: var(--sm-header-bg, #1a388c) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  padding: 6px 8px !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+body.zsa-simplified-mode table tbody td {
+  border: 1px solid var(--sm-border, #2f3846) !important;
+  padding: 6px 8px !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  vertical-align: top !important;
+}
+
+body.zsa-simplified-mode table tbody tr:nth-child(even) td {
+  background: var(--sm-surface-alt, #1b212b) !important;
+}
+
+body.zsa-simplified-mode .tt-lesson-pill {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  font-weight: 600 !important;
+}
+
+body.zsa-simplified-mode .tt-empty-slot {
+  color: var(--sm-text-muted, #aeb9c9) !important;
+}
+
+/* ==================== TYPOGRAFIA (100% CZYTELNY KONTRAST NA CIEMNYM TLE) ==================== */
+body.zsa-simplified-mode h1,
+body.zsa-simplified-mode h2,
+body.zsa-simplified-mode h3,
+body.zsa-simplified-mode h4,
+body.zsa-simplified-mode strong,
+body.zsa-simplified-mode .dir-detail-title,
+body.zsa-simplified-mode .dir-info-card-title,
+body.zsa-simplified-mode .dir-link-name,
+body.zsa-simplified-mode .tt-school-name,
+body.zsa-simplified-mode .tt-class-code,
+body.zsa-simplified-mode .tch-card-name,
+body.zsa-simplified-mode .tch-name,
+body.zsa-simplified-mode .contact-spec-name,
+body.zsa-simplified-mode .lib-login-title,
+body.zsa-simplified-mode .lib-master-name,
+body.zsa-simplified-mode .lib-feed-title,
+body.zsa-simplified-mode .lib-insp-subject,
+body.zsa-simplified-mode .lib-svg-tile-name,
+body.zsa-simplified-mode .lib-grade-cat,
+body.zsa-simplified-mode .calc-hub-title,
+body.zsa-simplified-mode .calc-big-avg,
+body.zsa-simplified-mode .calc-mid-val,
+body.zsa-simplified-mode .bus-dep-dir,
+body.zsa-simplified-mode .bus-eta-main,
+body.zsa-simplified-mode .set-row-info strong {
+  color: var(--sm-text, #f1f5f9) !important;
+}
+
+body.zsa-simplified-mode p,
+body.zsa-simplified-mode li,
+body.zsa-simplified-mode label,
+body.zsa-simplified-mode .lib-muted,
+body.zsa-simplified-mode .lib-login-desc,
+body.zsa-simplified-mode .tt-breadcrumb,
+body.zsa-simplified-mode .dir-breadcrumb,
+body.zsa-simplified-mode .tt-school-desc,
+body.zsa-simplified-mode .tch-card-subjects,
+body.zsa-simplified-mode .tch-card-hours,
+body.zsa-simplified-mode .dir-detail-lead,
+body.zsa-simplified-mode .dir-info-card-desc,
+body.zsa-simplified-mode .dir-link-desc-preview,
+body.zsa-simplified-mode .authors-contact-text,
+body.zsa-simplified-mode .set-row-info span,
+body.zsa-simplified-mode .set-cat-sub,
+body.zsa-simplified-mode .doc-section-body,
+body.zsa-simplified-mode .zsa-news-excerpt,
+body.zsa-simplified-mode .zsa-news-dwell-hint,
+body.zsa-simplified-mode .cal-empty-clean span {
+  color: var(--sm-text-muted, #aeb9c9) !important;
+}
+
+body.zsa-simplified-mode .tt-breadcrumb strong,
+body.zsa-simplified-mode .dir-breadcrumb strong {
+  color: #ffffff !important;
+}
+
+body.zsa-simplified-mode a,
+body.zsa-simplified-mode .dir-link-url,
+body.zsa-simplified-mode .tt-school-count,
+body.zsa-simplified-mode .tch-card-rooms,
+body.zsa-simplified-mode .contact-direct-link {
+  color: var(--sm-link, #8ec5ff) !important;
+}
+
+body.zsa-simplified-mode .bus-line-badge {
+  background: var(--sm-accent, #f28436) !important;
+  color: #0c0e12 !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  font-weight: 700 !important;
+}
+
+/* ==================== PŁASKIE PRZYCISKI, AKTYWNE ELEMENTY I FORMULARZE ==================== */
+body.zsa-simplified-mode button:not(.zsa-simple-tab):not(.zsa-simple-exit-mode-btn),
+body.zsa-simplified-mode .zsa-refresh-btn,
+body.zsa-simplified-mode .tt-back-step-btn,
+body.zsa-simplified-mode .dir-open-original-btn,
+body.zsa-simplified-mode .set-mode-btn,
+body.zsa-simplified-mode .gh-mini-btn,
+body.zsa-simplified-mode .calc-step-btn,
+body.zsa-simplified-mode .zsa-qr-trigger-btn {
+  background: var(--sm-surface-alt, #1b212b) !important;
+  background-color: var(--sm-surface-alt, #1b212b) !important;
+  background-image: none !important;
+  color: var(--sm-text, #f1f5f9) !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  font-family: inherit !important;
+  transform: none !important;
+}
+
+body.zsa-simplified-mode button:not(.zsa-simple-tab):not(.zsa-simple-exit-mode-btn):hover:not(:disabled) {
+  background: var(--sm-hover, #252e3c) !important;
+  border-color: var(--sm-accent, #f28436) !important;
+}
+
+/* Aktywne elementy (wyższa specyficzność niż bazowe button, żeby zawsze miały pełny kontrast!) */
+body.zsa-simplified-mode button.dir-open-original-btn,
+body.zsa-simplified-mode button.set-mode-btn.active,
+body.zsa-simplified-mode button.lib-master-item.active,
+body.zsa-simplified-mode button.set-cat-item.active,
+body.zsa-simplified-mode button.lib-att-row.active,
+body.zsa-simplified-mode button.tt-back-step-btn.active,
+body.zsa-simplified-mode .dir-open-original-btn,
+body.zsa-simplified-mode .set-mode-btn.active,
+body.zsa-simplified-mode .lib-master-item.active,
+body.zsa-simplified-mode .set-cat-item.active,
+body.zsa-simplified-mode .lib-att-row.active,
+body.zsa-simplified-mode .tt-back-step-btn.active {
+  background: var(--sm-header-bg, #1a388c) !important;
+  background-color: var(--sm-header-bg, #1a388c) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--sm-accent, #f28436) !important;
+}
+
+body.zsa-simplified-mode .dir-open-original-btn *,
+body.zsa-simplified-mode .set-mode-btn.active *,
+body.zsa-simplified-mode .lib-master-item.active *,
+body.zsa-simplified-mode .set-cat-item.active *,
+body.zsa-simplified-mode .lib-att-row.active *,
+body.zsa-simplified-mode .tt-back-step-btn.active *,
+body.zsa-simplified-mode table thead th * {
+  color: #ffffff !important;
+}
+
+/* Pola tekstowe, selecty i placeholdery */
+body.zsa-simplified-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.zsa-simplified-mode select,
+body.zsa-simplified-mode textarea {
+  background: #0c0e12 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  font-family: inherit !important;
+}
+
+body.zsa-simplified-mode input::placeholder,
+body.zsa-simplified-mode textarea::placeholder {
+  color: #8290a6 !important;
+  opacity: 1 !important;
+}
+
+body.zsa-simplified-mode input:focus,
+body.zsa-simplified-mode select:focus,
+body.zsa-simplified-mode textarea:focus {
+  border-color: var(--sm-accent, #f28436) !important;
+  outline: 1px solid var(--sm-accent, #f28436) !important;
+}
+
+/* Przełączniki ON/OFF w Ustawieniach */
+body.zsa-simplified-mode .set-slider {
+  background: #2b3340 !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+}
+
+body.zsa-simplified-mode .set-slider::before {
+  background: #e2e8f0 !important;
+}
+
+body.zsa-simplified-mode .set-switch input:checked + .set-slider {
+  background: var(--sm-header-bg, #1a388c) !important;
+  border-color: var(--sm-accent, #f28436) !important;
+}
+
+/* ==================== ODZNAKI, OCENY, FREKWENCJA I KALENDARZ ==================== */
+body.zsa-simplified-mode .lib-g-high,
+body.zsa-simplified-mode .lib-b-u,
+body.zsa-simplified-mode .lib-server-pill.online,
+body.zsa-simplified-mode .calc-beh-lib-pts.is-pos,
+body.zsa-simplified-mode .calc-beh-lib-pill.is-pos {
+  background: #103322 !important;
+  border: 1px solid #22c55e !important;
+  color: #bbf7d0 !important;
+}
+
+body.zsa-simplified-mode .lib-g-good,
+body.zsa-simplified-mode .lib-b-zw {
+  background: #102a4c !important;
+  border: 1px solid #3b82f6 !important;
+  color: #bfdbfe !important;
+}
+
+body.zsa-simplified-mode .lib-g-mid,
+body.zsa-simplified-mode .lib-b-s,
+body.zsa-simplified-mode .lib-server-pill.warn,
+body.zsa-simplified-mode .tt-lib-badge.kind-quiz {
+  background: #3b2e08 !important;
+  border: 1px solid #facc15 !important;
+  color: #fde047 !important;
+}
+
+body.zsa-simplified-mode .tt-lib-badge.is-sub {
+  background: #2e1548 !important;
+  border: 1px solid #a855f7 !important;
+  color: #e9d5ff !important;
+}
+
+body.zsa-simplified-mode .tt-lib-badge.is-absence {
+  background: #3d210b !important;
+  border: 1px solid #fb923c !important;
+  color: #fdba74 !important;
+}
+
+body.zsa-simplified-mode .tt-lib-badge.kind-exam {
+  background: #42122d !important;
+  border: 1px solid #ec4899 !important;
+  color: #f9a8d4 !important;
+}
+
+body.zsa-simplified-mode .tt-lib-badge.kind-oral {
+  background: #0c313c !important;
+  border: 1px solid #06b6d4 !important;
+  color: #67e8f9 !important;
+}
+
+body.zsa-simplified-mode .lib-g-low,
+body.zsa-simplified-mode .lib-b-nb,
+body.zsa-simplified-mode .lib-server-pill.offline,
+body.zsa-simplified-mode .tt-lib-badge.is-canceled,
+body.zsa-simplified-mode .calc-beh-lib-pts.is-neg,
+body.zsa-simplified-mode .calc-beh-lib-pill.is-neg {
+  background: #3d1217 !important;
+  border: 1px solid #ef4444 !important;
+  color: #fecaca !important;
+}
+
+body.zsa-simplified-mode .lib-g-neutral,
+body.zsa-simplified-mode .contact-spec-chip,
+body.zsa-simplified-mode .contact-spec-day,
+body.zsa-simplified-mode .contact-spec-role,
+body.zsa-simplified-mode .it-exam-tag,
+body.zsa-simplified-mode .dir-detail-badge,
+body.zsa-simplified-mode .dir-link-tag,
+body.zsa-simplified-mode .dir-info-card-code,
+body.zsa-simplified-mode .tt-school-badge,
+body.zsa-simplified-mode .tch-card-code,
+body.zsa-simplified-mode .lib-pane-badge,
+body.zsa-simplified-mode .lib-w-pill,
+body.zsa-simplified-mode .lib-sem-tag,
+body.zsa-simplified-mode .lib-feed-pill,
+body.zsa-simplified-mode .lib-pill-cyan {
+  background: var(--sm-surface-alt, #1b212b) !important;
+  border: 1px solid var(--sm-border-strong, #49566b) !important;
+  color: var(--sm-text, #f1f5f9) !important;
+}
+
+body.zsa-simplified-mode .lib-overall-avg-value,
+body.zsa-simplified-mode .lib-master-min-avg,
+body.zsa-simplified-mode .lib-avg-gold,
+body.zsa-simplified-mode .cal-details-title {
+  color: var(--sm-accent, #f28436) !important;
+  font-weight: 700 !important;
+}
+
+body.zsa-simplified-mode .cal-day-cell {
+  background: var(--sm-surface, #14181f) !important;
+  border: 1px solid var(--sm-border, #2f3846) !important;
+  color: var(--sm-text, #f1f5f9) !important;
+}
+
+body.zsa-simplified-mode .cal-day-cell:not(.empty):hover {
+  background: var(--sm-hover, #1f2632) !important;
+  border-color: var(--sm-link, #8ec5ff) !important;
+}
+
+body.zsa-simplified-mode .cal-day-cell.today,
+body.zsa-simplified-mode .cal-day-cell.is-today {
+  border: 2px solid var(--sm-link, #8ec5ff) !important;
+}
+
+body.zsa-simplified-mode .cal-day-cell.selected {
+  border: 2px solid var(--sm-accent, #f28436) !important;
+  background: var(--sm-surface-alt, #1b212b) !important;
+}
+
+body.zsa-simplified-mode .lib-svg-tile-icon svg {
+  color: var(--sm-link, #8ec5ff) !important;
+  stroke: var(--sm-link, #8ec5ff) !important;
+}
+
+@media (max-width: 900px) {
+  body.zsa-simplified-mode .zsa-news-list,
+  body.zsa-simplified-mode .set-split-layout,
+  body.zsa-simplified-mode .lib-split-layout,
+  body.zsa-simplified-mode .lib-att-split,
+  body.zsa-simplified-mode .calc-split {
+    grid-template-columns: 1fr !important;
+  }
+}

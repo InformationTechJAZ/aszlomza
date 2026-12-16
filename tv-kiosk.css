@@ -1,0 +1,241 @@
+/* ================= PASEK PILNEGO KOMUNIKATU (GLOBALNY + TV) ================= */
+#zsa-urgent-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 18px;
+  background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+#zsa-urgent-banner.is-visible { display: flex; }
+body.has-urgent-banner .top-bar { top: 38px !important; }
+body.is-tv #zsa-urgent-banner { font-size: 1.25rem; padding: 12px 24px; }
+
+/* ================= TABLICA BEZCZYNNOŚCI TV (ATTRACT MODE) ================= */
+#zsa-tv-idle-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 54px;
+  background: radial-gradient(circle at 18% 18%, rgba(28, 66, 156, 0.94), rgba(10, 18, 36, 0.98) 72%);
+  color: #f8fafc;
+  backdrop-filter: blur(14px);
+}
+#zsa-tv-idle-overlay.is-open { display: flex; animation: zsaTvFadeIn 0.35s ease; }
+
+@keyframes zsaTvFadeIn {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.tv-idle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 22px;
+}
+.tv-idle-school {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f59649;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.tv-idle-clock {
+  font-size: 5.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tv-idle-date {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+}
+.tv-idle-bell-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(245, 150, 73, 0.55);
+  border-radius: 18px;
+  padding: 20px 28px;
+  min-width: 390px;
+  text-align: right;
+}
+.tv-idle-bell-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(242, 132, 54, 0.25);
+  color: #ffd3a8;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.tv-idle-bell-main { font-size: 2.05rem; font-weight: 800; }
+.tv-idle-bell-sub { font-size: 1.15rem; color: rgba(255, 255, 255, 0.8); margin-top: 4px; }
+
+.tv-idle-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  flex: 1;
+  margin: 26px 0;
+  overflow: hidden;
+}
+.tv-idle-panel {
+  background: rgba(15, 28, 54, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.tv-idle-panel h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: #96bef5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 10px;
+}
+.tv-idle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1.2rem;
+}
+.tv-idle-item {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tv-idle-item strong { color: #ffffff; }
+.tv-idle-item span { color: rgba(255, 255, 255, 0.78); }
+
+.tv-idle-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.tv-idle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 16px;
+}
+
+/* ================= MODAL QR „ZABIERZ NA TELEFON” ================= */
+#zsa-qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 22, 0.78);
+  backdrop-filter: blur(8px);
+}
+#zsa-qr-modal.is-open { display: flex; }
+.zsa-qr-card {
+  background: #0f1d38;
+  border: 1px solid rgba(150, 190, 245, 0.35);
+  border-radius: 20px;
+  padding: 26px 30px;
+  max-width: 390px;
+  width: 92%;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.zsa-qr-canvas-wrap {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  display: inline-flex;
+  margin: 14px 0;
+}
+.zsa-qr-url {
+  font-size: 0.84rem;
+  word-break: break-all;
+  color: #b7d3fa;
+  margin-bottom: 16px;
+}
+.zsa-qr-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(150, 190, 245, 0.45);
+  background: rgba(28, 66, 156, 0.45);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zsa-qr-trigger-btn:hover { background: rgba(242, 132, 54, 0.75); }
+
+/* ================= RODO: MASKOWANIE PODŚWIETLENIA KLAWISZY OSK NA POLU HASŁA ================= */
+body.osk-password-mask .osk-key:active,
+body.osk-password-mask .osk-key.is-pressed,
+body.osk-password-mask .osk-key.active {
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ================= DOSTĘPNOŚĆ WCAG (WSZYSTKIE URZĄDZENIA) ================= */
+html.wcag-large-text { font-size: 118%; }
+
+body.wcag-high-contrast,
+body.wcag-high-contrast .ps4-submenu,
+body.wcag-high-contrast .cal-board,
+body.wcag-high-contrast .cal-details-panel,
+body.wcag-high-contrast .set-panel,
+body.wcag-high-contrast #zsa-tv-idle-overlay {
+  background: #000000 !important;
+  color: #ffeb3b !important;
+}
+body.wcag-high-contrast a,
+body.wcag-high-contrast button,
+body.wcag-high-contrast input,
+body.wcag-high-contrast select,
+body.wcag-high-contrast .tile,
+body.wcag-high-contrast .set-row,
+body.wcag-high-contrast .tv-idle-panel {
+  background: #000000 !important;
+  color: #ffeb3b !important;
+  border: 2px solid #ffeb3b !important;
+  box-shadow: none !important;
+}
+body.wcag-high-contrast button:focus,
+body.wcag-high-contrast button:hover,
+body.wcag-high-contrast .tile.active {
+  background: #ffeb3b !important;
+  color: #000000 !important;
+  outline: 3px solid #ffffff !important;
+}
+body.wcag-high-contrast #bg-canvas,
+body.wcag-high-contrast #school-3d-canvas {
+  display: none !important;
+}
