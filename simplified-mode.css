@@ -793,3 +793,6 @@ body.zsa-simplified-mode.zsa-access-locked .ps4-stage {
 body.zsa-simplified-mode .zsa-access-gate {
   display: flex !important;
 }
+body.zsa-simplified-mode .zsa-access-gate.is-unlocked {
+  display: none !important;
+}

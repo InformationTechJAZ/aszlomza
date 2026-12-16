@@ -6,10 +6,10 @@
   <title>ZSA MANS Łomża</title>
   <meta name="description" content="Portal uczniowski Zespołu Szkół Akademickich w Łomży." />
   <meta name="theme-color" content="#0d182d" />
-  <meta name="zsa-app-version" content="1.22.0" />
+  <meta name="zsa-app-version" content="1.22.1" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ZSA MANS Łomża" />
   <link rel="manifest" href="manifest.json" />
   <link rel="shortcut icon" href="./favicon.ico?v=3" type="image/x-icon" />
@@ -25,10 +25,138 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="tv-kiosk.css" />
-  <link rel="stylesheet" href="design-craft.css" />
-  <link rel="stylesheet" href="simplified-mode.css" />
+  <link rel="stylesheet" href="style.css?v=1.22.1">
+  <link rel="stylesheet" href="tv-kiosk.css?v=1.22.1" />
+  <link rel="stylesheet" href="design-craft.css?v=1.22.1" />
+  <link rel="stylesheet" href="simplified-mode.css?v=1.22.1" />
+  <style id="zsa-gate-critical-css">
+    html.zsa-access-locked,
+    body.zsa-access-locked {
+      overflow: hidden !important;
+      background: #091326 !important;
+    }
+    body.zsa-access-locked > :not(#zsa-access-gate) {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    #zsa-access-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
+      background: #091326;
+      color: #f4f7fb;
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #zsa-access-gate.is-unlocked {
+      display: none !important;
+    }
+    .zsa-gate-card {
+      width: min(400px, 100%);
+      padding: 28px 26px 24px;
+      border-radius: 14px;
+      background: #101e38;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .zsa-gate-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .zsa-gate-arc {
+      width: 46px;
+      height: auto;
+      flex-shrink: 0;
+    }
+    .zsa-gate-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .zsa-gate-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #a9b9d2;
+    }
+    .zsa-gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .zsa-gate-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .zsa-gate-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #081022;
+      color: #ffffff;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .zsa-gate-input:focus {
+      border-color: #f28436;
+      box-shadow: 0 0 0 3px rgba(242, 132, 54, 0.26);
+    }
+    .zsa-gate-toggle {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #182b4d;
+      color: #dbe6f7;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .zsa-gate-toggle:hover {
+      background: #213965;
+      color: #ffffff;
+    }
+    .zsa-gate-submit {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #d96b27;
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .zsa-gate-submit:hover:not(:disabled) {
+      background: #e57a35;
+    }
+    .zsa-gate-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .zsa-gate-error {
+      min-height: 18px;
+      font-size: 0.84rem;
+      color: #fca5a5;
+    }
+  </style>
 </head>
 <body class="state-intro zsa-access-locked">
   <div class="zsa-access-gate" id="zsa-access-gate" role="dialog" aria-modal="true" aria-labelledby="zsa-gate-title">
@@ -69,7 +197,10 @@
           document.documentElement.classList.remove("zsa-access-locked");
           document.body.classList.remove("zsa-access-locked");
           var g = document.getElementById("zsa-access-gate");
-          if (g) g.style.display = "none";
+          if (g) {
+            g.classList.add("is-unlocked");
+            g.style.display = "none";
+          }
         }
       } catch (_) {}
     })();
@@ -2214,22 +2345,9 @@
     </div>
   </div>
 
-   <script src="access-gate.js"></script>
-   <script src="base.js"></script>
-   <script src="admin.js"></script>
-   <script src="librus.js"></script>
-   <script src="calculator.js"></script>
-   <script src="buses.js"></script>
-   <script src="settings.js"></script>
-   <script src="school-bg-3d.js"></script>
-   <script src="nav-osk.js"></script>
-   <script src="intro.js"></script>
-   <script src="tv-kiosk.js"></script>
-   <script src="capacitor-bridge.js"></script>
-   <script src="updater.js"></script>
+   <script src="access-gate.js?v=1.22.1"></script>
    <script>
      (function () {
-       // Rejestracja Service Workera PWA (pomija wersję Electron .exe oraz lokalne pliki file://)
        const isDesktopExe = Boolean(window.ZSA_DESKTOP_APP && window.ZSA_DESKTOP_APP.isDesktopApp);
        const isCapacitorNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
        const isSecurePwaOrigin =
@@ -2242,20 +2360,6 @@
            navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
          });
        }
-
-       // Obsługa skrótów ikony aplikacji (Android PWA shortcuts: ?app=timetable-app itd.)
-       try {
-         const startAppId = new URLSearchParams(window.location.search).get("app");
-         if (startAppId) {
-           window.addEventListener("load", function () {
-             setTimeout(function () {
-               if (typeof window.openZsaAppById === "function") {
-                 window.openZsaAppById(startAppId);
-               }
-             }, 450);
-           });
-         }
-       } catch (_) {}
      })();
    </script>
 </body>

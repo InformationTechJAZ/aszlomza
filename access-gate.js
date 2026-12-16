@@ -6,9 +6,26 @@
   const TARGET_HEX = "08dba93be1008093f2480b7888a7cadf45256e0de2fb40a0efd839d2eb060299";
   const COOKIE_MAX_AGE = 31536000;
   const FAIL_DELAY_MS = 750;
+  const ASSET_VER = "1.22.1";
+
+  const APP_SCRIPTS = [
+    "base.js",
+    "admin.js",
+    "librus.js",
+    "calculator.js",
+    "buses.js",
+    "settings.js",
+    "school-bg-3d.js",
+    "nav-osk.js",
+    "intro.js",
+    "tv-kiosk.js",
+    "capacitor-bridge.js",
+    "updater.js"
+  ];
 
   let unlocked = false;
   let busy = false;
+  let appBootStarted = false;
   const unlockCallbacks = [];
 
   function parseCookies() {
@@ -121,7 +138,7 @@
     return diff === 0;
   }
 
-  // pure-js fallback for non-https file:// testing where crypto.subtle is missing
+  // pure-js fallback for non-https file:// testing where crypto.subtle is unavailable
   const SHA_K = new Uint32Array([
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -181,7 +198,7 @@
   }
 
   function hmacSha256Bytes(keyBytes, dataBytes) {
-    let k = keyBytes.length > 64 ? sha256Bytes(keyBytes) : keyBytes;
+    const k = keyBytes.length > 64 ? sha256Bytes(keyBytes) : keyBytes;
     const ipad = new Uint8Array(64 + dataBytes.length);
     const opad = new Uint8Array(64 + 32);
     for (let i = 0; i < 64; i++) {
@@ -231,28 +248,48 @@
     return pbkdf2FallbackHex(password, saltBytes, ITERATIONS);
   }
 
-  function setLockedDomState(isLocked) {
-    const gate = document.getElementById("zsa-access-gate");
-    document.documentElement.classList.toggle("zsa-access-locked", isLocked);
-    if (document.body) {
-      document.body.classList.toggle("zsa-access-locked", isLocked);
+  function loadScriptSequentially(index) {
+    if (index >= APP_SCRIPTS.length) {
+      try {
+        const startAppId = new URLSearchParams(window.location.search).get("app");
+        if (startAppId) {
+          setTimeout(() => {
+            if (typeof window.openZsaAppById === "function") {
+              window.openZsaAppById(startAppId);
+            }
+          }, 450);
+        }
+      } catch (_) {}
+      return;
     }
-    if (gate) {
-      if (isLocked) {
-        gate.style.display = "flex";
-        gate.setAttribute("aria-hidden", "false");
-        gate.classList.remove("is-unlocked");
-      } else {
-        gate.classList.add("is-unlocked");
-        gate.setAttribute("aria-hidden", "true");
-        setTimeout(() => {
-          if (unlocked) gate.style.display = "none";
-        }, 260);
-      }
-    }
+    const src = APP_SCRIPTS[index] + "?v=" + ASSET_VER;
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = false;
+    s.onload = () => loadScriptSequentially(index + 1);
+    s.onerror = () => loadScriptSequentially(index + 1);
+    document.body.appendChild(s);
   }
 
-  function notifyUnlocked() {
+  function bootUnlockedApp() {
+    if (appBootStarted) return;
+    appBootStarted = true;
+
+    const gate = document.getElementById("zsa-access-gate");
+    const passInput = document.getElementById("zsa-gate-pass");
+    if (passInput) {
+      try { passInput.blur(); } catch (_) {}
+    }
+    document.documentElement.classList.remove("zsa-access-locked");
+    if (document.body) {
+      document.body.classList.remove("zsa-access-locked", "mobile-kbd-open");
+    }
+    if (gate) {
+      gate.classList.add("is-unlocked");
+      gate.setAttribute("aria-hidden", "true");
+      gate.style.display = "none";
+    }
+
     const list = unlockCallbacks.splice(0, unlockCallbacks.length);
     list.forEach((fn) => {
       try { fn(); } catch (_) {}
@@ -260,13 +297,8 @@
     try {
       window.dispatchEvent(new CustomEvent("zsa-access-unlocked"));
     } catch (_) {}
-  }
 
-  function unlockImmediately(syncStorage = false, proofHex = "") {
-    if (syncStorage) persistAdminOwner(proofHex);
-    unlocked = true;
-    setLockedDomState(false);
-    notifyUnlocked();
+    loadScriptSequentially(0);
   }
 
   async function verifyPassword(rawInput) {
@@ -274,7 +306,9 @@
     if (!clean) return false;
     const derived = await derivePasswordHex(clean);
     if (constantTimeEqualHex(derived, TARGET_HEX)) {
-      unlockImmediately(true, derived);
+      persistAdminOwner(derived);
+      unlocked = true;
+      bootUnlockedApp();
       return true;
     }
     return false;
@@ -284,18 +318,18 @@
     if (hasStoredAdminOwner()) {
       persistAdminOwner("");
       unlocked = true;
-      const gate = document.getElementById("zsa-access-gate");
-      document.documentElement.classList.remove("zsa-access-locked");
-      document.body?.classList.remove("zsa-access-locked");
-      if (gate) {
-        gate.style.display = "none";
-        gate.setAttribute("aria-hidden", "true");
-      }
-      notifyUnlocked();
+      bootUnlockedApp();
       return;
     }
 
-    setLockedDomState(true);
+    document.documentElement.classList.add("zsa-access-locked");
+    document.body?.classList.add("zsa-access-locked");
+    const gate = document.getElementById("zsa-access-gate");
+    if (gate) {
+      gate.classList.remove("is-unlocked");
+      gate.style.display = "flex";
+      gate.setAttribute("aria-hidden", "false");
+    }
 
     const form = document.getElementById("zsa-gate-form");
     const input = document.getElementById("zsa-gate-pass");

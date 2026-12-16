@@ -8,7 +8,7 @@
    ============================================================================ */
 "use strict";
 
-const CACHE_SHELL = "zsa-shell-v16";
+const CACHE_SHELL = "zsa-shell-v17";
 const CACHE_ASSETS = "zsa-assets-v1";
 const ACTIVE_CACHES = [CACHE_SHELL, CACHE_ASSETS];
 

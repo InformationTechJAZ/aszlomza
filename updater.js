@@ -371,7 +371,7 @@
     if (!info) return;
     if (!forceShow && isDismissedForSession(info.tag)) return;
 
-    if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || (window.ZSA_INTRO && typeof window.ZSA_INTRO.isActive === "function" && window.ZSA_INTRO.isActive())) {
+    if (window.ZSA_INTRO && typeof window.ZSA_INTRO.isActive === "function" && window.ZSA_INTRO.isActive()) {
       clearTimeout(introWaitTimer);
       introWaitTimer = setTimeout(() => renderAndShowUpdateBanner(info, forceShow), 550);
       return;
@@ -662,13 +662,19 @@
     }
   };
 
-  window.addEventListener("load", () => {
+  function initUpdater() {
     syncNativeVersionInfo();
     attachServiceWorkerUpdateWatcher();
     setTimeout(() => {
       checkForUpdates({ manual: false });
     }, 2200);
-  });
+  }
+
+  if (document.readyState === "complete") {
+    initUpdater();
+  } else {
+    window.addEventListener("load", initUpdater);
+  }
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) checkForUpdates({ manual: false });

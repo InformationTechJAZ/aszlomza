@@ -488,7 +488,7 @@
   }
 
   function openTvIdle() {
-    if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || !isTvMode() || idleOpen) return;
+    if (!isTvMode() || idleOpen) return;
     ensureTvIdleDom();
     wipePublicSessionMemory();
     idleOpen = true;
@@ -620,7 +620,7 @@
     wipeSession: wipePublicSessionMemory
   };
 
-  window.addEventListener("DOMContentLoaded", () => {
+  function initTvKiosk() {
     loadCachedState();
     hardenPublicInputs();
     injectQrButtons();
@@ -628,7 +628,12 @@
     applyWcagFromSettings();
     initTvIdleWatcher();
     fetchKioskStateFromCloud();
-    // Odświeżanie komunikatów i trybu TV co 30 s
     setInterval(fetchKioskStateFromCloud, 30000);
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTvKiosk);
+  } else {
+    initTvKiosk();
+  }
 })();

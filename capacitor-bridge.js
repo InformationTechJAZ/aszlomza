@@ -110,7 +110,7 @@
   } catch (_) {}
 
   // 5. Płynne wygaszenie ekranu startowego SplashScreen po gotowości strony
-  window.addEventListener("load", () => {
+  function hideNativeSplash() {
     try {
       if (Plugins.SplashScreen && typeof Plugins.SplashScreen.hide === "function") {
         setTimeout(() => {
@@ -118,5 +118,11 @@
         }, 420);
       }
     } catch (_) {}
-  });
+  }
+
+  if (document.readyState === "complete") {
+    hideNativeSplash();
+  } else {
+    window.addEventListener("load", hideNativeSplash);
+  }
 })();

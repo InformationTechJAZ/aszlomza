@@ -1644,7 +1644,7 @@
     "keydown",
     (e) => {
       // Skrót F2 otwiera/zamyka klawiaturę PS4 (tylko gdy OSK jest dozwolone)
-      if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
+      if (document.body.classList.contains("zsa-simplified-mode")) return;
       if (e.key === "F2" && !isMobileWithoutGamepad()) {
         if (oskOpen) {
           e.preventDefault();
@@ -1800,7 +1800,7 @@
 
   // Pokazuj pływający przycisk ⌨ PS4 przy fokusie dowolnego pola tekstowego (albo otwórz OSK od razu na padzie)
   document.addEventListener("focusin", (e) => {
-    if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
+    if (document.body.classList.contains("zsa-simplified-mode")) return;
     const el = e.target;
     if (!isTextLikeInput(el)) {
       if (!oskOpen && oskTriggerBtn) oskTriggerBtn.classList.remove("visible");
@@ -1841,7 +1841,7 @@
 
   // Synchronizacja podświetlenia przy najechaniu myszką w widokach spatial-nav (pomija dotyk na mobile)
   document.addEventListener("pointerover", (e) => {
-    if (document.body.classList.contains("zsa-access-locked") || document.body.classList.contains("zsa-simplified-mode")) return;
+    if (document.body.classList.contains("zsa-simplified-mode")) return;
     if (oskOpen || isSelectOpen() || e.pointerType === "touch" || isMobileWithoutGamepad()) return;
     const ctx = getActiveSpatialContainer();
     if (!ctx) return;

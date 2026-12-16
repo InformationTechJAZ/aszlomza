@@ -1570,7 +1570,7 @@
     window.triggerZsaDesktopShutdown = triggerZsaDesktopShutdown;
 
     function syncBackgroundMusic() {
-      if ((window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) || isShuttingDown || isSystemSleeping || !runtimeSystemSettings.musicEnabled) {
+      if (isShuttingDown || isSystemSleeping || !runtimeSystemSettings.musicEnabled) {
         trackRegistry.forEach((track) => track.fadeOut());
         return;
       }
@@ -7633,11 +7633,20 @@ const TEACHERS_PDF_DB = [
       document.body.classList.toggle("mobile-kbd-open", isMobileKeyboardOpen);
     }
 
+    function isVisibleTextInput(el) {
+      if (!el || !el.isConnected) return false;
+      if (el.closest && el.closest("#zsa-access-gate")) return false;
+      const tag = el.tagName;
+      const isTxt = tag === "TEXTAREA" || (tag === "INPUT" && !["checkbox", "radio", "range", "color", "button", "submit"].includes((el.type || "text").toLowerCase()));
+      if (!isTxt) return false;
+      const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      return Boolean(rect && rect.width > 0 && rect.height > 0);
+    }
+
     document.addEventListener("focusin", (e) => {
       const el = e.target;
-      if (!el || !document.body.classList.contains("is-mobile") || document.body.classList.contains("has-gamepad")) return;
-      const tag = el.tagName;
-      if (tag === "TEXTAREA" || (tag === "INPUT" && !["checkbox", "radio", "range", "color", "button", "submit"].includes((el.type || "text").toLowerCase()))) {
+      if (!document.body.classList.contains("is-mobile") || document.body.classList.contains("has-gamepad")) return;
+      if (isVisibleTextInput(el)) {
         updateMobileKeyboardState(true);
         setTimeout(() => {
           try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
@@ -7647,11 +7656,21 @@ const TEACHERS_PDF_DB = [
 
     document.addEventListener("focusout", () => {
       setTimeout(() => {
-        const ae = document.activeElement;
-        const stillTyping = ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && !["checkbox", "radio", "range", "color"].includes((ae.type || "text").toLowerCase())));
-        if (!stillTyping) updateMobileKeyboardState(false);
+        if (!isVisibleTextInput(document.activeElement)) {
+          updateMobileKeyboardState(false);
+        }
       }, 140);
     });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", () => {
+        if (!isMobileKeyboardOpen) return;
+        const shrunk = window.innerHeight - window.visualViewport.height > 120;
+        if (!shrunk && !isVisibleTextInput(document.activeElement)) {
+          updateMobileKeyboardState(false);
+        }
+      });
+    }
 
     function isPortraitTouchLayout() {
       // Tablety zawsze używają oryginalnej poziomej wstęgi PS4 (semi-mobile); telefony mają natywną siatkę 2-kolumnową
@@ -9336,7 +9355,6 @@ const TEACHERS_PDF_DB = [
     }
 
     window.addEventListener("keydown", (e) => {
-      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (isShuttingDown) { e.preventDefault(); return; }
       if (document.body.classList.contains("zsa-simplified-mode")) {
         if (isWebInternalBrowserOpen && (e.key === "F1" || (e.altKey && e.key === "Home") || e.key === "Escape")) {
@@ -9472,7 +9490,6 @@ const TEACHERS_PDF_DB = [
 
     let lastWheelTime = 0;
     window.addEventListener("wheel", (e) => {
-      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (isShuttingDown) return;
       if (document.body.classList.contains("zsa-simplified-mode")) return;
       if (window.ZSA_PS4_OSK && window.ZSA_PS4_OSK.isOpen()) return;
@@ -9546,7 +9563,6 @@ const TEACHERS_PDF_DB = [
     }, true);
 
     window.addEventListener("touchstart", (e) => {
-      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) { touchSwipeDisabled = true; return; }
       if (document.body.classList.contains("zsa-simplified-mode")) { touchSwipeDisabled = true; return; }
       if (window.ZSA_INTRO && window.ZSA_INTRO.isBlockingInput()) return;
       if (isSystemSleeping || e.touches.length !== 1) return;
@@ -9572,7 +9588,6 @@ const TEACHERS_PDF_DB = [
     }, { passive: true });
 
     window.addEventListener("touchmove", (e) => {
-      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       if (document.body.classList.contains("zsa-simplified-mode")) return;
       if (window.ZSA_INTRO && window.ZSA_INTRO.isBlockingInput()) return;
       if (isSystemSleeping || e.touches.length !== 1 || touchSwipeDisabled) return;
@@ -9905,6 +9920,9 @@ const TEACHERS_PDF_DB = [
     });
 
     function syncPhoneChrome() {
+      if (isMobileKeyboardOpen && !isVisibleTextInput(document.activeElement)) {
+        updateMobileKeyboardState(false);
+      }
       const activeItem = navLevel === "SUBMENU" ? getActiveGameItem() : null;
       const activeId = activeItem ? activeItem.id : "home";
 
@@ -10289,7 +10307,6 @@ const TEACHERS_PDF_DB = [
     }
 
     function pollGamepad(now, dtSec = 0.016) {
-      if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) return;
       const currentlyConnected = checkAnyGamepadConnected();
       if (currentlyConnected !== isGamepadConnected) {
         syncInputPromptsUI();
@@ -11581,15 +11598,8 @@ const TEACHERS_PDF_DB = [
       fetchLatestZsaNews2026(false);
       fetchCloudScheduleData();
     };
-    const scheduleStartupFetches = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(runDeferredStartupFetches, { timeout: 1400 });
-      } else {
-        setTimeout(runDeferredStartupFetches, 750);
-      }
-    };
-    if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) {
-      window.ZSA_ACCESS_GATE.onUnlock(scheduleStartupFetches);
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(runDeferredStartupFetches, { timeout: 1400 });
     } else {
-      scheduleStartupFetches();
+      setTimeout(runDeferredStartupFetches, 750);
     }

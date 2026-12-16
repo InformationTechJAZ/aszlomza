@@ -2997,11 +2997,7 @@
     restoreSavedLogin(true);
     syncServerWatcher();
     // Jeśli na telefonie/APK włączone jest automatyczne logowanie, połącz z Librusem od razu po uruchomieniu!
-    if (window.ZSA_ACCESS_GATE && !window.ZSA_ACCESS_GATE.isUnlocked()) {
-      window.ZSA_ACCESS_GATE.onUnlock(() => setTimeout(maybeRunStartupAutoLogin, 300));
-    } else {
-      setTimeout(maybeRunStartupAutoLogin, 300);
-    }
+    setTimeout(maybeRunStartupAutoLogin, 300);
   }
 
   if (document.readyState === "loading") {

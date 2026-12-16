@@ -1019,7 +1019,7 @@
     return true;
   };
 
-  window.addEventListener("DOMContentLoaded", () => {
+  function initBusesDom() {
     document.querySelectorAll("#zsa-buses-view [data-bus-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const t = btn.getAttribute("data-bus-tab");
@@ -1039,5 +1039,11 @@
     });
 
     $("bus-refresh-btn")?.addEventListener("click", () => window.refreshZsaBuses());
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBusesDom);
+  } else {
+    initBusesDom();
+  }
 })();
