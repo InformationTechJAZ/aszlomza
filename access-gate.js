@@ -6,7 +6,7 @@
   const TARGET_HEX = "08dba93be1008093f2480b7888a7cadf45256e0de2fb40a0efd839d2eb060299";
   const COOKIE_MAX_AGE = 31536000;
   const FAIL_DELAY_MS = 750;
-  const ASSET_VER = "1.24.0";
+  const ASSET_VER = "1.24.1";
 
   const APP_SCRIPTS = [
     "base.js",
@@ -140,7 +140,7 @@
     return diff === 0;
   }
 
-  // pure-js fallback for non-https file:// testing where crypto.subtle is unavailable
+  // fallback for non-https file:// testing where crypto.subtle is unavailable
   const SHA_K = new Uint32Array([
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,

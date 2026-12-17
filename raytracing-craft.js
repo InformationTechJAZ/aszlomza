@@ -47,8 +47,8 @@
     ".tv-idle-bell-card"
   ].join(", ");
 
-  const SPILL_RADIUS_PX = 420;
-  const MAX_SPILL_SURFACES = 12;
+  const SPILL_RADIUS_PX = 300;
+  const MAX_SPILL_SURFACES = 8;
 
   let enabled = false;
   let lightFieldEl = null;
@@ -58,7 +58,6 @@
   let vw = window.innerWidth || 1280;
   let vh = window.innerHeight || 720;
 
-  // smoothed light position in viewport px
   let curX = vw * 0.5;
   let curY = vh * 0.24;
   let targetX = curX;
@@ -69,7 +68,7 @@
   let lastInputAt = 0;
   let gyroActive = false;
 
-  // cached surface rects to avoid layout thrashing during pointermove
+  // cached surface rects avoid layout thrashing during pointermove
   let surfaceCache = [];
   let cacheDirty = true;
   let litSet = new Set();
@@ -131,9 +130,7 @@
         left: r.left,
         top: r.top,
         width: r.width,
-        height: r.height,
-        cx: r.left + r.width * 0.5,
-        cy: r.top + r.height * 0.5
+        height: r.height
       });
     }
   }
@@ -143,11 +140,11 @@
     const nx = Math.max(-1, Math.min(1, (lx / Math.max(1, vw)) * 2 - 1));
     const ny = Math.max(-1, Math.min(1, (ly / Math.max(1, vh)) * 2 - 1));
 
-    // shadow casts opposite to the light source
-    const sx = (-nx * 14).toFixed(1);
-    const sy = Math.max(3, 10 - ny * 9).toFixed(1);
-    const bx = (nx * 1.4).toFixed(2);
-    const by = (ny * 1.4 + 0.6).toFixed(2);
+    // directional shadow opposite to light keeps depth without glare
+    const sx = (-nx * 11).toFixed(1);
+    const sy = Math.max(4, 10 - ny * 7).toFixed(1);
+    const bx = (nx * 1.1).toFixed(2);
+    const by = (ny * 1.1 + 0.5).toFixed(2);
 
     const deg = Math.round(((Math.atan2(ny, nx) * 180) / Math.PI + 450) % 360);
     const bounceX = Math.round((1 - lx / Math.max(1, vw)) * 100);
@@ -173,7 +170,6 @@
       const s = surfaceCache[i];
       if (!s.el.isConnected) continue;
 
-      // distance from light to nearest point on element box
       const clampedX = Math.max(s.left, Math.min(lx, s.left + s.width));
       const clampedY = Math.max(s.top, Math.min(ly, s.top + s.height));
       const dist = Math.hypot(lx - clampedX, ly - clampedY);
@@ -200,9 +196,9 @@
       const oppX = s.width - localX;
       const oppY = s.height - localY;
 
-      // smooth inverse-square physical falloff
+      // cap falloff so edges catch subtle matte light instead of bright glare
       const norm = 1 - dist / SPILL_RADIUS_PX;
-      const intensity = Math.max(0, Math.min(1, norm * norm * 1.15));
+      const intensity = Math.max(0, Math.min(0.72, norm * norm * 0.72));
 
       el.style.setProperty("--rt-ex", `${Math.round(localX)}px`);
       el.style.setProperty("--rt-ey", `${Math.round(localY)}px`);
@@ -245,16 +241,15 @@
     const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
     lastTs = now;
 
-    // gentle cinematic orbital drift on mobile/tv when idle so reflections stay alive
     const idleFor = now - lastInputAt;
-    const shouldDrift = !hasDirectInput || (idleFor > 2600 && !gyroActive);
+    const shouldDrift = !hasDirectInput || (idleFor > 2800 && !gyroActive);
     if (shouldDrift) {
-      ambientPhase += dt * 0.55;
-      targetX = vw * (0.5 + Math.sin(ambientPhase) * 0.34);
-      targetY = vh * (0.28 + Math.cos(ambientPhase * 0.72) * 0.16);
+      ambientPhase += dt * 0.38;
+      targetX = vw * (0.5 + Math.sin(ambientPhase) * 0.26);
+      targetY = vh * (0.28 + Math.cos(ambientPhase * 0.72) * 0.11);
     }
 
-    const alpha = 1 - Math.exp(-11.5 * dt);
+    const alpha = 1 - Math.exp(-10.5 * dt);
     curX += (targetX - curX) * alpha;
     curY += (targetY - curY) * alpha;
 
@@ -341,7 +336,6 @@
       { passive: true }
     );
 
-    // physical tilt shifts reflections on phones/tablets when orientation events are available
     window.addEventListener(
       "deviceorientation",
       (e) => {
@@ -351,8 +345,8 @@
         gyroActive = true;
         const gx = Math.max(-35, Math.min(35, e.gamma)) / 35;
         const gy = Math.max(-35, Math.min(35, e.beta - 42)) / 35;
-        targetX = vw * (0.5 + gx * 0.44);
-        targetY = vh * (0.34 + gy * 0.34);
+        targetX = vw * (0.5 + gx * 0.4);
+        targetY = vh * (0.34 + gy * 0.3);
         hasDirectInput = true;
         lastInputAt = performance.now();
         wakeLoop();
@@ -360,7 +354,6 @@
       { passive: true }
     );
 
-    // lock light to keyboard / gamepad / tv focus changes
     window.addEventListener(
       "keydown",
       (e) => {

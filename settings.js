@@ -1931,7 +1931,7 @@
           ${renderToggleRow(
             "rayTracingEnabled",
             "Efekt Ray-Tracing (Odbicia i Światło)",
-            "Dynamiczne światło kierunkowe, odbicia krawędzi, cienie i poświata GI na kafelkach, panelach, przyciskach i tle 3D (reaguje na kursor, dotyk, żyroskop i focus).",
+            "Stonowane światło kierunkowe, miękkie odbicia krawędzi i cienie na kafelkach, panelach i przyciskach (reaguje na kursor, dotyk, żyroskop i focus).",
             currentSettings.rayTracingEnabled !== false && !currentSettings.reducedMotion && !currentSettings.highContrast,
             Boolean(currentSettings.reducedMotion) || Boolean(currentSettings.highContrast)
           )}

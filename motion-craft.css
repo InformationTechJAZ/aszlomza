@@ -1,6 +1,4 @@
-/* ============================================================================
-   ZSA Łomża — Unified Apple / GTA VI Motion System
-   ============================================================================ */
+/* ZSA Lomza — Apple / GTA VI motion system */
 
 :root {
   --ease-gta: cubic-bezier(0.16, 1, 0.3, 1);
@@ -224,7 +222,7 @@ body.is-phone:not(.has-gamepad):not(.zsa-reduced-motion):not(.zsa-low-end):not(.
   position: absolute;
   inset: 0;
   width: 44%;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.06) 50%, transparent 100%);
   transform: translate3d(-140%, 0, 0) skewX(-22deg);
   pointer-events: none;
 }
@@ -344,7 +342,7 @@ body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplifi
   position: absolute;
   inset: 0;
   width: 52%;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.09) 50%, transparent 100%);
   transform: translate3d(-140%, 0, 0) skewX(-22deg);
   pointer-events: none;
 }
@@ -375,7 +373,7 @@ body:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-low-end):not(.zsa-simplifi
     border-radius: inherit;
     background: radial-gradient(
       240px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.085),
+      rgba(255, 255, 255, 0.045),
       transparent 68%
     );
     opacity: 0;
