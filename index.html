@@ -6,7 +6,7 @@
   <title>ZSA MANS Łomża</title>
   <meta name="description" content="Portal uczniowski Zespołu Szkół Akademickich w Łomży." />
   <meta name="theme-color" content="#0d182d" />
-  <meta name="zsa-app-version" content="1.23.0" />
+  <meta name="zsa-app-version" content="1.24.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -25,11 +25,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.23.0">
-  <link rel="stylesheet" href="tv-kiosk.css?v=1.23.0" />
-  <link rel="stylesheet" href="design-craft.css?v=1.23.0" />
-  <link rel="stylesheet" href="motion-craft.css?v=1.23.0" />
-  <link rel="stylesheet" href="simplified-mode.css?v=1.23.0" />
+  <link rel="stylesheet" href="style.css?v=1.24.0">
+  <link rel="stylesheet" href="tv-kiosk.css?v=1.24.0" />
+  <link rel="stylesheet" href="design-craft.css?v=1.24.0" />
+  <link rel="stylesheet" href="motion-craft.css?v=1.24.0" />
+  <link rel="stylesheet" href="raytracing-craft.css?v=1.24.0" />
+  <link rel="stylesheet" href="simplified-mode.css?v=1.24.0" />
   <style id="zsa-gate-critical-css">
     html.zsa-access-locked,
     body.zsa-access-locked {
@@ -1340,7 +1341,7 @@
                 <div class="lib-remember-group" id="lib-remember-group" style="display:none;">
                   <label class="lib-remember-row" id="lib-remember-row">
                     <input type="checkbox" id="lib-remember-checkbox" />
-                    <span>Zapamiętaj login i hasło na tym telefonie</span>
+                    <span>Zapamiętaj login i hasło na tym urządzeniu</span>
                   </label>
                   <label class="lib-remember-row lib-autologin-row" id="lib-autologin-row">
                     <input type="checkbox" id="lib-autologin-checkbox" />
@@ -2163,7 +2164,7 @@
                   <div class="lib-master-top">
                     <span class="lib-master-name"><svg class="zsa-ico zsa-ico-md" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg> Tło, fale i 3D</span>
                   </div>
-                  <span class="set-cat-sub">Fale w tle, cząsteczki, budynek 3D, tryb oszczędny</span>
+                  <span class="set-cat-sub">Fale, Ray-Tracing, cząsteczki, budynek 3D, tryb oszczędny</span>
                 </button>
 
                 <button type="button" class="lib-master-item set-cat-item" data-set-cat="audio">
@@ -2346,7 +2347,7 @@
     </div>
   </div>
 
-   <script src="access-gate.js?v=1.23.0"></script>
+   <script src="access-gate.js?v=1.24.0"></script>
    <script>
      (function () {
        const isDesktopExe = Boolean(window.ZSA_DESKTOP_APP && window.ZSA_DESKTOP_APP.isDesktopApp);

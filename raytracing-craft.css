@@ -1,0 +1,360 @@
+/* ============================================================================
+   ZSA Łomża — Real-Time Screen-Space Ray-Tracing UI Engine (RTGI + Reflections)
+   Active only when body.zsa-raytracing is set (toggle in Settings -> Tło, fale i 3D)
+   ============================================================================ */
+
+:root {
+  --rt-gx: 50vw;
+  --rt-gy: 22vh;
+  --rt-angle: 132deg;
+  --rt-sx: 0px;
+  --rt-sy: 12px;
+  --rt-bx: 0px;
+  --rt-by: 1px;
+  --rt-spec-x: 50%;
+  --rt-spec-y: 22%;
+  --rt-bounce-x: 50%;
+  --rt-bounce-y: 84%;
+  --rt-strength: 1;
+}
+
+/* ambient screen-space key light + secondary theme GI bounce */
+#zsa-rt-lightfield {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    radial-gradient(
+      62vmax 62vmax at var(--rt-gx) var(--rt-gy),
+      rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.105) 0%,
+      rgba(255, 255, 255, 0.032) 26%,
+      transparent 64%
+    ),
+    radial-gradient(
+      52vmax 52vmax at var(--rt-bounce-x) var(--rt-bounce-y),
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.085) 0%,
+      transparent 62%
+    );
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast):not(.state-sleep):not(.state-shutdown) #zsa-rt-lightfield {
+  display: block;
+  opacity: 1;
+}
+
+/* ==================== 1. 3D BUILDING SPECULAR BOOST ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) #school-3d-canvas {
+  filter: drop-shadow(0 0 8px rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.24)) contrast(1.08) brightness(1.06);
+}
+
+/* ==================== 2. RIBBON TILES: FRESNEL RIM, DIRECTIONAL SHADOW & FLOOR REFLECTION ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile {
+  position: relative;
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.24),
+    inset calc(var(--rt-bx) * -1) calc(var(--rt-by) * -1) 0 rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.14),
+    var(--rt-sx) var(--rt-sy) 24px rgba(0, 4, 14, 0.44),
+    0 2px 8px rgba(0, 0, 0, 0.34) !important;
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile.active {
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.42),
+    inset calc(var(--rt-bx) * -1.2) calc(var(--rt-by) * -1.2) 0 rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.26),
+    0 0 0 1px rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.56),
+    var(--rt-sx) calc(var(--rt-sy) + 8px) 38px rgba(0, 4, 16, 0.62),
+    0 16px 34px -10px rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.22) !important;
+}
+
+/* glossy real-time floor reflection beneath active ribbon tile on pc/tablet/tv */
+body.zsa-raytracing:not(.is-phone):not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile.active::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -26px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.34) 0%,
+    rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.16) 48%,
+    transparent 76%
+  );
+  transform: translate3d(calc(var(--rt-sx) * 0.6), 0, 0) scaleY(0.75);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile-inner {
+  background-image:
+    linear-gradient(
+      var(--rt-angle),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 30%,
+      transparent 56%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--zsa-tile-top, #1a388c) 0%,
+      var(--zsa-tile-bot, #102042) 100%
+    ) !important;
+}
+
+/* ==================== 3. ALL PANELS, MODALS, TOP BAR & BOTTOM DOCK ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-top-bar,
+  .dir-top-bar,
+  .lib-slim-bar,
+  .cal-board,
+  .cal-details-panel,
+  .lib-master-pane,
+  .lib-detail-pane,
+  .calc-pane,
+  .gh-login-box,
+  .lib-login-card-min,
+  .dir-section-box,
+  .dir-highlights-box,
+  .dir-detail-hero,
+  .tt-breaks-box,
+  .tt-legend-box,
+  .tt-where-now-box,
+  .info-main-box,
+  .phone-home-hero,
+  .phone-app-header,
+  .tt-schedule-wrap,
+  .tch-summary-banner,
+  .tch-daily-box,
+  .set-cat-pane,
+  .set-detail-pane,
+  .zsa-gate-card,
+  .zsa-update-banner,
+  .zsa-qr-card,
+  .tv-idle-panel,
+  .tv-idle-bell-card,
+  .ps4-osk,
+  .ps4-select-popover,
+  .bus-line-banner,
+  .bus-legend-card,
+  .bus-weekend-card,
+  .bus-empty-box,
+  .lib-overall-avg-bar,
+  .calc-beh-librus-section
+) {
+  background-image:
+    linear-gradient(
+      var(--rt-angle),
+      rgba(255, 255, 255, 0.075) 0%,
+      rgba(255, 255, 255, 0.015) 36%,
+      transparent 64%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.055) 100%
+    ) !important;
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.16),
+    inset calc(var(--rt-bx) * -1) calc(var(--rt-by) * -1) 0 rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.10),
+    var(--rt-sx) var(--rt-sy) 26px rgba(0, 4, 14, 0.36),
+    0 2px 10px rgba(0, 0, 0, 0.24) !important;
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .phone-bottom-nav {
+  background-image:
+    linear-gradient(
+      var(--rt-angle),
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 55%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.08) 100%
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 -8px 26px rgba(0, 4, 14, 0.44) !important;
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .phone-bottom-nav .zsa-nav-pill {
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.32),
+    0 4px 16px rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.26);
+}
+
+/* ==================== 4. ALL CARDS, CELLS, ROWS & LIST ITEMS ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-school-card,
+  .tt-class-card,
+  .tt-phone-lesson-card,
+  .tch-card,
+  .dir-link-card,
+  .dir-info-card,
+  .info-meta-card,
+  .cal-day-cell:not(.empty),
+  .cal-event-card,
+  .cal-exam-card,
+  .lib-svg-tile,
+  .lib-master-item,
+  .lib-att-row,
+  .lib-feed-card,
+  .lib-grade-tile,
+  .set-row,
+  .set-theme-card,
+  .zsa-news-card,
+  .calc-hub-card,
+  .calc-hero-box,
+  .calc-goal-card,
+  .bus-dep-row,
+  .bus-overview-card,
+  .it-tool-card,
+  .contact-spec-card,
+  .exit-option-card
+) {
+  background-image:
+    linear-gradient(
+      var(--rt-angle),
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.015) 38%,
+      transparent 66%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.06) 100%
+    ) !important;
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.17),
+    inset calc(var(--rt-bx) * -0.8) calc(var(--rt-by) * -0.8) 0 rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.09),
+    calc(var(--rt-sx) * 0.55) calc(var(--rt-sy) * 0.55) 16px rgba(0, 4, 14, 0.28);
+}
+
+/* ==================== 5. ALL BUTTONS, PILLS, CHIPS & INPUTS ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tt-back-step-btn,
+  .zsa-refresh-btn,
+  .dir-open-original-btn,
+  .zsa-qr-trigger-btn,
+  .set-mode-btn,
+  .phone-hero-pill,
+  .phone-hdr-back,
+  .phone-hdr-action,
+  .gh-quick-btn,
+  .gh-mini-btn,
+  .bus-stop-btn,
+  .bus-all-chip,
+  .bus-time-chip,
+  .clock-bell-chip,
+  .phone-hero-bell,
+  .status-user,
+  .zsa-gate-submit,
+  .zsa-gate-toggle
+) {
+  background-image:
+    linear-gradient(
+      var(--rt-angle),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 44%,
+      transparent 72%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.08) 100%
+    ) !important;
+  box-shadow:
+    inset var(--rt-bx) var(--rt-by) 0 rgba(255, 255, 255, 0.24),
+    calc(var(--rt-sx) * 0.35) calc(var(--rt-sy) * 0.35) 12px rgba(0, 4, 14, 0.28);
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) :is(
+  .tch-search-input,
+  .lib-select,
+  .lib-input,
+  .gh-input,
+  .zsa-gate-input
+) {
+  box-shadow:
+    inset calc(var(--rt-sx) * 0.25) calc(var(--rt-sy) * 0.25) 8px rgba(0, 0, 0, 0.45),
+    inset calc(var(--rt-bx) * -1) calc(var(--rt-by) * -1) 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== 6. PER-ELEMENT REAL-TIME SPECULAR + FRESNEL BORDER SPILL ==================== */
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-rt-lit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* primary specular highlight + opposite-angle GI color bounce on surface */
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-rt-lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--rt-int, 0);
+  background:
+    radial-gradient(
+      260px circle at var(--rt-ex, 50%) var(--rt-ey, 50%),
+      rgba(255, 255, 255, 0.17) 0%,
+      rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.10) 28%,
+      transparent 66%
+    ),
+    radial-gradient(
+      220px circle at var(--rt-ox, 50%) var(--rt-oy, 50%),
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.11) 0%,
+      transparent 64%
+    );
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* crisp 1.5px ray-traced Fresnel specular rim along borders facing the light */
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .zsa-rt-lit:not(.phone-home-hero):not(.submenu-cover-box):not(.ps4-tile)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: var(--rt-int, 0);
+  background:
+    radial-gradient(
+      210px circle at var(--rt-ex, 50%) var(--rt-ey, 50%),
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(var(--ps4-focus-rgb, 150, 190, 245), 0.55) 36%,
+      rgba(var(--ps4-accent-rgb, 242, 132, 54), 0.22) 64%,
+      transparent 82%
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* keep active tile glossy reflection on desktop without overriding its ::after */
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile.zsa-rt-lit {
+  overflow: visible;
+}
+
+body.zsa-raytracing:not(.zsa-reduced-motion):not(.zsa-simplified-mode):not(.wcag-high-contrast) .ps4-tile.zsa-rt-lit::before {
+  border-radius: inherit;
+  z-index: 6;
+}
+
+/* ==================== 7. FULL OPT-OUT WHEN OFF / ACCESSIBILITY / LOW-END ==================== */
+
+body:not(.zsa-raytracing) #zsa-rt-lightfield,
+body.zsa-reduced-motion #zsa-rt-lightfield,
+body.zsa-simplified-mode #zsa-rt-lightfield,
+body.wcag-high-contrast #zsa-rt-lightfield {
+  display: none !important;
+}
+
+body:not(.zsa-raytracing) .zsa-rt-lit::before,
+body:not(.zsa-raytracing) .zsa-rt-lit::after {
+  content: none !important;
+}

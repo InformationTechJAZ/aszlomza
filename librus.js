@@ -148,7 +148,7 @@
       if (countEl) countEl.textContent = "Auto";
       if (timerPill) {
         timerPill.classList.remove("is-warn", "is-danger");
-        timerPill.title = "Automatyczne logowanie aktywne na tym telefonie";
+        timerPill.title = "Automatyczne logowanie aktywne na tym urządzeniu";
       }
       return;
     }
@@ -2315,30 +2315,15 @@
   }
 
   function isMobileOrApkForRemember() {
-    if (window.ZSA_DESKTOP_APP?.isDesktopApp) return false;
+    // block saving credentials only on public corridor tv kiosks
     if (document.body.classList.contains("is-tv") || window.ZSA_CAPACITOR_TV_MODE === true) return false;
-    const isCapNative = Boolean(
-      window.Capacitor &&
-      typeof window.Capacitor.isNativePlatform === "function" &&
-      window.Capacitor.isNativePlatform()
-    );
-    if (isCapNative) return true;
-    if (
-      document.body.classList.contains("is-mobile") ||
-      document.body.classList.contains("is-phone") ||
-      document.body.classList.contains("is-tablet")
-    ) {
-      return true;
-    }
     try {
       const paramDev = (new URLSearchParams(window.location.search).get("device") || "").toLowerCase();
-      if (paramDev === "phone" || paramDev === "tablet") return true;
-      if (paramDev === "pc" || paramDev === "tv") return false;
+      if (paramDev === "tv") return false;
     } catch (_) {}
-    const ua = navigator.userAgent || "";
-    const isIPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-    const hasTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
-    return Boolean(hasTouch && (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Tablet|PlayBook|Silk/i.test(ua) || isIPadOS));
+    const cfgDev = String(window.ZSA_DESKTOP_APP?.config?.device || "").toLowerCase();
+    if (cfgDev === "tv") return false;
+    return true;
   }
 
   function syncRememberCheckboxesUi() {

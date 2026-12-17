@@ -42,6 +42,7 @@
       sparklesEnabled: true,
       school3dEnabled: !mobileTouch,
       school3dMode: "wireframe",
+      rayTracingEnabled: true,
       sfxEnabled: !silentByDefault,
       sfxVolume: 0.75,
       musicEnabled: !silentByDefault,
@@ -438,6 +439,7 @@
         paletteVersion: 4,
         school3dEnabled: default3d,
         school3dMode: "wireframe",
+        rayTracingEnabled: typeof parsed.rayTracingEnabled === "boolean" ? parsed.rayTracingEnabled : true,
         sfxEnabled: resolvedSfx,
         musicEnabled: resolvedMusic,
         introEnabled: resolvedIntro,
@@ -1687,6 +1689,13 @@
     document.body.style.backgroundColor = theme.bodyBg;
 
     document.body.classList.toggle("zsa-reduced-motion", Boolean(currentSettings.reducedMotion));
+    const rtActive =
+      currentSettings.rayTracingEnabled !== false &&
+      !currentSettings.reducedMotion &&
+      !currentSettings.simplifiedMode &&
+      !currentSettings.highContrast;
+    document.body.classList.toggle("zsa-raytracing", rtActive);
+    window.ZSA_RAYTRACING?.setEnabled?.(rtActive);
     document.body.classList.toggle("zsa-theme-oled", currentSettings.theme === "dark-oled");
     document.body.classList.toggle("zsa-theme-official", currentSettings.theme === "zsa-mans" || currentSettings.theme === "zsa-facade");
 
@@ -1920,6 +1929,13 @@
             !currentSettings.wavesEnabled
           )}
           ${renderToggleRow(
+            "rayTracingEnabled",
+            "Efekt Ray-Tracing (Odbicia i Światło)",
+            "Dynamiczne światło kierunkowe, odbicia krawędzi, cienie i poświata GI na kafelkach, panelach, przyciskach i tle 3D (reaguje na kursor, dotyk, żyroskop i focus).",
+            currentSettings.rayTracingEnabled !== false && !currentSettings.reducedMotion && !currentSettings.highContrast,
+            Boolean(currentSettings.reducedMotion) || Boolean(currentSettings.highContrast)
+          )}
+          ${renderToggleRow(
             "school3dEnabled",
             "Budynek szkoły 3D w tle (Wireframe)",
             desc3dText,
@@ -2092,7 +2108,7 @@
           ${(() => {
             const canRem = typeof window.ZSA_LIBRUS_STORE?.canRememberOnDevice === "function"
               ? window.ZSA_LIBRUS_STORE.canRememberOnDevice()
-              : (isMobileTouchDevice() || Boolean(window.Capacitor?.isNativePlatform?.()));
+              : !isTvDevice();
             if (!canRem) return "";
             const st = typeof window.ZSA_LIBRUS_STORE?.getAutoLoginState === "function"
               ? window.ZSA_LIBRUS_STORE.getAutoLoginState()

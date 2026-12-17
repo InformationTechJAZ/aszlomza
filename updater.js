@@ -24,6 +24,7 @@
     "tv-kiosk.css",
     "design-craft.css",
     "motion-craft.css",
+    "raytracing-craft.css",
     "simplified-mode.css",
     "access-gate.js",
     "base.js",
@@ -39,6 +40,7 @@
     "capacitor-bridge.js",
     "updater.js",
     "motion-craft.js",
+    "raytracing-craft.js",
     "manifest.json"
   ];
 

@@ -90,8 +90,6 @@
     return r.width > 0 && r.height > 0;
   }
 
-  /* ==================== 1. SLIDING APPLE PILL IN BOTTOM DOCK ==================== */
-
   function ensureNavPill() {
     const nav = document.getElementById("phone-bottom-nav");
     if (!nav) return null;
@@ -141,8 +139,6 @@
       pill.classList.add("is-ready");
     }
   }
-
-  /* ==================== 2. STAGGER + SCROLL-DRIVEN REVEALS ==================== */
 
   function revealElement(el, delayMs = 0) {
     if (!el || !el.isConnected) return;
@@ -205,10 +201,7 @@
         el.classList.remove("zsa-m-in");
       }
 
-      if (!isVisibleBox(el)) {
-        // leave unrevealed until container opens, never hide permanently
-        return;
-      }
+      if (!isVisibleBox(el)) return;
 
       const rect = el.getBoundingClientRect();
       const inViewNow = rect.top < vh + 24 && rect.bottom > -24;
@@ -226,7 +219,6 @@
         obs.observe(el);
       }
 
-      // safety guarantee: never allow an item to get stuck invisible
       clearTimeout(el._zsaSafeTimer);
       el._zsaSafeTimer = setTimeout(() => {
         if (el.isConnected && el.classList.contains("zsa-m-init")) {
@@ -288,8 +280,6 @@
     }
   }
 
-  /* ==================== 3. MOBILE HERO SCROLL PARALLAX & TOP BAR DEPTH ==================== */
-
   function bindMobileHeroScroll() {
     if (mobileScrollBound) return;
     const scroller = document.getElementById("main-ribbon-layer");
@@ -306,20 +296,14 @@
           const y = scroller.scrollTop || 0;
           const p = Math.max(0, Math.min(1, y / 180));
           const hero = scroller.querySelector(".phone-home-hero");
-          if (hero) {
-            hero.style.setProperty("--zsa-hero-p", p.toFixed(3));
-          }
+          if (hero) hero.style.setProperty("--zsa-hero-p", p.toFixed(3));
           const topBar = document.querySelector(".ps4-top-bar");
-          if (topBar) {
-            topBar.classList.toggle("is-scrolled", y > 8);
-          }
+          if (topBar) topBar.classList.toggle("is-scrolled", y > 8);
         });
       },
       { passive: true }
     );
   }
-
-  /* ==================== 4. DESKTOP / TABLET POINTER SPOTLIGHT SHEEN ==================== */
 
   function bindPointerSpotlight() {
     if (spotlightBound || !isFinePointer()) return;
@@ -328,12 +312,10 @@
     document.addEventListener(
       "pointermove",
       (e) => {
-        if (e.pointerType !== "mouse" || isMotionDisabled()) return;
+        if (e.pointerType !== "mouse" || isMotionDisabled() || document.body.classList.contains("zsa-raytracing")) return;
         const card = e.target && e.target.closest ? e.target.closest(SPOTLIGHT_SELECTOR) : null;
         if (!card) return;
-        if (!card.classList.contains("zsa-spot-card")) {
-          card.classList.add("zsa-spot-card");
-        }
+        if (!card.classList.contains("zsa-spot-card")) card.classList.add("zsa-spot-card");
         const r = card.getBoundingClientRect();
         if (r.width <= 0 || r.height <= 0) return;
         card.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`);
@@ -342,8 +324,6 @@
       { passive: true }
     );
   }
-
-  /* ==================== 5. OBSERVERS & STATE SYNC ==================== */
 
   function scheduleSubmenuScan() {
     if (pendingScanRaf) return;
@@ -389,19 +369,14 @@
         });
       } else if (!isSubmenu && wasSubmenu) {
         lastSubmenuVisibleId = "";
-        requestAnimationFrame(() => {
-          syncNavPill(false);
-        });
+        requestAnimationFrame(() => syncNavPill(false));
       }
 
       wasSubmenu = isSubmenu;
       wasIntro = isIntro;
     });
 
-    bodyClassObserver.observe(document.body, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
+    bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     const sub = document.getElementById("ps4-game-submenu");
     const nav = document.getElementById("phone-bottom-nav");
@@ -415,40 +390,22 @@
         if (nav && (m.target === nav || nav.contains(m.target))) {
           navChanged = true;
         } else if (sub && (m.target === sub || sub.contains(m.target))) {
-          if (m.type === "childList" && m.addedNodes.length > 0) {
-            contentChanged = true;
-          } else if (m.type === "attributes" && (m.attributeName === "style" || m.attributeName === "class")) {
-            contentChanged = true;
-          }
+          if (m.type === "childList" && m.addedNodes.length > 0) contentChanged = true;
+          else if (m.type === "attributes" && (m.attributeName === "style" || m.attributeName === "class")) contentChanged = true;
         }
       }
 
-      if (navChanged) {
-        requestAnimationFrame(() => syncNavPill(false));
-      }
-      if (contentChanged) {
-        scheduleSubmenuScan();
-      }
+      if (navChanged) requestAnimationFrame(() => syncNavPill(false));
+      if (contentChanged) scheduleSubmenuScan();
     });
 
     if (sub) {
-      domMutationObserver.observe(sub, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["style", "class"]
-      });
+      domMutationObserver.observe(sub, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
     }
-
     if (nav) {
-      domMutationObserver.observe(nav, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class"]
-      });
+      domMutationObserver.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
     }
 
-    // Subtle slide-in when switching inner panels/steps via click
     document.addEventListener("click", (e) => {
       if (isMotionDisabled()) return;
       const t = e.target && e.target.closest ? e.target.closest(
@@ -457,9 +414,7 @@
       if (!t) return;
       requestAnimationFrame(() => {
         const activeView = getVisibleSubmenuView();
-        if (activeView) {
-          prepareRevealBatch(activeView, false);
-        }
+        if (activeView) prepareRevealBatch(activeView, false);
       });
     });
 
@@ -473,9 +428,7 @@
     initObservers();
     requestAnimationFrame(() => {
       syncNavPill(true);
-      if (!document.body.classList.contains("state-intro")) {
-        triggerHomeCascade();
-      }
+      if (!document.body.classList.contains("state-intro")) triggerHomeCascade();
     });
   }
 

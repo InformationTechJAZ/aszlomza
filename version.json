@@ -1,7 +1,7 @@
 {
-  "version": "1.23.0",
-  "releaseDate": "2026-12-16",
-  "notes": "Spójny system animacji w stylu Apple / GTA VI na mobile, PC, tablet i TV (płynne wejścia aplikacji, kaskadowe karty, przesuwany wskaźnik paska na dole, paralaksa hero i subtelny połysk).",
+  "version": "1.24.0",
+  "releaseDate": "2026-12-17",
+  "notes": "Efekt Ray-Tracing w całym interfejsie (z przełącznikiem w Ustawieniach) oraz zapamiętywanie i automatyczne logowanie do Szybkiego Librusa na PC, tablecie i telefonie.",
   "baseUrl": "https://informationtechjaz.github.io/aszlomza/",
   "files": [
     "index.html",
@@ -9,6 +9,7 @@
     "tv-kiosk.css",
     "design-craft.css",
     "motion-craft.css",
+    "raytracing-craft.css",
     "simplified-mode.css",
     "access-gate.js",
     "base.js",
@@ -24,6 +25,7 @@
     "capacitor-bridge.js",
     "updater.js",
     "motion-craft.js",
+    "raytracing-craft.js",
     "manifest.json",
     "favicon.ico"
   ],
